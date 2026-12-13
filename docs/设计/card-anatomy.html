@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一张卡的解剖：工艺 vs 卡面</title>
+<style>
+  :root{
+    --paper:#f4efe4; --paper-hi:#fbf7ee; --ink:#22304f; --ink2:#4b5571; --ink3:#8b90a1;
+    --red:#c0392b; --gold:#b3925a; --line:rgba(34,48,79,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{width:1440px;background:var(--paper)}
+  body{width:1440px;height:980px;padding:56px 64px;font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);
+       background:
+         radial-gradient(1200px 600px at 20% -10%, #fbf7ee 0%, transparent 62%),
+         repeating-linear-gradient(0deg, rgba(34,48,79,.022) 0 1px, transparent 1px 4px),
+         var(--paper);}
+  .kicker{font-size:12px;letter-spacing:.22em;color:var(--ink3)}
+  h1{font-size:34px;margin:8px 0 6px;letter-spacing:.02em}
+  h1 em{font-style:normal;color:var(--red)}
+  .sub{font-size:13.5px;color:var(--ink2);line-height:1.85;max-width:900px}
+  .rule{height:1px;background:var(--line);margin:22px 0 30px}
+
+  .stage{position:relative;display:flex;gap:96px;align-items:flex-start}
+
+  /* ---------- 卡 ---------- */
+  .card{
+    position:relative;flex:0 0 auto;width:392px;height:calc(392px*1.4576);
+    border-radius:16px;overflow:hidden;background:var(--paper-hi);
+    box-shadow:0 22px 48px rgba(34,48,79,.22), 0 0 0 1px rgba(34,48,79,.10);
+  }
+  .card .art{position:absolute;left:0;top:0;right:0;height:68%;background:#0d1424}
+  .card .art img{width:100%;height:100%;object-fit:cover;display:block}
+  .card .meta{position:absolute;left:0;right:0;bottom:0;height:32%;padding:22px 20px;text-align:center}
+  .card .meta .w{font-family:Georgia,serif;font-size:44px;line-height:1.15}
+  .card .meta .p{font-size:12.5px;color:var(--ink3);margin-top:6px}
+  .card .meta .z{font-size:14px;color:var(--ink2);margin-top:10px}
+  .card .frame{position:absolute;inset:8px;border-radius:11px;border:3px solid var(--gold);pointer-events:none;
+               box-shadow:inset 0 0 0 2px rgba(34,48,79,.22)}
+
+  /* ---------- 标注 ---------- */
+  .ann{position:relative;flex:1;padding-top:6px}
+  .row{position:relative;display:flex;gap:16px;align-items:flex-start;margin-bottom:30px}
+  .num{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+       color:#fff;font-weight:700;font-size:15px;background:var(--ink)}
+  .row.a .num{background:var(--red)}
+  .row.b .num{background:var(--ink2)}
+  .row.c .num{background:var(--ink3)}
+  .tx{font-size:14px;line-height:1.8;color:var(--ink2)}
+  .tx b{display:block;font-size:17px;color:var(--ink);margin-bottom:4px}
+  .tx .tag{display:inline-block;font-size:11.5px;letter-spacing:.08em;padding:2px 8px;border-radius:3px;
+           background:rgba(192,57,43,.10);color:var(--red);margin-left:6px;vertical-align:2px}
+  .tx code{font-family:Consolas,monospace;font-size:12px;background:rgba(34,48,79,.06);padding:1px 5px;border-radius:3px}
+
+  /* 引线 */
+  .lead{position:absolute;left:-96px;top:16px;width:96px;height:1px;background:rgba(34,48,79,.35)}
+  .lead::after{content:"";position:absolute;left:0;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+  .row.a .lead::after{background:var(--red)}
+  .row.b .lead::after{background:var(--ink2)}
+  .row.c .lead::after{background:var(--ink3)}
+
+  /* 底部结论 */
+  .verdict{display:flex;gap:18px;margin-top:26px}
+  .v{flex:1;background:rgba(251,247,238,.72);border:1px solid var(--line);border-radius:6px;padding:18px 20px}
+  .v .cap{font-size:11.5px;letter-spacing:.16em;color:var(--ink3);margin-bottom:8px}
+  .v b{font-size:16px}
+  .v p{font-size:13px;line-height:1.8;color:var(--ink2);margin-top:6px}
+  .v.a{border-left:3px solid var(--red)}
+  .v.b{border-left:3px solid var(--ink2)}
+</style>
+</head>
+<body>
+  <div class="kicker">知识回响 · ECHO CLEO / P2 卡牌 / 术语对照</div>
+  <h1>一张卡上，<em>「工艺」</em>和<em>「卡面」</em>各指哪一块</h1>
+  <div class="sub">同一张卡只分三块：外圈那道框、中间那幅画、底部那行字。我说的「工艺」只动第一块，「卡面」只动第二块 —— 两块互不影响。</div>
+  <div class="rule"></div>
+
+  <div class="stage">
+    <div class="card">
+      <div class="frame"></div>
+      <div class="art"><img src="../../public/cards/pixel/sr.png" alt=""></div>
+      <div class="meta">
+        <div class="w">arch</div>
+        <div class="p">/ɑːtʃ/</div>
+        <div class="z">n. 拱门</div>
+      </div>
+    </div>
+
+    <div class="ann">
+      <div class="row a">
+        <div class="lead"></div>
+        <div class="num">1</div>
+        <div class="tx">
+          <b>卡框 = 我说的「工艺」<span class="tag">B 先做这块</span></b>
+          就是贴边那一圈 6–8px 的框线，加上卡片的纸和表面。单线 / 双线、压印凹槽、烫金、击凸、双层裱贴 —— <b style="display:inline;font-size:14px">全在这一圈上做</b>。<br>
+          判据：闭着眼睛摸，四档的手感应该不一样。
+        </div>
+      </div>
+
+      <div class="row b">
+        <div class="lead"></div>
+        <div class="num">2</div>
+        <div class="tx">
+          <b>中间那幅画 = 我说的「卡面」<span class="tag">A 先做这块</span></b>
+          现在这四张（书架 / 台灯 / 走廊 / 鸟居）是<b style="display:inline;font-size:14px">深蓝像素图</b>。A 说的是把它换成封面那种手绘二次元 —— 画的<b style="display:inline;font-size:14px">内容和位置不动</b>，只换画风。<br>
+          判据：换完之后，它和封面 UI 摆在一起不打架。
+        </div>
+      </div>
+
+      <div class="row c">
+        <div class="lead"></div>
+        <div class="num">3</div>
+        <div class="tx">
+          <b>底部单词 / 音标 / 中文 = 信息层（A、B 都不动）</b>
+          这块永远由 CSS 叠加，不烧进图里。换插画、换工艺都不会碰到它。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <div class="v a">
+      <div class="cap">A · 换卡面</div>
+      <b>重画中间那幅画</b>
+      <p>4 张（shelf / lamp / echo / blossom）逐个用 AI 出同调手绘版，替换 <code>public/cards/pixel/*.png</code>。改动只在这 4 个文件。</p>
+    </div>
+    <div class="v b">
+      <div class="cap">B · 加工艺</div>
+      <b>改外圈那道框</b>
+      <p>纯 CSS：内阴影做压印、渐变 + mask 做烫金、双层投影做厚度。改 <code>src/styles/card.css</code>，不新增任何图片。</p>
+    </div>
+  </div>
+</body>
+</html>

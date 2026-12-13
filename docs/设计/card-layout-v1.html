@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>卡面版面 v1 · 知识回响 Echo Cleo</title>
+<style>
+  /* ============================================================
+     卡面版面设计稿 v1
+     1em = 卡宽的 1%（卡片 font-size = --w / 100）
+     换尺寸只改 --w，所有内部尺寸等比，不需要第二套图
+     ============================================================ */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --paper:   #f4efe4;
+    --paper-2: #e9e1d0;
+    --ink:     #22304f;
+    --ink-2:   #2c3a63;
+    --ink-soft:#5b6580;
+    --red:     #c0392b;
+    --red-d:   #a02a20;
+    --gold:    #b3925a;
+    --gold-l:  #d8b46a;
+    --bg:      #e7e1d5;
+  }
+
+  html { width: 1440px; }
+  body {
+    width: 1440px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .screen {
+    width: 1440px;
+    height: 1000px;
+    overflow: hidden;
+    position: relative;
+    padding: 46px 56px;
+    border-bottom: 1px dashed rgba(34, 48, 79, .12);
+  }
+
+  /* ---------- 通用文字 ---------- */
+  .kicker { font-size: 12px; letter-spacing: .26em; color: var(--ink-soft); text-transform: uppercase; }
+  h1 { font-size: 34px; font-weight: 600; letter-spacing: .04em; margin-top: 8px; }
+  h2 { font-size: 21px; font-weight: 600; letter-spacing: .04em; }
+  .lead { font-size: 13px; line-height: 1.95; color: var(--ink-soft); }
+  .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 22px; }
+  .sec-head .tag {
+    font-size: 11px; letter-spacing: .16em; color: #fff;
+    background: var(--ink); padding: 4px 9px; border-radius: 3px;
+  }
+  .num-dot {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--red); color: #fff;
+    font-size: 11px; font-weight: 700; flex: none;
+  }
+
+  /* ============================================================
+     卡面本体
+     ============================================================ */
+  .card {
+    position: relative;
+    width: var(--w);
+    height: calc(var(--w) * 86 / 59);
+    font-size: calc(var(--w) / 100);
+    border-radius: 5.9em;
+    isolation: isolate;
+    background:
+      radial-gradient(120% 80% at 50% -14%, #fffdf6 0%, transparent 58%),
+      linear-gradient(162deg, var(--p1) 0%, var(--p2) 56%, var(--p3) 100%);
+    box-shadow:
+      0 1.6em 3.4em rgba(34, 48, 79, .20),
+      0 .35em .8em rgba(34, 48, 79, .10);
+    color: var(--ink);
+  }
+
+  /* 1 底纹层：纸纹（所有稀有度都有，密度按档位变） */
+  .c-paper {
+    position: absolute; inset: 0; border-radius: inherit; z-index: 1;
+    background:
+      repeating-linear-gradient(0deg, rgba(120, 100, 60, .05) 0 .1em, transparent .1em .52em),
+      repeating-linear-gradient(90deg, rgba(120, 100, 60, .035) 0 .1em, transparent .1em .78em);
+    mix-blend-mode: multiply;
+    opacity: .85;
+  }
+  /* 底纹层：放射线（SR / SSR） */
+  .c-rays {
+    position: absolute; inset: 0; border-radius: inherit; z-index: 2;
+    background: conic-gradient(from 0deg at 50% 44%,
+      transparent 0deg 5deg,
+      var(--rc-soft) 5deg 11deg);
+    opacity: 0;
+    transition: opacity .2s;
+  }
+  /* 底纹层：45° 斜线（R） */
+  .c-diag {
+    position: absolute; inset: 0; border-radius: inherit; z-index: 2;
+    background: repeating-linear-gradient(45deg,
+      rgba(60, 140, 232, .10) 0 .12em, transparent .12em .9em);
+    opacity: 0;
+  }
+
+  /* 2 边框层：双线 / 渐变描边 */
+  .c-ring {
+    position: absolute; inset: 0; border-radius: 5.9em; z-index: 6;
+    padding: var(--line);
+    background: var(--ring-paint);
+    -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+  /* 内框线（成长态叠加的细线画在它上面） */
+  .c-inner {
+    position: absolute; inset: 4.2em; border-radius: 3.4em; z-index: 3;
+    border: .18em solid var(--inner-c);
+  }
+  /* SSR 第二环 */
+  .c-ring2 {
+    position: absolute; inset: 4.6em; border-radius: 3.2em; z-index: 6;
+    border: .16em solid var(--gold);
+    opacity: 0;
+  }
+
+  /* 3 装饰层：四角 L 形角饰 */
+  .c-corner {
+    position: absolute; width: 5.2em; height: 5.2em; z-index: 7;
+    opacity: 0;
+  }
+  .c-corner::before,
+  .c-corner::after {
+    content: ""; position: absolute; background: var(--deco-c);
+  }
+  .c-corner::before { width: 100%; height: .34em; }
+  .c-corner::after  { width: .34em; height: 100%; }
+  .c-corner.tl { top: 2.6em; left: 2.6em; }
+  .c-corner.tr { top: 2.6em; right: 2.6em; transform: scaleX(-1); }
+  .c-corner.bl { bottom: 2.6em; left: 2.6em; transform: scaleY(-1); }
+  .c-corner.br { bottom: 2.6em; right: 2.6em; transform: scale(-1); }
+
+  /* 穿插叠压：标题区双横线，被插画压住中段 */
+  .c-rule {
+    position: absolute; left: 4.8em; right: 4.8em; height: 0;
+    border-top: .16em solid rgba(34, 48, 79, .45);
+    z-index: 3;
+  }
+  .c-rule.a { bottom: 33.6em; }
+  .c-rule.b { bottom: 35.1em; border-top-color: rgba(34, 48, 79, .22); }
+
+  /* 4 内容层：插画窗 */
+  .c-art {
+    position: absolute; left: 5.4em; right: 5.4em; top: 9.2em; bottom: 33.4em;
+    border-radius: 2.2em; z-index: 4;
+    overflow: hidden;
+    border: .2em solid rgba(34, 48, 79, .85);
+    box-shadow:
+      inset 0 0 2.4em rgba(20, 27, 46, .22),
+      inset 0 .4em 1em rgba(20, 27, 46, .18);
+    background: #1a2338;
+  }
+  .c-art img {
+    display: block; width: 100%; height: 100%;
+    object-fit: cover; object-position: 50% 42%;
+    image-rendering: pixelated;
+    filter: saturate(1.02) contrast(1.02);
+  }
+  /* 插画底部压暗一点，标题区过渡 */
+  .c-art::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(10,14,26,.10) 0%, transparent 30%, rgba(10,14,26,.30) 100%);
+    pointer-events: none;
+  }
+
+  /* 箔面高光（叠在插画上） */
+  .c-foil {
+    position: absolute; inset: 0; border-radius: inherit; z-index: 5;
+    background: linear-gradient(112deg,
+      transparent 30%, rgba(255, 250, 226, .55) 44%,
+      rgba(255, 255, 255, .18) 50%, transparent 62%);
+    mix-blend-mode: soft-light;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* 阶段徽章（压住插画左上角） */
+  .c-badge {
+    position: absolute; top: 7.8em; left: 6.6em;
+    width: 12.6em; height: 12.6em; border-radius: 50%;
+    z-index: 8;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: .5em;
+    background: radial-gradient(circle at 36% 28%, #fffdf7 0%, #f4ede0 52%, #e6dcc6 100%);
+    border: .3em solid var(--ink);
+    box-shadow: 0 .5em 1em rgba(34, 48, 79, .25), inset 0 0 0 .22em rgba(255, 255, 255, .5);
+  }
+  .c-badge svg { width: 5.6em; height: 5.6em; display: block; }
+  .c-badge b {
+    font-size: 2.15em; font-weight: 600; letter-spacing: .12em;
+    color: var(--ink-soft); line-height: 1;
+  }
+
+  /* 稀有度菱形（角色眉心菱形的母题） */
+  .c-rarity {
+    position: absolute; top: 8.2em; right: 8.2em;
+    width: 10.4em; height: 10.4em;
+    transform: rotate(45deg);
+    z-index: 8;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 34% 26%, #fffdf6, #efe6d3);
+    border: .3em solid var(--rc);
+    box-shadow: 0 .4em .9em rgba(34, 48, 79, .22);
+  }
+  .c-rarity span {
+    transform: rotate(-45deg);
+    font-size: 3.1em; font-weight: 700; letter-spacing: .04em;
+    color: var(--rc-deep);
+    line-height: 1;
+  }
+
+  /* 标题区 */
+  .c-cap {
+    position: absolute; left: 4.6em; right: 4.6em; bottom: 0; height: 33em;
+    z-index: 7;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: flex-end;
+    padding-bottom: 6.6em;
+    text-align: center;
+  }
+  .c-word {
+    font-family: Georgia, "Times New Roman", "Songti SC", serif;
+    font-size: 10.6em; line-height: 1; letter-spacing: .01em;
+    color: var(--ink);
+  }
+  .c-ph {
+    font-size: 3.3em; letter-spacing: .05em; margin-top: 1.5em;
+    color: var(--ink-soft);
+    font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+  .c-zh {
+    font-size: 4.2em; letter-spacing: .14em; margin-top: 1em;
+    color: var(--ink-2);
+  }
+
+  /* 浇水进度：3 个墨点（0/1/2/3） */
+  .c-pips {
+    position: absolute; left: 0; right: 0; bottom: 2.7em;
+    z-index: 7;
+    display: flex; align-items: center; justify-content: center; gap: 1.7em;
+  }
+  .c-pips i {
+    width: 1.55em; height: 1.55em; border-radius: 50%;
+    border: .22em solid rgba(34, 48, 79, .45);
+  }
+  .c-pips i.on { background: var(--ink); border-color: var(--ink); }
+  .c-pips::before, .c-pips::after {
+    content: ""; width: 5em; height: .14em; background: rgba(34, 48, 79, .28);
+  }
+
+  /* 朱印（唯一的不对称落款，压住框线） */
+  .c-seal {
+    position: absolute; width: 9.2em; height: 9.2em; z-index: 9;
+    display: none;
+    opacity: .93;
+    filter: drop-shadow(0 .2em .25em rgba(90, 30, 20, .25));
+  }
+  .c-seal svg { width: 100%; height: 100%; display: block; }
+  .c-seal.s1 { left: 3.2em; bottom: 3em; }
+  .c-seal.s2 { right: 3.2em; bottom: 3em; }
+
+  /* ---------- 稀有度轴：只给变量 ---------- */
+  .card[data-rarity="N"] {
+    --rc: #8a93a8; --rc-deep: #5f687d; --rc-soft: rgba(138, 147, 168, .13);
+    --line: .85em; --ring-paint: var(--rc);
+    --inner-c: rgba(34, 48, 79, .55); --deco-c: #8a93a8;
+    /* 纸色偏移：N 最冷、最灰，像一张旧便签 */
+    --p1: #f3f1ea; --p2: #ebe8de; --p3: #e1ddd0;
+  }
+  .card[data-rarity="R"] {
+    --rc: #3c8ce8; --rc-deep: #2a639f; --rc-soft: rgba(60, 140, 232, .14);
+    --line: 1.05em;
+    --ring-paint: linear-gradient(140deg, #3c8ce8, #7fb6f2 45%, #2a639f);
+    --inner-c: rgba(42, 99, 159, .7); --deco-c: #3c8ce8;
+    /* 纸色偏移：R 偏冷蓝，夜读桌面反光 */
+    --p1: #eff2f7; --p2: #e7ebf2; --p3: #dde2eb;
+  }
+  .card[data-rarity="SR"] {
+    --rc: #6e5aa8; --rc-deep: #4b3c78; --rc-soft: rgba(110, 90, 168, .16);
+    --line: 1.15em;
+    --ring-paint: linear-gradient(140deg, #d8b46a, #6e5aa8 42%, #d8b46a 78%, #4b3c78);
+    --inner-c: rgba(110, 90, 168, .8); --deco-c: #b3925a;
+    /* 纸色偏移：SR 偏紫灰，薄暮的纸 */
+    --p1: #f5f0f2; --p2: #ebe4ea; --p3: #e1d7e1;
+  }
+  .card[data-rarity="SSR"] {
+    --rc: #e8b84b; --rc-deep: #8a6a22; --rc-soft: rgba(232, 184, 75, .18);
+    --line: 1.5em;
+    --ring-paint: linear-gradient(140deg, #f6d98a, #e8b84b 40%, #b3925a 72%, #f6d98a);
+    --inner-c: rgba(179, 146, 90, .9); --deco-c: #d8b46a;
+    /* 纸色偏移：SSR 偏暖金，像被灯照久了的纸 */
+    --p1: #fbf5e6; --p2: #f2e8d2; --p3: #e7dab8;
+  }
+
+  /* SSR：框外留纸边 + 第二环 */
+  .card[data-rarity="SSR"] .c-ring { inset: 1.7em; border-radius: 4.6em; }
+  .card[data-rarity="SSR"] .c-ring2 { opacity: .85; }
+  .card[data-rarity="SSR"] .c-foil { opacity: .95; }
+
+  /* 稀有度底纹开关 */
+  .card[data-rarity="R"] .c-diag { opacity: 1; }
+  .card[data-rarity="SR"] .c-rays,
+  .card[data-rarity="SSR"] .c-rays { opacity: .55; }
+  .card[data-rarity="SR"] .c-foil { opacity: .38; }
+
+  /* 角饰：R 右上 1 枚；SR/SSR 四角 */
+  .card[data-rarity="R"] .c-corner.tr { opacity: 1; }
+  .card[data-rarity="SR"] .c-corner,
+  .card[data-rarity="SSR"] .c-corner { opacity: 1; }
+
+  /* ---------- 成长轴：只叠加 ---------- */
+  .card[data-stage="sprout"] .c-inner {
+    box-shadow: inset 0 0 0 .16em rgba(34, 48, 79, .35);
+  }
+  .card[data-stage="bud"] .c-badge { border-color: var(--gold); }
+  .card[data-stage="bloom"] .c-inner {
+    border-color: var(--gold-l);
+    box-shadow: inset 0 0 0 .16em rgba(216, 180, 106, .55);
+  }
+  .card[data-stage="bloom"] {
+    box-shadow:
+      0 1.6em 3.4em rgba(34, 48, 79, .20),
+      0 0 2.4em rgba(232, 184, 75, .45);
+  }
+  .card[data-stage="bloom"] .c-badge { box-shadow: 0 .5em 1em rgba(34, 48, 79, .25), 0 0 0 .55em rgba(216, 180, 106, .55); }
+  .card[data-rarity="SSR"] .c-seal.s1 { display: block; }
+  .card[data-stage="bloom"] .c-seal.s1 { display: block; }
+  .card[data-rarity="SSR"][data-stage="bloom"] .c-seal.s2 { display: block; }
+
+  /* ---------- 卡背 ---------- */
+  .card.c-back .c-art { display: none; }
+  .c-back-mark {
+    position: absolute; inset: 7em; z-index: 5;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .c-back-mark svg { width: 100%; height: 100%; }
+  .card.c-back .c-cap, .card.c-back .c-pips,
+  .card.c-back .c-badge, .card.c-back .c-rarity { display: none; }
+  .card.c-back .c-seal.s1 { display: block; }
+
+  /* ============================================================
+     页面各屏
+     ============================================================ */
+  /* --- 封面 --- */
+  .cover-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 60px; margin-top: 42px; }
+  .cover-cards { display: flex; gap: 26px; align-items: flex-start; justify-content: center; }
+  .cover-notes { display: flex; flex-direction: column; gap: 18px; margin-top: 36px; }
+  .note {
+    display: flex; gap: 14px; padding: 15px 18px;
+    background: rgba(255, 255, 255, .52);
+    border: 1px solid rgba(34, 48, 79, .12);
+    border-radius: 4px;
+  }
+  .note h3 { font-size: 14px; font-weight: 600; margin-bottom: 5px; letter-spacing: .02em; }
+  .note p { font-size: 12px; line-height: 1.8; color: var(--ink-soft); }
+  .motif-row { display: flex; gap: 26px; margin-top: 22px; }
+  .motif { text-align: center; font-size: 11px; color: var(--ink-soft); }
+  .motif svg { display: block; width: 64px; height: 64px; margin: 0 auto 6px; }
+
+  /* --- 解剖 --- */
+  .anatomy { display: grid; grid-template-columns: 560px 1fr; gap: 58px; margin-top: 10px; }
+  .anatomy-card { position: relative; width: 440px; margin: 0 auto; }
+  .pin {
+    position: absolute; z-index: 20;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--red); color: #fff;
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .3);
+    border: 2px solid #fff;
+  }
+  .anatomy-list { display: flex; flex-direction: column; gap: 13px; padding-top: 6px; }
+  .arow { display: flex; gap: 12px; align-items: flex-start; }
+  .arow .num-dot { margin-top: 2px; }
+  .arow h4 { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+  .arow p { font-size: 12px; line-height: 1.75; color: var(--ink-soft); }
+
+  /* --- 16 格 --- */
+  #s3 { padding-top: 30px; padding-bottom: 16px; }
+  #s3 .sec-head { margin-bottom: 10px; }
+  .matrix { display: grid; grid-template-columns: 62px repeat(4, 1fr); gap: 8px 12px; margin-top: 2px; }
+  .mx-head {
+    font-size: 11px; letter-spacing: .14em; color: var(--ink-soft);
+    text-align: center; text-transform: uppercase; padding-bottom: 2px;
+  }
+  .mx-row {
+    writing-mode: vertical-rl; text-orientation: mixed;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; letter-spacing: .3em; color: var(--ink-soft);
+  }
+  .mx-cell { display: flex; align-items: center; justify-content: center; }
+
+  /* --- 卡背 / 尺寸 --- */
+  .back-grid { display: grid; grid-template-columns: 360px 1fr; gap: 54px; margin-top: 8px; }
+  .size-block { display: flex; flex-direction: column; gap: 26px; }
+  .size-block h4 { font-size: 13px; font-weight: 600; margin-bottom: 10px; letter-spacing: .04em; }
+  .shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .row-item {
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(255, 255, 255, .55);
+    border: 1px solid rgba(34, 48, 79, .12);
+    border-radius: 4px; padding: 9px 12px;
+  }
+  .row-item .meta { font-size: 11px; color: var(--ink-soft); line-height: 1.6; }
+  .row-item .meta b { display: block; font-size: 13px; color: var(--ink); font-weight: 600; }
+
+  /* --- 主题 --- */
+  .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 14px; }
+  .theme-cell { padding: 26px 22px 30px; border-radius: 6px; text-align: center; }
+  .theme-cell .tname { font-size: 13px; letter-spacing: .1em; margin-bottom: 16px; font-weight: 600; }
+  .theme-cell .tnote { font-size: 11px; line-height: 1.8; margin-top: 16px; opacity: .8; }
+  .theme-paper { background: #efe9dd; color: var(--ink); }
+  .theme-night { background: #131a2a; color: #cfd8e6; }
+  .theme-jade  { background: #e4e9e0; color: #26382f; }
+
+  /* --- 色彩系统 --- */
+  .color-top { display: grid; grid-template-columns: 300px 1fr; gap: 34px; margin-top: 4px; align-items: start; }
+  .color-src img {
+    width: 300px; height: 148px; object-fit: cover; object-position: 50% 14%;
+    display: block; border-radius: 4px; border: 1px solid rgba(34, 48, 79, .15);
+  }
+  .color-src p { font-size: 11px; line-height: 1.8; color: var(--ink-soft); margin-top: 8px; }
+  .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .sw { border-radius: 4px; overflow: hidden; border: 1px solid rgba(34, 48, 79, .12); background: #fff; }
+  .sw .chip { height: 50px; }
+  .sw .info { padding: 7px 10px 9px; font-size: 11px; line-height: 1.6; color: var(--ink-soft); }
+  .sw .info b { display: block; font-size: 12px; color: var(--ink); letter-spacing: .02em; margin-bottom: 1px; }
+  .sw .info code { font-size: 10px; color: #8a6a22; }
+
+  .value-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 18px; }
+  .val .bar { height: 42px; border-radius: 3px; border: 1px solid rgba(0, 0, 0, .06); }
+  .val .cap { font-size: 11px; line-height: 1.6; color: var(--ink-soft); margin-top: 6px; }
+  .val .cap b { color: var(--ink); }
+
+  .ratio-wrap { display: grid; grid-template-columns: 1.12fr .88fr; gap: 32px; margin-top: 20px; align-items: start; }
+  .ratio-bar { display: flex; height: 30px; border-radius: 4px; overflow: hidden; border: 1px solid rgba(34, 48, 79, .12); }
+  .ratio-bar span { display: flex; align-items: center; justify-content: center; font-size: 10px; letter-spacing: .04em; color: #fff; }
+  .ratio-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 9px; font-size: 11px; color: var(--ink-soft); }
+  .ratio-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .temp-row { display: flex; flex-direction: column; gap: 8px; }
+  .temp { display: flex; align-items: center; gap: 9px; font-size: 11px; color: var(--ink-soft); }
+  .temp b { width: 30px; color: var(--ink); font-size: 11px; flex: none; }
+  .temp .line { flex: 1; height: 15px; border-radius: 2px; }
+
+  .weak-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+  .weak { border: 1px solid rgba(34, 48, 79, .12); border-radius: 4px; background: #fff; padding: 11px 14px 12px; }
+  .weak .demo { height: 32px; border-radius: 2px; background: #f2ecdd; margin-bottom: 8px; }
+  .weak .demo.hard { box-shadow: inset 0 0 0 2px #000; }
+  .weak .demo.soft { box-shadow: inset 0 0 0 1.4px rgba(34, 48, 79, .45); }
+  .weak h5 { font-size: 12px; margin-bottom: 3px; }
+  .weak p { font-size: 11px; line-height: 1.7; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     S1 封面 + 设计依据
+     ============================================================ -->
+<section class="screen" id="s1">
+  <div class="kicker">知识回响 · Echo Cleo　/　P2 卡牌　/　card layout v1</div>
+  <h1>卡面版面设计</h1>
+  <p class="lead" style="margin-top:10px;max-width:900px;">
+    同一个版面，靠「稀有度（天生）× 成长态（浇水）」两轴工艺组合出 16 种卡面；
+    插画只有 4 张，换卡只换图与两个属性，不动框。<b>图内永远无字</b>，文字全部由 CSS 叠加。
+  </p>
+
+  <div class="cover-grid">
+    <div class="cover-cards" id="coverCards"></div>
+
+    <div>
+      <div class="cover-notes">
+        <div class="note">
+          <span class="num-dot">1</span>
+          <div>
+            <h3>四层模板，不是画出来的</h3>
+            <p>底纹 / 边框 / 装饰 / 内容四层各自独立。换一张卡只改 <code>artSrc</code> 与 <code>data-rarity</code>、<code>data-stage</code>，前三层完全不动 —— 这是「一张卡 5 小时」不可能手绘 1500 张的唯一解法。</p>
+          </div>
+        </div>
+        <div class="note">
+          <span class="num-dot">2</span>
+          <div>
+            <h3>双线框 + 极坐标放射 + 朱印</h3>
+            <p>双线框取「偏移路径」的双重描边，放射底纹取「极坐标放射线」，朱印压住框线形成前后关系。三者都用 CSS 画，不新增图片。</p>
+          </div>
+        </div>
+        <div class="note">
+          <span class="num-dot">3</span>
+          <div>
+            <h3>对称 · 化简 · 穿插叠压</h3>
+            <p>主体左右对称；只保留「阶段徽章 / 稀有度 / 单词 / 音标 / 中文 / 进度」六件事；插画压住内框与双横线、徽章压住插画角、朱印压住外框 —— 三层穿插才有纵深。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="motif-row">
+        <div class="motif">
+          <svg viewBox="0 0 64 64"><path d="M32 8 52 32 32 56 12 32Z" fill="none" stroke="#c0392b" stroke-width="2.4"/><path d="M32 20 42 32 32 44 22 32Z" fill="#c0392b" opacity=".85"/></svg>
+          眉心红菱 → 稀有度
+        </div>
+        <div class="motif">
+          <svg viewBox="0 0 64 64"><path d="M14 46 22 16 34 34Z" fill="#f7f3e8" stroke="#22304f" stroke-width="2"/><path d="M50 46 42 16 30 34Z" fill="#f7f3e8" stroke="#22304f" stroke-width="2"/><path d="M22 40 27 26 32 36Z" fill="#f6a6b8"/><path d="M42 40 37 26 32 36Z" fill="#f6a6b8"/></svg>
+          狐耳 → 角饰 / 卡背
+        </div>
+        <div class="motif">
+          <svg viewBox="0 0 64 64"><path d="M12 18h40v28H12z" fill="#c0392b"/><path d="M19 25h26v14H19z" fill="none" stroke="#f4efe4" stroke-width="2.4"/><path d="M27 32h10v7H27z" fill="none" stroke="#f4efe4" stroke-width="2.2"/></svg>
+          回纹 → 朱印
+        </div>
+        <div class="motif">
+          <svg viewBox="0 0 64 64"><path d="M16 30c8-14 20-6 22-16M18 40c10-12 18-2 24-12M22 50c8-8 14-2 20-8" fill="none" stroke="#22304f" stroke-width="2.4" stroke-linecap="round" opacity=".75"/></svg>
+          尾巴弧线 → 放射纹
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     S2 单卡解剖
+     ============================================================ -->
+<section class="screen" id="s2">
+  <div class="sec-head">
+    <span class="tag">01</span>
+    <h2>一张卡的层次与尺寸</h2>
+    <span class="lead">以 SSR · bloom · blossom 为例；1em = 卡宽 1%，所有数值随卡等比</span>
+  </div>
+
+  <div class="anatomy">
+    <div class="anatomy-card" id="anatomyCard"></div>
+    <div class="anatomy-list">
+      <div class="arow"><span class="num-dot">1</span><div><h4>底纹层（纸纹 / 斜纹 / 放射）</h4><p>纸纹全档位保留；R 加 45° 细斜线；SR/SSR 加极坐标放射。不铺满、不抢画面，只做「这张纸有材质」。</p></div></div>
+      <div class="arow"><span class="num-dot">2</span><div><h4>边框层（单线 / 双线 / 渐变 / 双层）</h4><p>N 单线 → R 双线 → SR 金紫渐变 → SSR 双层框 + 外留纸边。四档并排不看字也能分出贵贱。</p></div></div>
+      <div class="arow"><span class="num-dot">3</span><div><h4>装饰层（角饰 + 朱印 + 双横线）</h4><p>角饰是 L 形折线：R 右上 1 枚，SR/SSR 四角。朱印 24×24 比例的方形印，<b>印内是回纹不是字</b>。</p></div></div>
+      <div class="arow"><span class="num-dot">4</span><div><h4>插画窗（唯一可变的一层）</h4><p>59:86 的图按 cover 铺满；底部压暗 18% 给标题让位。图里绝不含字，标题、稀有度、阶段全部 CSS 叠。</p></div></div>
+      <div class="arow"><span class="num-dot">5</span><div><h4>阶段徽章（压住插画左上角）</h4><p>种子 / 两叶 / 花苞 / 开花四个图形，加 0–3 个墨点表示浇过几次水 —— 不用写「距下次复习还有 X 天」。</p></div></div>
+      <div class="arow"><span class="num-dot">6</span><div><h4>稀有度菱形（眉心红菱的母题）</h4><p>左上圆章 = 成长，右上菱形 = 品级。两种形状不会读混；颜色只取 N 灰蓝 / R 冷蓝 / SR 紫 / SSR 金。</p></div></div>
+      <div class="arow"><span class="num-dot">7</span><div><h4>标题区（单词 / 音标 / 中文）</h4><p>Georgia 衬线，居中，字距放开；标题区与插画之间用双横线过渡，横线被插画压住中段，形成穿插。</p></div></div>
+      <div class="arow"><span class="num-dot">8</span><div><h4>朱印（唯一的不对称落款）</h4><p>压在外框左下角：SSR 天生一枚，bloom 再加一枚（右下）。红色只在这里成块出现。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     S3 16 格矩阵
+     ============================================================ -->
+<section class="screen" id="s3">
+  <div class="sec-head">
+    <span class="tag">02</span>
+    <h2>16 套工艺 = 4 张原图 × 16 套框</h2>
+    <span class="lead">同一行是同一张原图（完全不变），只叠不同工艺；同一列看四档稀有度的差距</span>
+  </div>
+  <div class="matrix" id="matrix"></div>
+</section>
+
+<!-- ============================================================
+     S4 卡背 + 尺寸适配
+     ============================================================ -->
+<section class="screen" id="s4">
+  <div class="sec-head">
+    <span class="tag">03</span>
+    <h2>卡背与三种尺寸</h2>
+    <span class="lead">同一套 CSS，只改 --w：详情 420 / 卡册 150 / 列表 64</span>
+  </div>
+
+  <div class="back-grid">
+    <div>
+      <div style="display:flex;justify-content:center" id="backCard"></div>
+      <p class="lead" style="text-align:center;margin-top:18px;max-width:330px;margin-left:auto;margin-right:auto;">
+        卡背：对称同心圆 + 回纹 + 中央菱形；四角狐耳三角。无文字、无编号、无缝可抄的「限量」。
+      </p>
+    </div>
+
+    <div class="size-block">
+      <div>
+        <h4>① 卡册网格（150px）</h4>
+        <div class="shelf" id="shelf"></div>
+      </div>
+      <div>
+        <h4>② 列表行（64px 缩略 + 信息）</h4>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px" id="rows"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     S5 主题对照
+     ============================================================ -->
+<section class="screen" id="s5">
+  <div class="sec-head">
+    <span class="tag">04</span>
+    <h2>三主题下的同一张卡</h2>
+    <span class="lead">卡是纸，本身不换色；换的是页面底色与外发光。验收：暗底上 16 格都不糊</span>
+  </div>
+
+  <div class="theme-grid" id="themes"></div>
+
+  <div style="margin-top:34px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px" id="nightStrip"></div>
+  <p class="lead" style="margin-top:14px;">
+    夜间主题里，纸卡仍是亮面 —— 与暗底形成的高对比反而比白天更清楚，不需要为夜间另做一套卡面。
+  </p>
+</section>
+
+<!-- ============================================================
+     S6 色彩系统
+     ============================================================ -->
+<section class="screen" id="s6">
+  <div class="sec-head">
+    <span class="tag">05</span>
+    <h2>色彩：从她的档案里取色，按明度分级</h2>
+    <span class="lead">视频里那句「用渐变和有等级的色块堆来塑造体积」——落到卡面，就是先定五级明度，再谈颜色</span>
+  </div>
+
+  <div class="color-top">
+    <div class="color-src">
+      <img src="../角色/cleo-ref-chibi.jpg" alt="可莉欧 Q 版三视图">
+      <p><b>取色来源</b>：白水手服 / 藏青领裙 / 绯红领结与发尾 / 异色瞳（左蓝）/ 眉心红菱。<br>卡面不另造色板，每一个颜色都能回答「这是她身上的哪一块」。</p>
+    </div>
+
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#f7f6f2;border-bottom:1px solid #eee"></div>
+        <div class="info"><b>纸白</b><code>#F7F6F2</code><br>水手服 · 卡底主面积</div></div>
+      <div class="sw"><div class="chip" style="background:#f4efe4"></div>
+        <div class="info"><b>暖纸</b><code>#F4EFE4</code><br>和纸母题 · 卡底渐变</div></div>
+      <div class="sw"><div class="chip" style="background:#1e2a4a"></div>
+        <div class="info"><b>藏青</b><code>#1E2A4A</code><br>校服领裙 · 描边与主字</div></div>
+      <div class="sw"><div class="chip" style="background:#d2273f"></div>
+        <div class="info"><b>绯红</b><code>#D2273F</code><br>领结发尾 · 朱印 / 花心（只做点缀）</div></div>
+      <div class="sw"><div class="chip" style="background:#3c8ce8"></div>
+        <div class="info"><b>冰蓝</b><code>#3C8CE8</code><br>左瞳 · R 框 / 冷光</div></div>
+      <div class="sw"><div class="chip" style="background:#b3925a"></div>
+        <div class="info"><b>金</b><code>#B3925A</code><br>工艺色（非角色） · SSR 箔 / bloom 内线</div></div>
+    </div>
+  </div>
+
+  <div class="value-row">
+    <div class="val"><div class="bar" style="background:#f7f6f2"></div><div class="cap"><b>L1 纸面 94%</b><br>卡底、标题区</div></div>
+    <div class="val"><div class="bar" style="background:#e7dcc6"></div><div class="cap"><b>L2 纸暗部 84%</b><br>纸纹、角饰底</div></div>
+    <div class="val"><div class="bar" style="background:#6b7285"></div><div class="cap"><b>L3 中间调 48%</b><br>音标、次级信息</div></div>
+    <div class="val"><div class="bar" style="background:#22304f"></div><div class="cap"><b>L4 墨 22%</b><br>单词、框线、徽章</div></div>
+    <div class="val"><div class="bar" style="background:#a02a20"></div><div class="cap"><b>L5 朱印暗 30%</b><br>印章阴影、暗部</div></div>
+  </div>
+
+  <div class="ratio-wrap">
+    <div>
+      <div class="ratio-bar">
+        <span style="flex:62;background:#f1ebdd;color:#5b6580">纸 62</span>
+        <span style="flex:20;background:#22304f">墨 20</span>
+        <span style="flex:12;background:#b3925a">金 12</span>
+        <span style="flex:6;background:#c0392b">朱 6</span>
+      </div>
+      <div class="ratio-legend">
+        <span><i style="background:#f1ebdd;border:1px solid #ddd"></i>纸 62%：底与呼吸</span>
+        <span><i style="background:#22304f"></i>墨 20%：字与框</span>
+        <span><i style="background:#b3925a"></i>金 ≤12%：工艺，只在 SSR / bloom</span>
+        <span><i style="background:#c0392b"></i>朱 ≤6%：只做印章与花心</span>
+      </div>
+      <p class="lead" style="margin-top:8px;font-size:11px">
+        （面积指插画以外的可见色块；插画自身按像素规范的 18 色走，另计。）
+      </p>
+    </div>
+
+    <div>
+      <div class="temp-row">
+        <div class="temp"><b>N</b><span class="line" style="background:linear-gradient(90deg,#a9b0c0,#8a93a8)"></span><span>冷灰 220° 低饱和</span></div>
+        <div class="temp"><b>R</b><span class="line" style="background:linear-gradient(90deg,#a8d2ff,#3c8ce8)"></span><span>冷蓝 210° 中饱和</span></div>
+        <div class="temp"><b>SR</b><span class="line" style="background:linear-gradient(90deg,#b9a6e0,#6e5aa8)"></span><span>紫 262° 过渡</span></div>
+        <div class="temp"><b>SSR</b><span class="line" style="background:linear-gradient(90deg,#f6d98a,#b3925a)"></span><span>暖金 42° 最暖最亮</span></div>
+      </div>
+      <p class="lead" style="margin-top:8px;font-size:11px">
+        四档不是四个色系，是<b>同一条冷→暖的色温曲线</b>：越稀有越暖、越亮。玩家不看字也能感到「这张更贵」。
+      </p>
+    </div>
+  </div>
+
+  <div class="weak-row">
+    <div class="weak">
+      <div class="demo hard"></div>
+      <h5>❌ 硬黑描边（视频里点名的「廉价」）</h5>
+      <p>纯黑 2px 会把卡框从纸面上「抠」出来，像一张贴纸；边缘抢过内容，画面立刻变平。</p>
+    </div>
+    <div class="weak">
+      <div class="demo soft"></div>
+      <h5>✅ 弱对比轮廓（墨 45%）</h5>
+      <p>同样的框，用藏青 45% 并压细，边框退后、插画与文字站出来 ——「让该弱下去的地方弱下去」。</p>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ============================================================
+   数据
+   ============================================================ */
+const RARITY = ['N', 'R', 'SR', 'SSR'];
+const STAGE  = ['seed', 'sprout', 'bud', 'bloom'];
+const STAGE_CN = { seed: 'SEED', sprout: 'SPROUT', bud: 'BUD', bloom: 'BLOOM' };
+
+const ART = {
+  N:   '../../public/cards/pixel/n.png',
+  R:   '../../public/cards/pixel/r.png',
+  SR:  '../../public/cards/pixel/sr.png',
+  SSR: '../../public/cards/pixel/ssr.png'
+};
+
+const WORDS = {
+  N:   [
+    { word: 'shelf',    ph: '/ʃelf/',        zh: 'n. 书架' },
+    { word: 'eraser',   ph: '/ɪˈreɪzə/',     zh: 'n. 橡皮' },
+    { word: 'pencil',   ph: '/ˈpensl/',      zh: 'n. 铅笔' },
+    { word: 'notebook', ph: '/ˈnəʊtbʊk/',    zh: 'n. 笔记本' }
+  ],
+  R:   [
+    { word: 'lamp',     ph: '/læmp/',        zh: 'n. 台灯' },
+    { word: 'kettle',   ph: '/ˈketl/',       zh: 'n. 水壶' },
+    { word: 'curtain',  ph: '/ˈkɜːtn/',      zh: 'n. 窗帘' },
+    { word: 'window',   ph: '/ˈwɪndəʊ/',     zh: 'n. 窗户' }
+  ],
+  SR:  [
+    { word: 'arch',     ph: '/ɑːtʃ/',        zh: 'n. 拱门' },
+    { word: 'corridor', ph: '/ˈkɒrɪdɔː/',    zh: 'n. 走廊' },
+    { word: 'echo',     ph: '/ˈekəʊ/',       zh: 'n. 回声' },
+    { word: 'lantern',  ph: '/ˈlæntən/',      zh: 'n. 灯笼' }
+  ],
+  SSR: [
+    { word: 'torii',    ph: '/ˈtɔːriː/',     zh: 'n. 鸟居' },
+    { word: 'snowfall', ph: '/ˈsnəʊfɔːl/',   zh: 'n. 降雪' },
+    { word: 'dawn',     ph: '/dɔːn/',        zh: 'n. 黎明' },
+    { word: 'blossom',  ph: '/ˈblɒsəm/',     zh: 'n. 开花' }
+  ]
+};
+
+/* ---------- SVG 素材 ---------- */
+const BADGE_SVG = {
+  seed: `<svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 6.6c2.7 0 4.6 2.1 4.6 4.9 0 2.9-2 4.9-4.6 4.9s-4.6-2-4.6-4.9c0-2.8 1.9-4.9 4.6-4.9z" fill="#22304f"/>
+    <path d="M5.6 18.6h12.8" stroke="#22304f" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M12 9.3c-.9.6-1.3 1.4-1.3 2.4" stroke="#f4efe4" stroke-width="1" stroke-linecap="round" opacity=".6"/>
+  </svg>`,
+  sprout: `<svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 20V10.4" stroke="#2f6b47" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M12 12.4c0-3.1 2.3-5 5.2-5 0 3.1-2.1 5.2-5.2 5z" fill="#5ba86b"/>
+    <path d="M12 15.1c0-2.7-2.1-4.4-4.6-4.4 0 2.7 1.9 4.6 4.6 4.4z" fill="#2f6b47"/>
+  </svg>`,
+  bud: `<svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 20.2V13.6" stroke="#2f6b47" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M12 4.4c2.9 0 4.8 2.5 4.8 5.5 0 2.5-2 4.4-4.8 4.4s-4.8-1.9-4.8-4.4c0-3 1.9-5.5 4.8-5.5z" fill="#6e5aa8"/>
+    <path d="M12 6.1c-.7 1.6-.7 3.3 0 5" stroke="#e9e1f6" stroke-width="1" stroke-linecap="round" opacity=".85"/>
+    <path d="M9.6 15.4c.8.7 1.6 1 2.4 1s1.6-.3 2.4-1" stroke="#2f6b47" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+  </svg>`,
+  bloom: `<svg viewBox="0 0 24 24" aria-hidden="true">
+    <g fill="#c0392b">
+      <ellipse cx="12" cy="6.6" rx="2.5" ry="3.3"/>
+      <ellipse cx="12" cy="6.6" rx="2.5" ry="3.3" transform="rotate(72 12 12)"/>
+      <ellipse cx="12" cy="6.6" rx="2.5" ry="3.3" transform="rotate(144 12 12)"/>
+      <ellipse cx="12" cy="6.6" rx="2.5" ry="3.3" transform="rotate(216 12 12)"/>
+      <ellipse cx="12" cy="6.6" rx="2.5" ry="3.3" transform="rotate(288 12 12)"/>
+    </g>
+    <circle cx="12" cy="12" r="2.3" fill="#e8b84b"/>
+    <circle cx="12" cy="12" r="1" fill="#8a6a22" opacity=".55"/>
+  </svg>`
+};
+
+const SEAL_SVG = `<svg viewBox="0 0 40 40" aria-hidden="true">
+  <rect x="0" y="0" width="40" height="40" rx="3.5" fill="#c0392b"/>
+  <rect x="1.6" y="1.6" width="36.8" height="36.8" rx="2.6" fill="none" stroke="#f4efe4" stroke-width="1.1" opacity=".65"/>
+  <path d="M9.5 9.5h21v21h-21z" fill="none" stroke="#f4efe4" stroke-width="2.4"/>
+  <path d="M15.4 15.4h9.2v9.2h-9.2z" fill="none" stroke="#f4efe4" stroke-width="2.1"/>
+  <rect x="19.2" y="19.2" width="1.6" height="1.6" fill="#f4efe4"/>
+</svg>`;
+
+const PIPS = n => ({
+  html: `<span class="c-pips">${[0,1,2].map(i => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`
+});
+
+/* ============================================================
+   卡片工厂
+   ============================================================ */
+function cardHTML({ rarity, stage, w, word, ph, zh, back = false }) {
+  const meta = word ? WORDS[rarity][stage === 'seed' ? 0 : STAGE.indexOf(stage)] : null;
+  const d = word ? { word, ph, zh, ...meta } : { word: '', ph: '', zh: '' };
+  const capData = word ? { word, ph, zh } : { word: d.word, ph: d.ph, zh: d.zh };
+  const water = STAGE.indexOf(stage);
+  return `
+  <article class="card ${back ? 'c-back' : ''}"
+           data-rarity="${rarity}" data-stage="${stage}"
+           style="--w:${w}px"
+           role="img"
+           aria-label="${capData.word || '卡背'}（${rarity} · ${stage}）">
+    <span class="c-paper"></span>
+    <span class="c-diag"></span>
+    <span class="c-rays"></span>
+    <div class="c-rule a"></div>
+    <div class="c-rule b"></div>
+    <div class="c-art">${back ? '' : `<img src="${ART[rarity]}" alt="" draggable="false">`}</div>
+    <span class="c-foil"></span>
+    <div class="c-inner"></div>
+    <div class="c-ring"></div>
+    <div class="c-ring2"></div>
+    <div class="c-corner tl"></div>
+    <div class="c-corner tr"></div>
+    <div class="c-corner bl"></div>
+    <div class="c-corner br"></div>
+    ${back ? `<div class="c-back-mark">${backMarkSVG()}</div>` : `
+      <div class="c-badge">${BADGE_SVG[stage]}<b>${STAGE_CN[stage]}</b></div>
+      <div class="c-rarity"><span>${rarity}</span></div>
+      <div class="c-cap">
+        <div class="c-word">${capData.word}</div>
+        <div class="c-ph">${capData.ph}</div>
+        <div class="c-zh">${capData.zh}</div>
+      </div>
+      <span class="c-pips">${[0,1,2].map(i => `<i class="${i < water ? 'on' : ''}"></i>`).join('')}</span>
+    `}
+    <span class="c-seal s1">${SEAL_SVG}</span>
+    <span class="c-seal s2">${SEAL_SVG}</span>
+  </article>`;
+}
+
+function backMarkSVG() {
+  return `<svg viewBox="0 0 120 120" aria-hidden="true">
+    <circle cx="60" cy="60" r="46" fill="none" stroke="#22304f" stroke-width="1.1" opacity=".55"/>
+    <circle cx="60" cy="60" r="40" fill="none" stroke="#b3925a" stroke-width=".8" opacity=".8"/>
+    <circle cx="60" cy="60" r="27" fill="none" stroke="#22304f" stroke-width=".9" opacity=".45"/>
+    <path d="M60 38 76 60 60 82 44 60Z" fill="none" stroke="#c0392b" stroke-width="1.6"/>
+    <path d="M60 48 68 60 60 72 52 60Z" fill="#c0392b" opacity=".85"/>
+    <g stroke="#22304f" stroke-width=".8" opacity=".55" fill="none">
+      <path d="M30 30h10v10H30zM80 30h10v10H80zM30 80h10v10H30zM80 80h10v10H80z"/>
+    </g>
+    <g fill="none" stroke="#22304f" stroke-width="1.2" opacity=".6">
+      <path d="M18 60c4-9 10-13 16-14M102 60c-4-9-10-13-16-14"/>
+      <path d="M18 60c4 9 10 13 16 14M102 60c-4 9-10 13-16 14"/>
+    </g>
+  </svg>`;
+}
+
+/* ============================================================
+   填充各屏
+   ============================================================ */
+document.getElementById('coverCards').innerHTML =
+  cardHTML({ rarity: 'N',   stage: 'seed',  w: 176, word: 'shelf',   ph: '/ʃelf/',      zh: 'n. 书架' }) +
+  cardHTML({ rarity: 'R',   stage: 'sprout',w: 176, word: 'lamp',    ph: '/læmp/',      zh: 'n. 台灯' }) +
+  cardHTML({ rarity: 'SR',  stage: 'bud',   w: 176, word: 'echo',    ph: '/ˈekəʊ/',     zh: 'n. 回声' }) +
+  cardHTML({ rarity: 'SSR', stage: 'bloom', w: 176, word: 'blossom', ph: '/ˈblɒsəm/',   zh: 'n. 开花' });
+
+document.getElementById('anatomyCard').innerHTML =
+  cardHTML({ rarity: 'SSR', stage: 'bloom', w: 440, word: 'blossom', ph: '/ˈblɒsəm/', zh: 'n. 开花' });
+
+/* 解剖编号：按卡宽百分比定位 */
+(function pins() {
+  const host = document.getElementById('anatomyCard');
+  const pins = [
+    ['1', '6%',  '14%'], ['2', '93%', '8%'], ['3', '88%', '24%'],
+    ['4', '50%', '46%'], ['5', '16%', '26%'], ['6', '80%', '21%'],
+    ['7', '50%', '84%'], ['8', '9%',  '92%']
+  ];
+  pins.forEach(([n, l, t]) => {
+    const el = document.createElement('span');
+    el.className = 'pin';
+    el.textContent = n;
+    el.style.left = l;
+    el.style.top = t;
+    host.appendChild(el);
+  });
+})();
+
+/* 16 格矩阵 */
+(function matrix() {
+  const host = document.getElementById('matrix');
+  let html = `<div class="mx-head"></div>`
+    + STAGE.map(s => `<div class="mx-head">${STAGE_CN[s]} · ${['0', '1', '2', '3'][STAGE.indexOf(s)]} 次水</div>`).join('');
+
+  RARITY.forEach((r, ri) => {
+    html += `<div class="mx-row">${r} · ${['灰蓝', '冷蓝', '紫', '金'][ri]}</div>`;
+    STAGE.forEach((s, si) => {
+      const w = WORDS[r][si];
+      html += `<div class="mx-cell">${cardHTML({ rarity: r, stage: s, w: 146, ...w })}</div>`;
+    });
+  });
+  host.innerHTML = html;
+})();
+
+/* 卡背 */
+document.getElementById('backCard').innerHTML =
+  cardHTML({ rarity: 'SSR', stage: 'bloom', w: 300, back: true });
+
+/* 卡册 */
+(function shelf() {
+  const picks = [
+    ['N', 'seed', 'shelf'], ['R', 'sprout', 'lamp'],
+    ['SR', 'bud', 'echo'], ['SSR', 'bloom', 'blossom']
+  ];
+  const host = document.getElementById('shelf');
+  host.innerHTML = picks.map(([r, s, word]) => {
+    const item = WORDS[r][STAGE.indexOf(s)];
+    return `<div style="display:flex;justify-content:center">${cardHTML({ rarity: r, stage: s, w: 132, ...item })}</div>`;
+  }).join('');
+})();
+
+/* 列表行 */
+(function rows() {
+  const picks = [
+    ['N', 'bloom', 'shelf', '已掌握'],
+    ['R', 'sprout', 'lamp', '浇 1 次'],
+    ['SR', 'seed', 'echo', '未开始'],
+    ['SSR', 'bud', 'blossom', '浇 2 次']
+  ];
+  const host = document.getElementById('rows');
+  host.innerHTML = picks.map(([r, s, word, note]) => {
+    const item = WORDS[r][STAGE.indexOf(s)];
+    return `<div class="row-item">
+      ${cardHTML({ rarity: r, stage: s, w: 58, ...item })}
+      <div class="meta"><b>${item.word}</b>${item.zh}<br>${r} · ${STAGE_CN[s]} · ${note}</div>
+    </div>`;
+  }).join('');
+})();
+
+/* 主题对照 */
+(function themes() {
+  const host = document.getElementById('themes');
+  const conf = [
+    ['和纸 · 默认', 'theme-paper', '纸 #f4efe4 / 墨 #22304f / 朱 #c0392b', 'R', 'sprout', 'lamp'],
+    ['墨夜 · night', 'theme-night', '底色 #131a2a；卡面仍是亮纸', 'SR', 'bud', 'echo'],
+    ['青笺 · jade', 'theme-jade', '底色 #e4e9e0；纸感偏冷', 'SSR', 'bloom', 'blossom']
+  ];
+  host.innerHTML = conf.map(([name, cls, note, r, s, word]) => {
+    const item = WORDS[r][STAGE.indexOf(s)];
+    return `<div class="theme-cell ${cls}">
+      <div class="tname">${name}</div>
+      <div style="display:flex;justify-content:center">${cardHTML({ rarity: r, stage: s, w: 200, ...item })}</div>
+      <div class="tnote">${note}</div>
+    </div>`;
+  }).join('');
+})();
+
+/* 夜间 16 格抽 4 张 */
+(function nightStrip() {
+  const host = document.getElementById('nightStrip');
+  host.innerHTML = RARITY.map((r, i) => {
+    const s = STAGE[i];
+    const item = WORDS[r][i];
+    return `<div style="background:#131a2a;padding:22px;border-radius:6px;display:flex;justify-content:center">
+      ${cardHTML({ rarity: r, stage: s, w: 170, ...item })}
+    </div>`;
+  }).join('');
+})();
+
+/* ============================================================
+   hash 定位（截图用）
+   ============================================================ */
+/* ============================================================
+   单屏定位（截图用）
+   #s3 或 ?view=s3 → 只显示该屏，不依赖滚动
+   ============================================================ */
+function jump() {
+  const q = new URLSearchParams(location.search).get('view');
+  const id = (location.hash || '').replace('#', '') || q;
+  if (!id) return;
+  const el = document.getElementById(id);
+  if (!el) return;
+  document.querySelectorAll('.screen').forEach(s => {
+    s.style.display = (s === el) ? '' : 'none';
+  });
+  document.body.style.minHeight = '1000px';
+  window.scrollTo(0, 0);
+}
+window.addEventListener('load', () => setTimeout(jump, 60));
+window.addEventListener('hashchange', jump);
+</script>
+</body>
+</html>

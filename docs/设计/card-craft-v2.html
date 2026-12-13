@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>echo-cleo · 卡牌工艺层 v2</title>
+<style>
+/* ============================================================
+   echo-cleo 卡面工艺层 v2
+   主张：稀有度不靠配色区分，靠「这是一张什么工艺的实体卡」
+   + 画风对齐封面：和纸 / 墨线 / 朱印 / 纸厚 / 手账贴片
+   1em = 卡宽 1%
+   ============================================================ */
+:root{
+  --paper:#f4efe4; --paper-hi:#fbf7ee; --paper-lo:#e9e0cc;
+  --ink:#22304f; --ink2:#4b5571; --ink3:#8b90a1;
+  --red:#c0392b; --red-deep:#9c2b21;
+  --gold:#b3925a; --gold-hi:#f0d79a; --gold-lo:#7d5c28;
+  --line:rgba(34,48,79,.14);
+  --rad:3.2em;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{width:1440px}
+body{
+  width:1440px;margin:0 auto;
+  background:
+    radial-gradient(120% 80% at 50% 0%, #fbf7ee 0%, #f2ecdd 60%, #e8e0cd 100%);
+  color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+/* 整页纸纹 */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+  background:
+    repeating-linear-gradient(90deg, rgba(34,48,79,.022) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(0deg, rgba(34,48,79,.018) 0 1px, transparent 1px 4px);
+}
+.screen{position:relative;z-index:1;width:1440px;height:1000px;padding:44px 52px;overflow:hidden}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px}
+.tag{font:600 11px/1 "Consolas",monospace;letter-spacing:.16em;color:var(--paper-hi);
+  background:var(--ink);padding:5px 7px;border-radius:2px}
+h1{font-size:27px;font-weight:700;letter-spacing:.02em}
+h1 em{font-style:normal;color:var(--red)}
+.sub{font-size:12.5px;color:var(--ink2);letter-spacing:.02em}
+.rule{height:1px;background:var(--line);margin:16px 0 26px}
+
+/* ============================================================
+   卡：一张实体纸卡
+   ============================================================ */
+.card{
+  position:relative;width:var(--w);height:calc(var(--w)*1.4576);
+  font-size:calc(var(--w)/100);
+  border-radius:var(--rad);
+  isolation:isolate;
+  --edge: .55em;          /* 纸白边 */
+  --thick: 0em;           /* 纸厚层 */
+}
+/* 纸面 */
+.ck-paper{
+  position:absolute;inset:0;border-radius:inherit;
+  background:
+    radial-gradient(130% 95% at 50% -8%, #fffdf6 0%, var(--paper-hi) 26%, var(--paper) 62%, var(--paper-lo) 100%);
+  box-shadow:
+    0 calc(var(--thick) + .12em) 0 rgba(232,224,205,1),
+    0 calc(var(--thick) + .25em) 0 rgba(216,204,178,1),
+    0 calc(var(--thick) + .9em) 1.6em rgba(34,48,79,.16),
+    0 calc(var(--thick) + .2em) .4em rgba(34,48,79,.10);
+}
+/* 纸纹 */
+.ck-paper::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;opacity:.75;pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg, rgba(34,48,79,.03) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(0deg, rgba(34,48,79,.024) 0 1px, transparent 1px 4px);
+  mix-blend-mode:multiply;
+}
+/* 插画：手账贴片（默认） */
+.ck-art{
+  position:absolute;left:5.6em;right:5.6em;top:8.6em;bottom:34em;
+  background:#fdfbf4;padding:.5em;
+  box-shadow:0 .35em .8em rgba(34,48,79,.20), 0 .08em 0 rgba(34,48,79,.10);
+  transform:rotate(-.4deg);
+  z-index:2;
+}
+.ck-art img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.96)}
+/* 插画底部压暗，给标题让位 */
+.ck-art::after{
+  content:"";position:absolute;left:.5em;right:.5em;bottom:.5em;height:26%;
+  background:linear-gradient(to top, rgba(12,18,32,.42), transparent);
+  pointer-events:none;
+}
+/* 墨线框 */
+.ck-ink{
+  position:absolute;inset:4.2em;border-radius:calc(var(--rad) - 1em);
+  border:.16em solid rgba(34,48,79,.34);z-index:3;pointer-events:none;
+}
+/* 标题 / 音标 / 中文 */
+.ck-title{
+  position:absolute;left:0;right:0;bottom:0;height:33.6em;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  padding-bottom:5.6em;z-index:5;
+}
+.ck-title .w{font-family:Georgia,"Times New Roman",serif;font-size:10.4em;line-height:1;letter-spacing:.01em;color:var(--ink)}
+.ck-title .p{font-size:3.2em;color:rgba(34,48,79,.58);margin-top:1.5em;letter-spacing:.04em}
+.ck-title .z{font-size:4em;color:rgba(34,48,79,.82);margin-top:1.2em;letter-spacing:.14em}
+/* 朱印 */
+.ck-seal{
+  position:absolute;left:3em;bottom:2.8em;width:8.6em;height:8.6em;z-index:6;
+  border:.42em solid rgba(192,57,43,.86);border-radius:.6em;
+  display:grid;place-items:center;transform:rotate(-4deg);
+  background:rgba(192,57,43,.04);
+}
+.ck-seal i{width:4.2em;height:4.2em;border:.34em solid rgba(192,57,43,.62);border-radius:.3em;display:block}
+/* 双横线 */
+.ck-rule{
+  position:absolute;left:5.6em;right:5.6em;bottom:34em;height:1.6em;z-index:4;
+  border-top:.14em solid rgba(34,48,79,.3);
+  border-bottom:.14em solid rgba(34,48,79,.18);
+}
+
+/* ============================================================
+   N · 素卡：单层纸 / 墨线 / 贴片小窗
+   ============================================================ */
+.r-n .ck-ink{border-width:.14em;border-color:rgba(34,48,79,.30)}
+.r-n .ck-art{transform:none;box-shadow:0 .18em .4em rgba(34,48,79,.14)}
+
+/* ============================================================
+   R · 压印卡：覆哑膜 + 内框压凹 + 双线
+   ============================================================ */
+.r-r .ck-ink{
+  border:.1em solid rgba(34,48,79,.40);
+  box-shadow:
+    inset 0 .16em .22em rgba(34,48,79,.11),
+    inset 0 -.13em .2em rgba(255,255,255,.85),
+    inset 0 0 0 .5em rgba(255,255,255,.35);
+}
+.r-r .ck-rule{border-top-color:rgba(34,48,79,.4)}
+.r-r .ck-art{
+  transform:none;
+  box-shadow:0 .3em .7em rgba(34,48,79,.18), inset 0 0 0 .12em rgba(34,48,79,.18);
+}
+
+/* ============================================================
+   SR · 烫金卡：烫金线 + 烫金标题 + 局部 UV + 一条斜光
+   ============================================================ */
+.r-sr .ck-ink{
+  border:.24em solid transparent;
+  background:linear-gradient(102deg,var(--gold-lo),var(--gold-hi) 26%,var(--gold) 46%,var(--gold-lo) 62%,var(--gold-hi) 82%,var(--gold)) border-box;
+  /* 只保留边框区域的渐变，中间必须挖空，否则会盖住插画 */
+  -webkit-mask:linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+          mask:linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+          mask-composite:exclude;
+}
+.r-sr .ck-title .w{
+  background:linear-gradient(102deg,#7d5c28 0%,#f0d79a 24%,#c9a55f 44%,#7d5c28 60%,#f5e3b5 80%,#a9853f 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 .04em 0 rgba(255,255,255,.55));
+}
+.r-sr .ck-art{
+  transform:none;
+  box-shadow:0 .3em .8em rgba(34,48,79,.2), inset 0 0 0 .14em rgba(255,255,255,.5);
+}
+/* 局部 UV：插画上一条斜向亮带 */
+.r-sr .ck-art::before{
+  content:"";position:absolute;inset:.5em;z-index:2;pointer-events:none;
+  background:linear-gradient(108deg,transparent 38%,rgba(255,255,255,.42) 46%,rgba(255,255,255,.10) 52%,transparent 60%);
+  mix-blend-mode:screen;opacity:.9;
+}
+/* 卡面斜光 */
+.r-sr .ck-paper::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(112deg,transparent 44%,rgba(255,255,255,.5) 50%,transparent 57%);
+  mix-blend-mode:soft-light;opacity:.8;
+}
+
+/* ============================================================
+   SSR · 复合卡：双层裱贴 + 全出血 + 击凸 + 镭射 + 齿孔
+   ============================================================ */
+.r-ssr{--thick:.34em}
+.r-ssr .ck-art{
+  inset:0;padding:0;transform:none;box-shadow:none;border-radius:inherit;z-index:2;
+}
+.r-ssr .ck-art img{border-radius:inherit;filter:saturate(1.02) contrast(1.03)}
+.r-ssr .ck-art::after{
+  inset:0;height:auto;border-radius:inherit;
+  background:
+    linear-gradient(to top, rgba(10,16,28,.72) 0%, rgba(10,16,28,.25) 26%, transparent 52%),
+    linear-gradient(to bottom, rgba(10,16,28,.22) 0%, transparent 18%);
+}
+/* 全出血：文字压图，转浅色 */
+.r-ssr .ck-title .w{
+  color:#fdf9ec;
+  background:none;-webkit-text-fill-color:#fdf9ec;
+  text-shadow:0 .09em .22em rgba(0,0,0,.5), 0 .03em 0 rgba(0,0,0,.4);
+}
+.r-ssr .ck-title .p{color:rgba(253,249,236,.72)}
+.r-ssr .ck-title .z{color:rgba(253,249,236,.9)}
+/* 金色刀线 */
+.r-ssr .ck-ink{
+  inset:1.1em;border:.14em solid rgba(240,215,154,.85);
+  border-radius:calc(var(--rad) - .5em);
+  box-shadow:0 0 0 .1em rgba(34,48,79,.25), 0 0 1.6em rgba(240,215,154,.35);
+}
+/* 齿孔（内圈小孔，模切感） */
+.r-ssr .ck-ink::after{
+  content:"";position:absolute;inset:.5em;border-radius:inherit;
+  border:.3em dotted rgba(253,249,236,.42);
+}
+/* 击凸标题（在烫金外再叠一层高光） */
+.r-ssr .ck-title .w::after{content:none}
+/* 镭射扫光 */
+.r-ssr .ck-foil{
+  position:absolute;inset:0;border-radius:inherit;z-index:4;pointer-events:none;
+  background:
+    conic-gradient(from 138deg at 50% 50%,
+      rgba(255,255,255,0) 0deg, rgba(255,120,180,.10) 24deg,
+      rgba(255,230,150,.14) 44deg, rgba(120,220,255,.12) 66deg,
+      rgba(255,255,255,0) 90deg);
+  mix-blend-mode:screen;opacity:.9;
+  -webkit-mask:linear-gradient(112deg, transparent 32%, #000 46%, #000 54%, transparent 68%);
+          mask:linear-gradient(112deg, transparent 32%, #000 46%, #000 54%, transparent 68%);
+}
+/* 击凸朱印 */
+.r-ssr .ck-seal{
+  border-color:rgba(240,215,154,.9);
+  background:rgba(192,57,43,.55);
+  box-shadow:
+    inset 0 .1em .16em rgba(255,255,255,.35),
+    inset 0 -.1em .14em rgba(0,0,0,.25),
+    0 .1em .2em rgba(0,0,0,.2);
+}
+.r-ssr .ck-seal i{border-color:rgba(253,249,236,.8)}
+
+/* 插画处理变体 */
+.v-bleed .ck-art{inset:3.4em}
+.v-bleed .ck-art::after{height:30%}
+.v-full .ck-art{inset:0;padding:0;transform:none;box-shadow:none;border-radius:inherit}
+.v-full .ck-art::after{height:auto;inset:0;border-radius:inherit;
+  background:linear-gradient(to top, rgba(10,16,28,.78) 0%, transparent 46%)}
+
+/* ============================================================
+   版面
+   ============================================================ */
+.row{display:flex;gap:38px;align-items:flex-start}
+.col{flex:1}
+.card-wrap{display:flex;flex-direction:column;align-items:center;gap:16px}
+.cap{font-size:12px;color:var(--ink2);letter-spacing:.04em;text-align:center;line-height:1.7}
+.cap b{color:var(--ink);font-weight:700}
+.cap .k{display:inline-block;font:600 10px/1 "Consolas",monospace;letter-spacing:.1em;
+  color:var(--paper-hi);background:var(--ink2);padding:3px 5px;border-radius:2px;margin-right:5px}
+
+/* ============================================================
+   立体卡雕（多层镂空 + 垫高 + 侧光）
+   ============================================================ */
+.diorama{
+  position:relative;width:var(--w);height:calc(var(--w)*1.4576);
+  transform:perspective(1100px) rotateY(-9deg) rotateX(4deg) rotateZ(.4deg);
+  transform-style:preserve-3d;
+  border-radius:var(--rad);
+  background:#0d1424;
+  box-shadow:
+    0 1.2em 2.4em rgba(34,48,79,.34),
+    0 .4em .8em rgba(34,48,79,.22),
+    0 0 0 .7em var(--paper),
+    0 0 0 .85em rgba(34,48,79,.18);
+}
+.diorama .dl{position:absolute;inset:0;border-radius:calc(var(--rad) - .6em);overflow:hidden}
+.diorama .dl svg{width:100%;height:100%;display:block}
+.diorama .dl1{transform:translateZ(0)}
+.diorama .dl2{transform:translate(-2px,-3px) translateZ(7px);filter:drop-shadow(0 .25em .18em rgba(0,0,0,.55))}
+.diorama .dl3{transform:translate(-4px,-6px) translateZ(15px);filter:drop-shadow(0 .3em .22em rgba(0,0,0,.6))}
+.diorama .dl4{transform:translate(-6px,-9px) translateZ(24px);filter:drop-shadow(0 .35em .26em rgba(0,0,0,.65))}
+/* 侧光：从左上来，压一层暖光 + 右下暗角 */
+.diorama::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:9;
+  background:
+    radial-gradient(90% 70% at 12% 0%, rgba(255,236,196,.20), transparent 58%),
+    radial-gradient(120% 90% at 100% 110%, rgba(4,8,16,.42), transparent 62%);
+}
+.diorama .dio-title{
+  position:absolute;left:0;right:0;bottom:1.8em;text-align:center;z-index:10;
+  font-family:Georgia,serif;font-size:10.4em;color:#fdf9ec;
+  text-shadow:0 .06em .18em rgba(0,0,0,.7);
+}
+.dio-num{
+  position:absolute;width:3.4em;height:3.4em;border-radius:50%;
+  background:var(--red);color:#fff;display:grid;place-items:center;
+  font:700 2.2em/1 "Consolas",monospace;z-index:11;
+  box-shadow:0 .2em .5em rgba(0,0,0,.35);
+}
+/* 图层拆解 */
+.dio-stack{display:flex;flex-direction:column;gap:10px}
+.dio-item{
+  display:flex;align-items:center;gap:14px;
+  background:rgba(251,247,238,.7);border:1px solid var(--line);border-radius:3px;padding:9px 12px;
+}
+.dio-item .sw{width:74px;height:56px;border-radius:2px;overflow:hidden;flex:0 0 auto;position:relative;background:#0d1424}
+.dio-item .sw svg{width:100%;height:100%;display:block}
+.dio-item .tx{font-size:12px;line-height:1.6;color:var(--ink2)}
+.dio-item .tx b{display:block;color:var(--ink);font-size:12.5px;margin-bottom:1px}
+.dio-item .tx i{font-style:normal;font-family:"Consolas",monospace;font-size:10.5px;color:var(--ink3);letter-spacing:.06em}
+
+/* 说明卡 */
+.note{background:rgba(251,247,238,.72);border:1px solid var(--line);border-radius:3px;padding:16px 18px;margin-bottom:14px}
+.note h3{font-size:13px;margin-bottom:6px;letter-spacing:.03em}
+.note h3 span{color:var(--red);font-family:"Consolas",monospace;font-size:11px;margin-right:6px}
+.note p{font-size:12px;line-height:1.75;color:var(--ink2)}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.1em;color:var(--ink3);font-weight:600;border-bottom:1px solid rgba(34,48,79,.28)}
+td:first-child{color:var(--ink2);width:118px;letter-spacing:.04em}
+td b{font-weight:700}
+td.hl{color:var(--red-deep);font-weight:700}
+tr:last-child td{border-bottom:none}
+.stair{display:flex;gap:10px;margin-top:18px}
+.stair div{flex:1;background:rgba(251,247,238,.7);border:1px solid var(--line);border-radius:3px;padding:12px 14px}
+.stair .s{font:600 18px/1 "Georgia",serif;margin-bottom:6px}
+.stair em{font-style:normal;font-size:11px;color:var(--ink3);letter-spacing:.08em}
+.stair p{font-size:11.5px;color:var(--ink2);line-height:1.65;margin-top:6px}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     S1 · 四档工艺全家福
+     ============================================================ -->
+<section class="screen" id="s1">
+  <div class="sec-head">
+    <span class="tag">01</span>
+    <h1>稀有度不靠配色，靠<em>工艺</em></h1>
+    <span class="sub">N 素卡 / R 压印 / SR 烫金 / SSR 复合裱贴 —— 不看颜色也能排出贵贱</span>
+  </div>
+  <div class="rule"></div>
+
+  <div class="row" style="gap:30px">
+    <div class="card-wrap">
+      <div class="card r-n" style="--w:296px">
+        <div class="ck-paper"></div><div class="ck-art"><img src="../../public/cards/pixel/n.png" alt=""></div>
+        <div class="ck-ink"></div><div class="ck-rule"></div>
+        <div class="ck-title"><div class="w">shelf</div><div class="p">/ʃelf/</div><div class="z">n. 书架</div></div>
+      </div>
+      <div class="cap"><span class="k">N</span><b>素卡</b><br>单层纸 · 墨线 · 贴片小窗</div>
+    </div>
+
+    <div class="card-wrap">
+      <div class="card r-r" style="--w:296px">
+        <div class="ck-paper"></div><div class="ck-art"><img src="../../public/cards/pixel/r.png" alt=""></div>
+        <div class="ck-ink"></div><div class="ck-rule"></div>
+        <div class="ck-title"><div class="w">lamp</div><div class="p">/læmp/</div><div class="z">n. 台灯</div></div>
+      </div>
+      <div class="cap"><span class="k">R</span><b>压印卡</b><br>覆哑膜 · 内框压凹 · 双线</div>
+    </div>
+
+    <div class="card-wrap">
+      <div class="card r-sr" style="--w:296px">
+        <div class="ck-paper"></div><div class="ck-art"><img src="../../public/cards/pixel/sr.png" alt=""></div>
+        <div class="ck-ink"></div><div class="ck-rule"></div>
+        <div class="ck-title"><div class="w">arch</div><div class="p">/ɑːtʃ/</div><div class="z">n. 拱门</div></div>
+      </div>
+      <div class="cap"><span class="k">SR</span><b>烫金卡</b><br>烫金线 + 烫金标题 · 局部 UV</div>
+    </div>
+
+    <div class="card-wrap">
+      <div class="card r-ssr" style="--w:296px">
+        <div class="ck-paper"></div>
+        <div class="ck-art"><img src="../../public/cards/pixel/ssr.png" alt=""></div>
+        <div class="ck-foil"></div>
+        <div class="ck-ink"></div>
+        <div class="ck-title"><div class="w">dawn</div><div class="p">/dɔːn/</div><div class="z">n. 黎明</div></div>
+        <div class="ck-seal"><i></i></div>
+      </div>
+      <div class="cap"><span class="k">SSR</span><b>复合卡</b><br>双层裱贴 · 全出血 · 击凸朱印 · 镭射</div>
+    </div>
+  </div>
+
+  <div class="stair">
+    <div><div class="s">N</div><em>1 层 · 无反光</em><p>像一张认真印出来的纸。便宜不是缺点，是基准。</p></div>
+    <div><div class="s">R</div><em>1 层 + 压痕</em><p>手指划过内框能摸到凹槽，卡片开始有「做过处理」。</p></div>
+    <div><div class="s">SR</div><em>1 层 + 烫金 + UV</em><p>换角度看，边框和标题会亮；插画上有一条亮油。</p></div>
+    <div><div class="s">SSR</div><em>2 层裱贴 + 全图</em><p>画面冲出边框、文字压在画上，卡边有厚度和齿孔。</p></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     S2 · SSR 拆解
+     ============================================================ -->
+<section class="screen" id="s2">
+  <div class="sec-head">
+    <span class="tag">02</span>
+    <h1>SSR 拆开看：<em>画面凸显</em>的六个手段</h1>
+    <span class="sub">全图 / 纸厚 / 击凸 / 镭射 / 齿孔 / 压图文字</span>
+  </div>
+  <div class="rule"></div>
+
+  <div class="row">
+    <div style="flex:0 0 auto">
+      <div class="card r-ssr" style="--w:372px">
+        <div class="ck-paper"></div>
+        <div class="ck-art"><img src="../../public/cards/pixel/ssr.png" alt=""></div>
+        <div class="ck-foil"></div>
+        <div class="ck-ink"></div>
+        <div class="ck-title"><div class="w">blossom</div><div class="p">/ˈblɒsəm/</div><div class="z">n. 开花</div></div>
+        <div class="ck-seal"><i></i></div>
+      </div>
+    </div>
+
+    <div class="col" style="padding-top:4px">
+      <div class="note"><h3><span>01</span>全图出血</h3><p>插画不做小窗，直接铺满整卡、顶到刀线。<b>画面成为卡本身</b>，而不是卡上的一块图。</p></div>
+      <div class="note"><h3><span>02</span>双层裱贴（纸厚）</h3><p>底下再垫一层纸，边缘露出一道 0.34em 的纸芯。翻动时影子会动，<b>厚度是「贵」最直接的物理信号</b>。</p></div>
+      <div class="note"><h3><span>03</span>击凸与压凹</h3><p>标题与朱印是有高度的：上缘一道高光、下缘一道暗影。<b>游戏里只要给 1px 双向阴影就够</b>。</p></div>
+      <div class="note"><h3><span>04</span>镭射扫光</h3><p>斜向一条低饱和虹彩，随角度移动。注意是<b>「一条」不是「满屏」</b>，满屏就变成塑料闪卡。</p></div>
+      <div class="note"><h3><span>05</span>齿孔模切</h3><p>刀线内侧一圈半透明小孔，暗示这是冲压出来的异形卡，而不是裁的方纸。</p></div>
+      <div class="note"><h3><span>06</span>文字压图</h3><p>文字不再独占底部白区，而是压在画上，靠底部渐变压暗保可读。<b>这一步是「全图」成立的前提</b>。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     S3 · 插画的三种处理
+     ============================================================ -->
+<section class="screen" id="s3">
+  <div class="sec-head">
+    <span class="tag">03</span>
+    <h1>同一张图，三种<em>画面处理</em></h1>
+    <span class="sub">贴片（贴在手账上）/ 出血（压住边框）/ 全图（成为卡面）—— 工艺不同，图不用换</span>
+  </div>
+  <div class="rule"></div>
+
+  <div class="row" style="gap:56px;justify-content:center">
+    <div class="card-wrap">
+      <div class="card r-n" style="--w:330px">
+        <div class="ck-paper"></div><div class="ck-art"><img src="../../public/cards/pixel/r.png" alt=""></div>
+        <div class="ck-ink"></div><div class="ck-rule"></div>
+        <div class="ck-title"><div class="w">window</div><div class="p">/ˈwɪndəʊ/</div><div class="z">n. 窗户</div></div>
+      </div>
+      <div class="cap" style="max-width:330px"><span class="k">贴片</span><b>贴在手账上的画片</b><br>白纸边 + 投影 + 微旋转（-0.4°）。和封面里的「回声庭院」小画框同一语言。</div>
+    </div>
+
+    <div class="card-wrap">
+      <div class="card r-sr v-bleed" style="--w:330px">
+        <div class="ck-paper"></div><div class="ck-art"><img src="../../public/cards/pixel/sr.png" alt=""></div>
+        <div class="ck-ink"></div><div class="ck-rule"></div>
+        <div class="ck-title"><div class="w">echo</div><div class="p">/ˈekəʊ/</div><div class="z">n. 回声</div></div>
+      </div>
+      <div class="cap" style="max-width:330px"><span class="k">出血</span><b>压住内框线</b><br>图比内框大一档，边缘被框线压住 —— 画面从框里长出来，但还在卡内。</div>
+    </div>
+
+    <div class="card-wrap">
+      <div class="card r-ssr v-full" style="--w:330px">
+        <div class="ck-paper"></div><div class="ck-art"><img src="../../public/cards/pixel/ssr.png" alt=""></div>
+        <div class="ck-foil"></div>
+        <div class="ck-ink"></div>
+        <div class="ck-title"><div class="w">lantern</div><div class="p">/ˈlæntən/</div><div class="z">n. 灯笼</div></div>
+        <div class="ck-seal"><i></i></div>
+      </div>
+      <div class="cap" style="max-width:330px"><span class="k">全图</span><b>画面即卡面</b><br>只剩一圈金色刀线与齿孔。文字压图，底部暗角。这是「立体感」最强的一档。</div>
+    </div>
+  </div>
+
+  <div class="note" style="margin-top:26px">
+    <h3><span>判据</span>三档之间不换图、不换字、不换 DOM</h3>
+    <p>只换一个 class（<code>v-patch</code> / <code>v-bleed</code> / <code>v-full</code>）。同一张 <code>art.png</code> 在 N 是「贴片」，在 SR 是「出血」，在 SSR 是「全图」—— 这就是工艺层，不是美术层。</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     S4 · 工艺阶梯表
+     ============================================================ -->
+<section class="screen" id="s4">
+  <div class="sec-head">
+    <span class="tag">04</span>
+    <h1>工艺阶梯：四档各加了什么</h1>
+    <span class="sub">给 P2 的施工表；颜色只做同一条色温的微调，区分全部由工艺承担</span>
+  </div>
+  <div class="rule"></div>
+
+  <table>
+    <thead>
+      <tr><th>工艺项</th><th>N 素卡</th><th>R 压印卡</th><th>SR 烫金卡</th><th>SSR 复合卡</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>卡纸</td><td>300g 单层</td><td>300g 单层 + 覆哑膜</td><td>350g 单层 + 局部 UV</td><td class="hl">双层裱贴 600g</td></tr>
+      <tr><td>边框</td><td>墨线单线 0.14em</td><td>双线 + 内框压凹</td><td>烫金细线（渐变描边）</td><td>烫金宽线 + 击凸 + 齿孔</td></tr>
+      <tr><td>插画</td><td>贴片小窗（白纸边）</td><td>贴片 + 内描边压边</td><td>出血压框 + UV 亮带</td><td class="hl">全图出血（无框）</td></tr>
+      <tr><td>标题</td><td>墨印</td><td>墨印 + 轻压痕</td><td>烫金（金属渐变）</td><td class="hl">烫金 + 击凸 + 压图</td></tr>
+      <tr><td>朱印</td><td>—</td><td>—</td><td>可选（bloom 出现）</td><td>击凸朱印（有高度）</td></tr>
+      <tr><td>反光</td><td>无</td><td>哑光（极弱）</td><td>一条斜向高光</td><td>镭射虹彩扫光</td></tr>
+      <tr><td>厚度感</td><td>1 层</td><td>1 层 + 压痕阴影</td><td>1 层 + 纸边</td><td class="hl">2 层露纸芯 + 投影</td></tr>
+      <tr><td>模切</td><td>圆角</td><td>圆角</td><td>圆角</td><td>圆角 + 齿孔 + 金刀线</td></tr>
+      <tr><td>一句话</td><td>认真印的纸</td><td>摸得到凹槽</td><td>会亮的金</td><td class="hl">画面冲出纸面</td></tr>
+    </tbody>
+  </table>
+
+  <div class="stair" style="margin-top:22px">
+    <div><div class="s">配色只退到辅助</div><em>COLOR IS SECONDARY</em><p>四档色温保持 220°→42° 的微调（冷灰→暖金），但即使全部去掉颜色，<b>只看纸边、压痕、箔光、齿孔</b>也能分出四档。</p></div>
+    <div><div class="s">和纸是唯一底色</div><em>ONE PAPER</em><p>四档都用同一张和纸（#f4efe4），不出现黑卡、银卡、紫卡。<b>工艺变了，纸没变</b> —— 这样才像同一套印刷品。</p></div>
+  </div>
+</section>
+
+</body>
+<!-- ============================================================
+     S5 · 立体卡雕（第三个视频的工艺）
+     ============================================================ -->
+<section class="screen" id="s5">
+  <div class="sec-head">
+    <span class="tag">05</span>
+    <h1>立体卡雕：<em>同一张画拆成四层</em></h1>
+    <span class="sub">背景层 → 远山 → 松林 → 前景（鸟居/雪地），每层镂空、垫高 0.6–1.2mm，靠侧光投影出景深</span>
+  </div>
+  <div class="rule"></div>
+
+  <div class="row" style="gap:44px">
+    <div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:18px">
+      <div class="diorama" style="--w:318px">
+        <div class="dl dl1">
+          <svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice">
+            <rect width="300" height="420" fill="#16223a"/>
+            <circle cx="214" cy="88" r="36" fill="#f0dcae" opacity=".18"/>
+            <circle cx="214" cy="88" r="16" fill="#f7ecc9"/>
+            <circle cx="70" cy="60" r="1.6" fill="#e8eef8" opacity=".8"/>
+            <circle cx="112" cy="40" r="1.2" fill="#e8eef8" opacity=".6"/>
+            <circle cx="262" cy="140" r="1.4" fill="#e8eef8" opacity=".7"/>
+            <circle cx="40" cy="120" r="1.1" fill="#e8eef8" opacity=".5"/>
+          </svg>
+        </div>
+        <div class="dl dl2">
+          <svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice">
+            <path d="M0 252 L42 198 L80 238 L122 180 L168 234 L212 192 L254 240 L300 206 L300 300 L0 300Z" fill="#2b3d5c"/>
+            <path d="M0 252 L42 198 L80 238 L122 180 L168 234 L212 192 L254 240 L300 206" fill="none" stroke="#dfe7f2" stroke-width="2.4" opacity=".45"/>
+          </svg>
+        </div>
+        <div class="dl dl3">
+          <svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice">
+            <path d="M58 302 L98 206 L138 302Z" fill="#0f1a2c"/>
+            <path d="M30 302 L64 228 L98 302Z" fill="#0f1a2c"/>
+            <path d="M96 302 L140 216 L184 302Z" fill="#0b1524"/>
+            <path d="M58 302 L98 206 L138 302" fill="none" stroke="#c9d6e6" stroke-width="1.4" opacity=".35"/>
+          </svg>
+        </div>
+        <div class="dl dl4">
+          <svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice">
+            <path d="M0 300 Q150 282 300 300 L300 420 L0 420Z" fill="#dde6f2"/>
+            <g fill="#a8342a">
+              <rect x="84" y="236" width="9" height="78"/>
+              <rect x="207" y="236" width="9" height="78"/>
+              <rect x="66" y="222" width="168" height="10"/>
+              <rect x="76" y="242" width="148" height="7"/>
+            </g>
+            <path d="M0 300 Q150 282 300 300" fill="none" stroke="#ffffff" stroke-width="3" opacity=".55"/>
+          </svg>
+        </div>
+        <div class="dio-title">torii</div>
+      </div>
+      <div class="cap" style="max-width:330px"><span class="k">4 层</span><b>成品：约 1.6mm 厚的立体卡</b><br>转动时有真实视差，影子随光走 —— 这是「全图 + 立体」之外最贵的一档。</div>
+    </div>
+
+    <div class="col">
+      <div class="dio-stack">
+        <div class="dio-item">
+          <div class="sw"><svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice"><rect width="300" height="420" fill="#16223a"/><circle cx="214" cy="88" r="36" fill="#f0dcae" opacity=".18"/><circle cx="214" cy="88" r="16" fill="#f7ecc9"/></svg></div>
+          <div class="tx"><b>① 背景层 · 天幕与月</b>最底下那层，整幅不镂空，只印夜空。<i>0mm 基准</i></div>
+        </div>
+        <div class="dio-item">
+          <div class="sw"><svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice"><rect width="300" height="420" fill="#16223a"/><path d="M0 252 L42 198 L80 238 L122 180 L168 234 L212 192 L254 240 L300 206 L300 300 L0 300Z" fill="#2b3d5c"/></svg></div>
+          <div class="tx"><b>② 远山 · 中间镂空</b>只保留山脊，天空位置全部挖掉，透出第 ① 层的月。<i>垫高 0.6mm</i></div>
+        </div>
+        <div class="dio-item">
+          <div class="sw"><svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice"><rect width="300" height="420" fill="#2b3d5c"/><path d="M58 302 L98 206 L138 302Z" fill="#0f1a2c"/><path d="M96 302 L140 216 L184 302Z" fill="#0b1524"/></svg></div>
+          <div class="tx"><b>③ 松林 · 树冠边缘</b>三棵松的轮廓，缝隙里透出山的雪线。<i>垫高 1.0mm</i></div>
+        </div>
+        <div class="dio-item">
+          <div class="sw"><svg viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice"><rect width="300" height="420" fill="#dde6f2"/><g fill="#a8342a"><rect x="84" y="236" width="9" height="78"/><rect x="207" y="236" width="9" height="78"/><rect x="66" y="222" width="168" height="10"/><rect x="76" y="242" width="148" height="7"/></g></svg></div>
+          <div class="tx"><b>④ 前景 · 雪地与鸟居</b>最上层，投影最重，把整幅压住。<i>垫高 1.4mm</i></div>
+        </div>
+      </div>
+
+      <div class="note" style="margin-top:16px">
+        <h3><span>成本</span>只给「里程碑卡」，不做全量</h3>
+        <p>一张四层卡雕需要 <b>分层源文件</b>（PSD 拆 back / mid / front）+ 4 次模切 + 3 层泡棉。折合人工约 4 倍于普通卡。<br>
+        所以：<b>普通卡走「全图 + 纸厚」的伪立体（CSS 即可），里程碑卡才真分层</b>。游戏里两者都只用 CSS 表现，但加载的素材不同（1 张 vs 4 张）。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+/* 单屏模式：?view=s2 只显示该屏（headless 截图用） */
+(function(){
+  const v = new URLSearchParams(location.search).get('view');
+  if(!v) return;
+  document.querySelectorAll('.screen').forEach(s=>{ if(s.id!==v) s.style.display='none'; });
+  document.body.style.height='1000px';
+})();
+</script>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>卡面字体系统 v1 · 回声纸境</title>
+<style>
+  :root{
+    --paper:#f4efe4; --paper-hi:#fbf7ee; --ink:#22304f; --ink2:#4b5571; --ink3:#8b90a1;
+    --red:#c0392b; --gold:#b3925a; --line:rgba(34,48,79,.14);
+    /* 字体角色 */
+    --serif-en:"Sitka Display","Palatino Linotype",Georgia,serif;
+    --serif-zh:"Noto Serif SC","Songti SC",serif;
+    --sans-zh:"Noto Sans SC","Microsoft YaHei",sans-serif;
+    --ipa:"Cambria","Sitka Text",serif;
+    --mono:"Cascadia Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{width:1440px}
+  body{width:1440px;height:1010px;padding:40px 56px;font-family:var(--sans-zh);color:var(--ink);
+       background:
+         radial-gradient(1100px 520px at 16% -12%, #fbf7ee 0%, transparent 60%),
+         repeating-linear-gradient(0deg, rgba(34,48,79,.02) 0 1px, transparent 1px 4px),
+         var(--paper);}
+  .kicker{font-size:11.5px;letter-spacing:.22em;color:var(--ink3)}
+  h1{font-size:29px;margin:7px 0 5px;letter-spacing:.02em}
+  h1 em{font-style:normal;color:var(--red)}
+  .sub{font-size:12.5px;color:var(--ink2);line-height:1.75}
+  .sub b{color:var(--ink)}
+  .rule{height:1px;background:var(--line);margin:15px 0 20px}
+
+  /* ---------- S1 选字 ---------- */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+  .col-h{font-size:11px;letter-spacing:.18em;color:var(--ink3);margin-bottom:12px}
+  .font-row{display:flex;align-items:baseline;gap:14px;padding:9px 0;border-bottom:1px dashed rgba(34,48,79,.10)}
+  .font-row:last-child{border-bottom:0}
+  .spec{font-size:40px;line-height:1.1;color:var(--ink);min-width:150px}
+  .fname{font-size:12px;font-weight:700;letter-spacing:.02em}
+  .fnote{font-size:11px;color:var(--ink3);line-height:1.5;margin-top:2px}
+  .pick{display:inline-block;font-size:10px;padding:1px 6px;border-radius:2px;background:rgba(192,57,43,.09);color:var(--red);margin-left:6px;vertical-align:2px}
+  .f1{font-family:"Sitka Display","Palatino Linotype",Georgia,serif;font-weight:600}
+  .f2{font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;font-weight:400}
+  .f3{font-family:Georgia,serif;font-weight:400}
+  .f4{font-family:Cambria,serif;font-weight:400}
+  .z1{font-family:"Noto Serif SC",serif;font-weight:400;font-size:34px}
+  .z2{font-family:"Noto Sans SC",sans-serif;font-weight:400;font-size:34px}
+  .z3{font-family:"Microsoft YaHei",sans-serif;font-weight:400;font-size:34px}
+
+  /* ---------- 结论条 ---------- */
+  .verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+  .vd{background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+  .vd .t{font-size:10.5px;letter-spacing:.16em;color:var(--ink3)}
+  .vd .n{font-size:13px;font-weight:700;margin-top:5px}
+  .vd .d{font-size:11px;color:var(--ink2);line-height:1.55;margin-top:4px}
+
+  /* ---------- 文字解剖 ---------- */
+  .anat{display:grid;grid-template-columns:470px 1fr;gap:56px;align-items:start}
+  .cardbox{position:relative;width:312px;height:455px;border-radius:16px;background:var(--paper-hi);
+           box-shadow:0 12px 24px rgba(34,48,79,.16);overflow:hidden;margin:8px auto 0}
+  .cardbox .art{position:absolute;left:14px;right:14px;top:14px;height:calc(70% - 14px);border-radius:2px;
+                background:#0d1424;overflow:hidden;box-shadow:0 2px 6px rgba(34,48,79,.22)}
+  .cardbox .art img{width:100%;height:100%;object-fit:cover;display:block}
+  .cardbox .meta{position:absolute;left:0;right:0;bottom:0;height:31%;padding:19px 14px;text-align:center;background:var(--paper-hi)}
+  .cardbox .frame{position:absolute;inset:7px;border:1.2px solid rgba(34,48,79,.26);border-radius:10px}
+
+  /* 文字规格 —— 本页主角 */
+  .w{font-family:var(--serif-en);font-size:37px;font-weight:600;letter-spacing:-.012em;line-height:1.15;
+     color:var(--ink);
+     text-shadow:0 1px 0 rgba(255,255,255,.75), 0 -1px 0 rgba(34,48,79,.14)}
+  .p{font-family:var(--ipa);font-style:italic;font-size:13.5px;letter-spacing:.05em;color:var(--ink3);margin-top:5px}
+  .zline{font-family:var(--serif-zh);font-size:15px;font-weight:400;letter-spacing:.09em;color:var(--ink2);margin-top:7px}
+  .tagz{font-size:11.5px;letter-spacing:.1em;color:var(--ink3);margin-top:9px;font-family:var(--mono)}
+
+  .notes{margin-top:2px}
+  .note{display:grid;grid-template-columns:84px 1fr;gap:14px;padding:13px 0;border-bottom:1px dashed rgba(34,48,79,.09)}
+  .note:last-child{border-bottom:0}
+  .note .k{font-size:11px;color:var(--red);letter-spacing:.04em;font-weight:700}
+  .note .v{font-size:11.5px;color:var(--ink2);line-height:1.62}
+  .note .v b{color:var(--ink)}
+  code{font-family:var(--mono);font-size:10.5px;background:rgba(34,48,79,.055);padding:1px 4px;border-radius:3px}
+
+  /* ---------- 压印对比 ---------- */
+  .press{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:6px}
+  .pbox{background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:8px;padding:18px 16px;text-align:center}
+  .pbox .big{font-family:var(--serif-en);font-size:62px;font-weight:600;letter-spacing:-.014em;line-height:1.15}
+  .flat{color:var(--ink)}
+  .letter{color:var(--ink);text-shadow:0 1px 0 rgba(255,255,255,.85), 0 -1px 0 rgba(34,48,79,.16)}
+  .deep{color:#5c6884;text-shadow:0 1px 0 rgba(255,255,255,.95), 0 -2px 0 rgba(34,48,79,.34), 0 2px 4px rgba(34,48,79,.14), inset 0 0 0 rgba(0,0,0,0)}
+  .pbox .cap2{font-size:11.5px;color:var(--ink3);margin-top:14px;line-height:1.55}
+
+  /* ---------- 前后对比 ---------- */
+  .ba{display:grid;grid-template-columns:1fr 76px 1fr;gap:0;align-items:center;margin-top:4px}
+  .bacard{width:100%;background:var(--paper-hi);border-radius:10px;border:1px solid var(--line);padding:16px 14px;text-align:center}
+  .bacard .lab{font-size:9.5px;letter-spacing:.16em;color:var(--ink3);margin-bottom:9px}
+  .before .w2{font-family:Georgia,"Times New Roman",serif;font-size:46px;font-weight:400;color:var(--ink)}
+  .before .z2b{font-family:"Microsoft YaHei",sans-serif;font-size:14px;color:var(--ink2);margin-top:8px;letter-spacing:.02em}
+  .after .w2{font-family:var(--serif-en);font-size:46px;font-weight:600;letter-spacing:-.014em;color:var(--ink);
+             text-shadow:0 1px 0 rgba(255,255,255,.75), 0 -1px 0 rgba(34,48,79,.13)}
+  .after .z2b{font-family:var(--serif-zh);font-size:14px;letter-spacing:.09em;color:var(--ink2);margin-top:8px}
+  .arrow{text-align:center;font-size:22px;color:var(--gold)}
+  .after{border-color:rgba(179,146,90,.55);box-shadow:0 0 0 3px rgba(179,146,90,.10)}
+
+  /* ---------- 四档字重 ---------- */
+  .tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:10px}
+  .t{background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:8px;padding:20px 14px;text-align:center}
+  .t .lv{font-size:10px;letter-spacing:.16em;color:var(--ink3)}
+  .t .wd{font-family:var(--serif-en);font-size:50px;line-height:1.25;margin-top:12px;letter-spacing:-.016em}
+  .n1{font-weight:400;color:rgba(34,48,79,.55)}
+  .n2{font-weight:500;color:rgba(34,48,79,.80)}
+  .n3{font-weight:600;color:var(--ink);text-shadow:0 1px 0 rgba(255,255,255,.72),0 -1px 0 rgba(34,48,79,.16)}
+  .n4{font-weight:700;color:#111b33;text-shadow:0 1px 0 rgba(255,255,255,.85),0 -1.6px 0 rgba(34,48,79,.34)}
+  .t .why{font-size:10.5px;color:var(--ink2);margin-top:10px;line-height:1.55}
+  .t .dim{color:var(--ink3)}
+
+  .ladder{display:flex;align-items:baseline;gap:44px;padding:6px 0 2px}
+  .ld{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .lw{font-family:var(--serif-en);font-weight:600;letter-spacing:-.012em;line-height:1;color:var(--ink);
+      text-shadow:0 1px 0 rgba(255,255,255,.75), 0 -1px 0 rgba(34,48,79,.13)}
+  .ln{font-size:10px;color:var(--ink3);letter-spacing:.04em}
+  .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:4px}
+  .role{background:rgba(255,255,255,.5);border:1px solid var(--line);border-radius:10px;padding:18px 20px;text-align:center}
+  .rl{font-size:10px;letter-spacing:.12em;color:var(--ink3)}
+  .rs{line-height:1.35;margin:10px 0 8px;color:var(--ink)}
+  .rd{font-size:10.5px;color:var(--ink3);line-height:1.5}
+  .foot{margin-top:14px;font-size:11px;color:var(--ink3);line-height:1.65}
+</style>
+</head>
+<body>
+
+<!-- ================= S1 选字 ================= -->
+<section class="screen" id="s1">
+  <div class="kicker">知识回响 · ECHO CLEO / P2 卡牌 / 字体 v1</div>
+  <h1>卡面上的字，<em>不该是网页的字</em></h1>
+  <div class="sub">
+    现在卡面用的是微软雅黑：英文单词、音标、中文释义三种不同性质的内容，被同一套无衬线字重压平了。
+    和纸墨朱印这一套视觉，靠的是<b>笔锋的粗细对比</b>——只有衬线字才有。下面是从本机已装字体里筛出来的结果。
+  </div>
+  <div class="rule"></div>
+
+  <div class="cols">
+    <div>
+      <div class="col-h">英文单词 · 四选一（字号 40px，负字距）</div>
+      <div class="font-row"><div class="spec f1">arch</div><div>
+        <div class="fname">Sitka Display<span class="pick">采用</span></div>
+        <div class="fnote">微软按“光学尺寸”分家的字族，Display 版专为大字号调过笔锋对比，放大后转折处有锋</div>
+      </div></div>
+      <div class="font-row"><div class="spec f2">arch</div><div>
+        <div class="fname">Palatino Linotype</div>
+        <div class="fnote">人文主义衬线，气质温润像旧书，但笔画偏软，大字号略显平</div>
+      </div></div>
+      <div class="font-row"><div class="spec f3">arch</div><div>
+        <div class="fname">Georgia</div>
+        <div class="fnote">为屏幕阅读优化，字腔开、可读性最好，但气质一眼是“网页”</div>
+      </div></div>
+      <div class="font-row"><div class="spec f4">arch</div><div>
+        <div class="fname">Cambria</div>
+        <div class="fnote">笔画粗壮、节奏稳，是给正文小字设计的，放大成标题会显笨</div>
+      </div></div>
+    </div>
+
+    <div>
+      <div class="col-h">中文释义 · 三选一（字号 34px）</div>
+      <div class="font-row"><div class="spec z1">拱门</div><div>
+        <div class="fname">Noto Serif SC（思源宋体）<span class="pick">采用</span></div>
+        <div class="fnote">横细竖粗、起笔有顿、收笔有锋——这是和纸墨朱印要的“刻”感；字重齐全，小字也不糊</div>
+      </div></div>
+      <div class="font-row"><div class="spec z2">拱门</div><div>
+        <div class="fname">Noto Sans SC（思源黑体）</div>
+        <div class="fnote">干净现代，但笔画等宽、没有粗细变化，和朱印放一起会飘</div>
+      </div></div>
+      <div class="font-row"><div class="spec z3">拱门</div><div>
+        <div class="fname">Microsoft YaHei（当前）</div>
+        <div class="fnote">界面默认字体；卡面中文现在跟着系统走，没有字形个性，小字号发糊</div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <div class="vd"><div class="t">英文单词</div><div class="n">Sitka Display 600</div>
+      <div class="d">负字距 .012em；大字号必须收紧，否则字母之间会“漏风”</div></div>
+    <div class="vd"><div class="t">音标</div><div class="n">Cambria Italic 10.5px</div>
+      <div class="d">IPA 符号覆盖最全；斜体 + 正字距 .05em，做成“注音”而不是“文字”</div></div>
+    <div class="vd"><div class="t">中文释义</div><div class="n">Noto Serif SC 400</div>
+      <div class="d">正字距 .09em；中文和英文相反，字距要放宽才有呼吸</div></div>
+  </div>
+
+  <div class="col-h" style="margin-top:26px">同一款字，四个字号摆在一起才看得出它撑不撑得住</div>
+  <div class="ladder">
+    <div class="ld"><span class="lw" style="font-size:52px">arch</span><span class="ln">52px · 详情页</span></div>
+    <div class="ld"><span class="lw" style="font-size:38px">arch</span><span class="ln">38px · 卡册大图</span></div>
+    <div class="ld"><span class="lw" style="font-size:26px">arch</span><span class="ln">26px · 列表卡</span></div>
+    <div class="ld"><span class="lw" style="font-size:16px">arch</span><span class="ln">16px · 缩略卡</span></div>
+  </div>
+  <div class="foot" style="margin-top:10px">
+    <strong>为什么这四个都成立：</strong>大字看笔锋（52px 时横竖粗细差约 1:2.4），小字看字腔（16px 时 a、r、c 的开口还认得出来）。
+    Georgia 在 52px 就撑不住了——它的笔画是为小字设计的等粗造型，放大会显呆。
+  </div>
+</section>
+
+<!-- ================= S2 解剖 ================= -->
+<section class="screen" id="s2">
+  <div class="kicker">知识回响 · ECHO CLEO / P2 卡牌 / 字体 v1</div>
+  <h1>一张卡的文字区，<em>六件事</em></h1>
+  <div class="sub">卡面下部 31% 是信息区，只放四行：单词 / 音标 / 词性 / 中文。四种内容四种排法，不是一套字重堆下来。</div>
+  <div class="rule"></div>
+
+  <div class="anat">
+    <div>
+      <div class="cardbox">
+        <div class="art"><img src="../../public/cards/pixel/sr.png" alt=""></div>
+        <div class="frame"></div>
+        <div class="meta">
+          <div class="w">arch</div>
+          <div class="p">/ɑːtʃ/</div>
+          <div class="zline">n. 拱门</div>
+          <div class="tagz">SEED · 01 / 04</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="note"><div class="k">① 单词</div><div class="v">
+        <b>Sitka Display 600 / 29px / 字距 −0.012em</b><br>
+        卡上最大的字，也是唯一用 600 的字。字号越大字距越要收紧——小字靠字距分开，大字靠字距靠拢。</div></div>
+      <div class="note"><div class="k">② 音标</div><div class="v">
+        <b>Cambria Italic / 10.5px / 字距 +0.05em / 墨三</b><br>
+        斜体是“这不是正文”的信号；浅一号颜色让它退到第二层，读的时候不抢单词。</div></div>
+      <div class="note"><div class="k">③ 中文</div><div class="v">
+        <b>Noto Serif SC 400 / 12px / 字距 +0.09em</b><br>
+        和英文相反：中文必须放宽字距，否则方块字会挤成一块。<code>letter-spacing</code> 写死 0 是最常见的错。</div></div>
+      <div class="note"><div class="k">④ 词性</div><div class="v">
+        <b>与中文同行，字号相同、颜色更浅（墨三）</b><br>
+        词性是给眼睛扫的锚点，不需要单独一行，也不需要斜体。</div></div>
+      <div class="note"><div class="k">⑤ 压印</div><div class="v">
+        <b>上暗下亮，只有 1px</b><br>
+        <code>text-shadow: 0 1px 0 rgba(255,255,255,.75), 0 -1px 0 rgba(34,48,79,.14)</code>
+        模拟油墨压进纸里。超过 1px 就变成发光字，立刻廉价。</div></div>
+      <div class="note"><div class="k">⑥ 编号</div><div class="v">
+        <b>Cascadia Mono / 9.5px / 字距 0.1em</b><br>
+        等宽保证 01 / 02 / 10 宽度一致，翻页时数字不会跳。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= S3 压印 + 前后 + 四档字重 ================= -->
+<section class="screen" id="s3">
+  <div class="kicker">知识回响 · ECHO CLEO / P2 卡牌 / 字体 v1</div>
+  <h1>压印、<em>三种字的分工</em>、四档字重</h1>
+  <div class="sub">字体选对之后，剩下三件事：怎么让字“压在纸里”、三种字体各管什么、四档怎么再靠字重分一层。</div>
+  <div class="rule"></div>
+
+  <div class="col-h">① 压印深度（放大到 34px 看）</div>
+  <div class="press">
+    <div class="pbox"><div class="big flat">arch</div><div class="cap2">平贴 —— 像贴上去的</div></div>
+    <div class="pbox"><div class="big letter">arch</div><div class="cap2"><b>压印（采用）</b> —— 墨吃进纸里</div></div>
+    <div class="pbox"><div class="big deep">arch</div><div class="cap2">凹版 —— 过了，像刻上去</div></div>
+  </div>
+
+  <div style="height:20px"></div>
+  <div class="col-h">② 一张卡上的三种字，各管一件事</div>
+  <div class="roles">
+    <div class="role">
+      <div class="rl">单词 · Sitka Display 600</div>
+      <div class="rs" style="font-family:var(--serif-en);font-weight:600;font-size:58px;letter-spacing:-.014em">arch</div>
+      <div class="rd">横细竖粗，转折有锋；负字距 -.014em</div>
+    </div>
+    <div class="role">
+      <div class="rl">音标 · Cambria Italic</div>
+      <div class="rs" style="font-family:var(--ipa);font-style:italic;font-size:44px;letter-spacing:.04em;color:var(--ink3)">/ɑːtʃ/</div>
+      <div class="rd">斜体是“这不是正文”的信号；正字距 .04em</div>
+    </div>
+    <div class="role">
+      <div class="rl">中文 · Noto Serif SC 400</div>
+      <div class="rs" style="font-family:var(--serif-zh);font-size:44px;letter-spacing:.10em;color:var(--ink2)">拱门</div>
+      <div class="rd">正字距 .10em；中文放开字距才有呼吸</div>
+    </div>
+  </div>
+
+  <div style="height:20px"></div>
+  <div class="col-h">③ 四档再叠一层字重（在卡框结构之外）</div>
+  <div class="tiers">
+    <div class="t"><div class="lv">N</div><div class="wd n1">arch</div><div class="why">400 · 墨 62%<br><span class="dim">退到背景里</span></div></div>
+    <div class="t"><div class="lv">R</div><div class="wd n2">arch</div><div class="why">500 · 墨 82%<br><span class="dim">略提</span></div></div>
+    <div class="t"><div class="lv">SR</div><div class="wd n3">arch</div><div class="why">600 · 墨 100% + 压印<br><span class="dim">成为焦点</span></div></div>
+    <div class="t"><div class="lv">SSR</div><div class="wd n4">arch</div><div class="why">700 · 深墨 + 强压印<br><span class="dim">最重</span></div></div>
+  </div>
+
+  <div class="foot">
+    <strong>字重在线上怎么落地：</strong>卡壳只切 <code>data-r</code>，字重跟着 <code>--word-weight</code> 变量走（400 / 500 / 600 / 700），不新增任何 DOM。
+    字号单位全部用 <code>em</code>（1em = 卡宽 1%），150px 的卡册缩略图和 440px 的详情页共用一套 CSS。
+  </div>
+</section>
+
+<script>
+  /* 单屏模式：#s3 或 ?view=s3 只显示该屏 */
+  function jump(){
+    var q = new URLSearchParams(location.search).get('view');
+    var id = (location.hash || '').replace('#','') || q;
+    if(!id) return;
+    var el = document.getElementById(id);
+    if(!el) return;
+    document.querySelectorAll('.screen').forEach(function(s){
+      s.style.display = (s === el) ? '' : 'none';
+    });
+    document.body.style.minHeight = '1010px';
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('load', function(){ setTimeout(jump, 60); });
+  window.addEventListener('hashchange', jump);
+</script>
+</body>
+</html>

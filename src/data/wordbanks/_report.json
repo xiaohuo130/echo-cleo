@@ -1,0 +1,22 @@
+{
+  "high": {
+    "candidates": 2945,
+    "kept": 1500
+  },
+  "cet4": {
+    "candidates": 3558,
+    "kept": 1500
+  },
+  "cet6": {
+    "candidates": 5169,
+    "kept": 1500
+  },
+  "kaoyan": {
+    "candidates": 4522,
+    "kept": 1500
+  },
+  "ielts": {
+    "candidates": 4679,
+    "kept": 1500
+  }
+}

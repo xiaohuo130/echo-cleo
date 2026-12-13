@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>字体候选</title>
+<style>
+  :root{--paper:#f4efe4;--ink:#22304f;--ink2:#4b5571;--ink3:#8b90a1;--line:rgba(34,48,79,.13);--red:#c0392b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{width:1440px;background:var(--paper)}
+  body{width:1440px;padding:40px 56px 32px;color:var(--ink);
+    font-family:"Microsoft YaHei",system-ui,sans-serif;
+    background:radial-gradient(1100px 500px at 6% -10%,#fffdf8 0%,transparent 60%),
+               radial-gradient(900px 420px at 98% 4%,#f8f2e4 0%,transparent 58%),var(--paper)}
+  .kicker{font-size:11.5px;letter-spacing:.26em;color:var(--ink3);margin-bottom:10px}
+  h1{font-size:28px;font-weight:800;margin-bottom:8px}
+  .sub{font-size:13px;color:var(--ink2);margin-bottom:22px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px}
+  .cell{background:#fbf7ee;border:1px solid var(--line);border-radius:10px;
+    padding:14px 18px 12px;display:flex;align-items:center;gap:18px;
+    box-shadow:0 8px 18px -16px rgba(34,48,79,.5)}
+  .n{width:132px;flex:none;font-size:11.5px;line-height:1.5;color:var(--ink3)}
+  .n b{display:block;font-size:13px;color:var(--ink);font-weight:700;margin-bottom:2px}
+  .demo{flex:1;display:flex;align-items:baseline;gap:16px;min-width:0}
+  .w{font-size:52px;line-height:1;color:var(--ink);white-space:nowrap}
+  .zh{font-size:20px;color:var(--ink2);font-family:"Songti SC","SimSun",serif}
+  .f1{font-family:"Garamond",serif}
+  .f2{font-family:"Baskerville Old Face",serif}
+  .f3{font-family:"Bodoni MT",serif}
+  .f4{font-family:"Copperplate Gothic Bold",serif;font-size:42px;letter-spacing:.02em}
+  .f5{font-family:"Palatino Linotype",serif}
+  .f6{font-family:"Book Antiqua",serif}
+  .f7{font-family:"Rockwell",serif}
+  .f8{font-family:"Perpetua",serif}
+  .f9{font-family:"Centaur",serif}
+  .f10{font-family:"Constantia",serif}
+  .f11{font-family:"French Script MT",cursive;font-size:56px}
+  .f12{font-family:"Script MT Bold",cursive;font-size:56px}
+</style>
+</head>
+<body>
+  <div class="kicker">ECHO CLEO / P2 卡牌 / 卡名字体候选</div>
+  <h1>十二款字体 · 都装在本机</h1>
+  <div class="sub">下面每一格都是同一个词 arch。左列是正体衬线（像印上去的），右列是手写体（像写上去的）。</div>
+
+  <div class="grid">
+    <div class="cell"><div class="n"><b>Garamond</b>古典衬线，最稳</div><div class="demo"><span class="w f1">arch</span><span class="zh">拱门</span></div></div>
+    <div class="cell"><div class="n"><b>French Script</b>法式手写，细</div><div class="demo"><span class="w f11">arch</span><span class="zh">拱门</span></div></div>
+
+    <div class="cell"><div class="n"><b>Baskerville</b>高对比，书卷</div><div class="demo"><span class="w f2">arch</span><span class="zh">拱门</span></div></div>
+    <div class="cell"><div class="n"><b>Script MT Bold</b>粗手写，带压</div><div class="demo"><span class="w f12">arch</span><span class="zh">拱门</span></div></div>
+
+    <div class="cell"><div class="n"><b>Bodoni MT</b>极细横线，贵气</div><div class="demo"><span class="w f3">arch</span><span class="zh">拱门</span></div></div>
+    <div class="cell"><div class="n"><b>Copperplate</b>碑刻大写，硬</div><div class="demo"><span class="w f4">ARCH</span><span class="zh">拱门</span></div></div>
+
+    <div class="cell"><div class="n"><b>Palatino</b>人文衬线，柔和</div><div class="demo"><span class="w f5">arch</span><span class="zh">拱门</span></div></div>
+    <div class="cell"><div class="n"><b>Perpetua</b>纤细，像刻痕</div><div class="demo"><span class="w f8">arch</span><span class="zh">拱门</span></div></div>
+
+    <div class="cell"><div class="n"><b>Book Antiqua</b>与 Palatino 同宗</div><div class="demo"><span class="w f6">arch</span><span class="zh">拱门</span></div></div>
+    <div class="cell"><div class="n"><b>Centaur</b>文艺复兴，老</div><div class="demo"><span class="w f9">arch</span><span class="zh">拱门</span></div></div>
+
+    <div class="cell"><div class="n"><b>Rockwell</b>粗板衬线，结实</div><div class="demo"><span class="w f7">arch</span><span class="zh">拱门</span></div></div>
+    <div class="cell"><div class="n"><b>Constantia</b>现代衬线，清楚</div><div class="demo"><span class="w f10">arch</span><span class="zh">拱门</span></div></div>
+  </div>
+</body>
+</html>

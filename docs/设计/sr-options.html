@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>SR 三种做法 · 选一个</title>
+<style>
+  :root{
+    --paper:#f4efe4; --paper-hi:#fbf7ee; --ink:#22304f; --ink2:#4b5571; --ink3:#8b90a1;
+    --red:#c0392b; --gold:#b3925a; --line:rgba(34,48,79,.14);
+    --w:238px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{width:1440px}
+  body{width:1440px;height:1010px;padding:42px 56px;font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);
+       background:
+         radial-gradient(1100px 520px at 16% -12%, #fbf7ee 0%, transparent 60%),
+         repeating-linear-gradient(0deg, rgba(34,48,79,.02) 0 1px, transparent 1px 4px),
+         var(--paper);}
+  .kicker{font-size:11.5px;letter-spacing:.22em;color:var(--ink3)}
+  h1{font-size:28px;margin:7px 0 5px}
+  h1 em{font-style:normal;color:var(--red)}
+  .sub{font-size:12.5px;color:var(--ink2);line-height:1.75}
+  .rule{height:1px;background:var(--line);margin:15px 0 22px}
+
+  .row{display:flex;gap:44px;justify-content:center}
+  .item{width:var(--w)}
+  .wrap{position:relative;width:var(--w);height:calc(var(--w)*1.4576);border-radius:14px;
+        filter:drop-shadow(0 12px 20px rgba(34,48,79,.15));cursor:pointer}
+  .card{position:relative;width:100%;height:100%;border-radius:14px;overflow:hidden;background:var(--paper-hi)}
+  .art{position:absolute;left:14px;right:14px;top:14px;height:calc(70% - 14px);border-radius:2px;overflow:hidden;
+       box-shadow:0 2px 6px rgba(34,48,79,.22)}
+  .art img{width:100%;height:100%;object-fit:cover;display:block}
+  .fx{position:absolute;left:14px;right:14px;top:14px;height:calc(70% - 14px);z-index:5;pointer-events:none}
+  .meta{position:absolute;left:0;right:0;bottom:0;height:31%;padding:15px 12px;text-align:center;background:var(--paper-hi)}
+  .meta .w{font-family:Georgia,serif;font-size:28px;line-height:1.2}
+  .meta .p{font-size:10px;color:var(--ink3);margin-top:3px}
+  .meta .z{font-size:11.5px;color:var(--ink2);margin-top:5px}
+  .frame{position:absolute;inset:9px;border:1.3px solid rgba(34,48,79,.38);border-radius:10px;z-index:8;pointer-events:none}
+  .badge{position:absolute;z-index:12;font:700 10.5px/1 "Consolas",monospace;letter-spacing:.1em;right:12px;bottom:6px;color:var(--ink2)}
+
+  /* A 镜面斜切：画面被一道锐利线切开，右下半块像金属一样反光 */
+  .a .fx{
+    mix-blend-mode:screen;
+    background:
+      linear-gradient(114deg,transparent 43.6%,rgba(255,255,255,.72) 49.2%,rgba(255,246,214,.9) 50%,rgba(190,220,255,.72) 50.8%,transparent 56.4%),
+      linear-gradient(114deg,transparent 50%,rgba(255,250,235,.30) 52%,rgba(255,250,235,.12) 100%);
+  }
+
+  /* B 局部烫金：金只压在画面里几处（门内光、地面反光），其余全哑 */
+  .b .fx{
+    mix-blend-mode:screen;
+    background:
+      radial-gradient(circle at 50.5% 55%, rgba(255,214,140,.95) 0 7px, transparent 9px),
+      radial-gradient(circle at 50.5% 66%, rgba(255,206,120,.80) 0 5px, transparent 7px),
+      radial-gradient(circle at 34% 72%, rgba(255,222,160,.70) 0 4px, transparent 6px),
+      radial-gradient(circle at 66% 78%, rgba(255,222,160,.60) 0 3px, transparent 5px),
+      radial-gradient(circle at 50.5% 60%, rgba(255,196,110,.22) 0 34px, transparent 46px);
+  }
+
+  /* C 一角虹彩：只有左上 34% 的一圈是彩色全息箔，其余哑 */
+  .c .fx{
+    mix-blend-mode:screen;
+    background:conic-gradient(from 205deg at 20% 20%,
+      #ffd7a0,#ffb0d2,#a9d4ff,#a8ffe0,#ffe6a8,#ffd7a0);
+    -webkit-clip-path:circle(33% at 20% 20%);
+            clip-path:circle(33% at 20% 20%);
+    opacity:.62;
+  }
+
+  .cap{margin-top:12px;text-align:center}
+  .cap b{display:block;font-size:15px}
+  .cap span{display:block;font-size:11px;color:var(--ink3);margin-top:2px}
+  .cap .one{display:inline-block;margin-top:8px;font-size:11.5px;padding:3px 9px;border-radius:3px;
+            background:rgba(192,57,43,.09);color:var(--red)}
+
+  .note{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;
+        display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .note h4{font-size:12px;margin-bottom:5px}
+  .note p{font-size:11px;color:var(--ink2);line-height:1.7}
+  .note .cost{color:var(--ink3)}
+</style>
+</head>
+<body>
+  <div class="kicker">知识回响 · ECHO CLEO / P2 卡牌 / SR 方案对比</div>
+  <h1>SR 换个思路：三选一，<em>你指一个我就做</em></h1>
+  <div class="sub">
+    N / R / SSR 都不动，只重做第三档。三张都还是「贴片 14px + 墨线框」，差别全在<strong>箔用在哪</strong>。
+  </div>
+  <div class="rule"></div>
+
+  <div class="row">
+    <div class="item">
+      <div class="wrap a"><div class="card">
+        <div class="art"><img src="../../public/cards/pixel/sr.png" alt=""></div>
+        <div class="fx"></div>
+        <div class="frame"></div>
+        <div class="badge">SR</div>
+        <div class="meta"><div class="w">arch</div><div class="p">/ɑːtʃ/</div><div class="z">n. 拱门</div></div>
+      </div></div>
+      <div class="cap"><b>A · 镜面斜切</b><span>画面被一道线切开，右下半块反光</span><div class="one">最有「金属板」感</div></div>
+    </div>
+
+    <div class="item">
+      <div class="wrap b"><div class="card">
+        <div class="art"><img src="../../public/cards/pixel/sr.png" alt=""></div>
+        <div class="fx"></div>
+        <div class="frame"></div>
+        <div class="badge">SR</div>
+        <div class="meta"><div class="w">arch</div><div class="p">/ɑːtʃ/</div><div class="z">n. 拱门</div></div>
+      </div></div>
+      <div class="cap"><b>B · 局部烫金</b><span>金只压在门内光、地面反光几处</span><div class="one">最像真的烫金卡</div></div>
+    </div>
+
+    <div class="item">
+      <div class="wrap c"><div class="card">
+        <div class="art"><img src="../../public/cards/pixel/sr.png" alt=""></div>
+        <div class="fx"></div>
+        <div class="frame"></div>
+        <div class="badge">SR</div>
+        <div class="meta"><div class="w">arch</div><div class="p">/ɑːtʃ/</div><div class="z">n. 拱门</div></div>
+      </div></div>
+      <div class="cap"><b>C · 一角虹彩</b><span>只有左上角一圈是彩箔，其余哑</span><div class="one">最像宝可梦全息</div></div>
+    </div>
+  </div>
+
+  <div class="note">
+    <div>
+      <h4>A · 镜面斜切</h4>
+      <p>把卡面当成一块金属：一道锐利的分界线，右下整体提亮、带一点冷紫。</p>
+      <p class="cost">代价：像被光打了一半，如果印刷出来可能被当成色差。</p>
+    </div>
+    <div>
+      <h4>B · 局部烫金</h4>
+      <p>金箔只压在画面里本来就亮的地方（门内、地面几张纸上）。其余全哑，和 N 的纸感一样。</p>
+      <p class="cost">代价：金点的位置要跟着每张画重排，不能一套通吃。</p>
+    </div>
+    <div>
+      <h4>C · 一角虹彩</h4>
+      <p>左上角一块圆形彩箔，像真的全息贴片只贴了一角。其余保持哑面。</p>
+      <p class="cost">代价：静态看是色块，得靠动效（鼠标经过时色相移动）才活。</p>
+    </div>
+  </div>
+</body>
+</html>

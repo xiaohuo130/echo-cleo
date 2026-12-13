@@ -1,0 +1,590 @@
+/* 知响 Echo Cleo · 全局样式
+   主题取自看板娘可莉欧：白 + 藏青 + 绯红；异色瞳（左蓝右红）作为点缀色。
+   约定：类名全部带组件前缀（cleo- / char- / board- / shelf-），
+        不写无作用域的通用类名 —— 否则 dev 与打包产物的 CSS 注入顺序不同会互相覆盖。 */
+
+:root {
+  --cleo-ink: #1e2a4a;
+  --cleo-ink-soft: #5b6580;
+  --cleo-ink-faint: #94a0b6;
+  --cleo-red: #d2273f;
+  --cleo-red-bright: #f2547d;
+  --cleo-red-soft: #fbe4e8;
+  --cleo-blue: #3c8ce8;
+  --cleo-blue-soft: #e4effc;
+  --cleo-bg: #f7f6f2;
+  --cleo-surface: #ffffff;
+  --cleo-line: #e4e7f0;
+  --cleo-radius-lg: 22px;
+  --cleo-radius-md: 14px;
+  --cleo-radius-sm: 10px;
+  --cleo-shadow: 0 12px 32px rgba(30, 42, 74, 0.08);
+  --cleo-shadow-soft: 0 4px 14px rgba(30, 42, 74, 0.06);
+  --cleo-font: 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--cleo-font);
+  color: var(--cleo-ink);
+  background:
+    radial-gradient(900px 480px at 12% -8%, #ffffff 0%, rgba(255, 255, 255, 0) 60%),
+    radial-gradient(720px 420px at 92% 0%, var(--cleo-red-soft) 0%, rgba(251, 228, 232, 0) 62%),
+    var(--cleo-bg);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* ---------- 外壳 ---------- */
+
+.cleo-app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 22px 22px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 100%;
+}
+
+.cleo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cleo-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.cleo-brand-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--cleo-red);
+  box-shadow: 0 0 0 4px var(--cleo-red-soft);
+  align-self: center;
+}
+
+.cleo-brand-cn {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.cleo-brand-en {
+  font-size: 13px;
+  color: var(--cleo-ink-faint);
+  letter-spacing: 1px;
+}
+
+.cleo-header-meta {
+  font-size: 13px;
+  color: var(--cleo-ink-soft);
+  background: var(--cleo-surface);
+  border: 1px solid var(--cleo-line);
+  border-radius: 999px;
+  padding: 7px 14px;
+  box-shadow: var(--cleo-shadow-soft);
+}
+
+.cleo-main {
+  display: grid;
+  grid-template-columns: 268px minmax(0, 1fr) 300px;
+  gap: 18px;
+  align-items: start;
+}
+
+.cleo-panel {
+  background: var(--cleo-surface);
+  border: 1px solid var(--cleo-line);
+  border-radius: var(--cleo-radius-lg);
+  box-shadow: var(--cleo-shadow);
+  padding: 18px;
+}
+
+/* ---------- 可莉欧 ---------- */
+
+.char-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  background: linear-gradient(180deg, #ffffff 0%, #fdfbfa 55%, #ffffff 100%);
+}
+
+.char-stage {
+  position: relative;
+  width: 100%;
+  border-radius: 18px;
+  background: #f1f2f6;
+  overflow: hidden;
+}
+
+/* 三视图是横向三格，这里只露出最左边那格（正面） */
+.char-portrait {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-image: url('/character/cleo-chibi.jpg');
+  background-repeat: no-repeat;
+  background-size: 300% 100%;
+  background-position: 0% 50%;
+}
+
+.char-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 80% at 50% 100%, rgba(30, 42, 74, 0.12) 0%, rgba(30, 42, 74, 0) 62%);
+  pointer-events: none;
+}
+
+.char-spark {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cleo-red);
+  opacity: 0.55;
+}
+
+.char-spark-a {
+  top: 14%;
+  left: 12%;
+  box-shadow: 0 0 0 3px rgba(210, 39, 63, 0.12);
+}
+
+.char-spark-b {
+  top: 26%;
+  right: 10%;
+  width: 6px;
+  height: 6px;
+  background: var(--cleo-blue);
+  box-shadow: 0 0 0 3px rgba(60, 140, 232, 0.14);
+}
+
+.char-name {
+  margin: 2px 0 0;
+  font-size: 19px;
+  letter-spacing: 3px;
+}
+
+.char-role {
+  margin: 0;
+  font-size: 12px;
+  color: var(--cleo-ink-faint);
+  letter-spacing: 1px;
+}
+
+.char-bubble {
+  position: relative;
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px 13px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--cleo-ink);
+  background: var(--cleo-red-soft);
+  border: 1px solid #f3cfd6;
+  border-radius: var(--cleo-radius-md);
+}
+
+.char-bubble::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 26px;
+  width: 10px;
+  height: 10px;
+  background: var(--cleo-red-soft);
+  border-left: 1px solid #f3cfd6;
+  border-top: 1px solid #f3cfd6;
+  transform: rotate(45deg);
+}
+
+.char-stats {
+  width: 100%;
+  margin: 4px 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.char-stats > div {
+  background: #fbfbfd;
+  border: 1px solid var(--cleo-line);
+  border-radius: var(--cleo-radius-sm);
+  padding: 8px 6px;
+}
+
+.char-stats dt {
+  font-size: 11px;
+  color: var(--cleo-ink-faint);
+}
+
+.char-stats dd {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--cleo-ink);
+}
+
+/* ---------- 今日任务 ---------- */
+
+.board-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 420px;
+}
+
+.board-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.board-title {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: 2px;
+}
+
+.board-count {
+  font-size: 13px;
+  color: var(--cleo-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.board-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: #eef0f6;
+  overflow: hidden;
+}
+
+.board-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--cleo-blue) 0%, var(--cleo-red) 100%);
+  transition: width 240ms ease;
+}
+
+.board-history {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--cleo-ink-faint);
+}
+
+.board-form {
+  display: flex;
+  gap: 8px;
+}
+
+.board-input {
+  flex: 1;
+  min-width: 0;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--cleo-ink);
+  background: #fbfbfd;
+  border: 1px solid var(--cleo-line);
+  border-radius: var(--cleo-radius-md);
+  padding: 11px 13px;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.board-input:focus {
+  border-color: var(--cleo-blue);
+  box-shadow: 0 0 0 3px var(--cleo-blue-soft);
+}
+
+.board-input::placeholder {
+  color: var(--cleo-ink-faint);
+}
+
+.board-add {
+  border: none;
+  border-radius: var(--cleo-radius-md);
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--cleo-ink);
+  transition: transform 120ms ease, background 160ms ease;
+}
+
+.board-add:hover {
+  background: #2a3a63;
+}
+
+.board-add:active {
+  transform: translateY(1px);
+}
+
+.board-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px dashed #d9dde9;
+  border-radius: var(--cleo-radius-md);
+  color: var(--cleo-ink-faint);
+  font-size: 13px;
+  padding: 26px 16px;
+}
+
+.board-empty strong {
+  font-size: 14px;
+  color: var(--cleo-ink-soft);
+}
+
+.board-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.board-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid var(--cleo-line);
+  border-radius: var(--cleo-radius-md);
+  background: #fff;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.board-item:hover {
+  border-color: #cfd5e4;
+}
+
+.board-item-done {
+  background: #fbfcfb;
+}
+
+.board-check {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid #c9cfdd;
+  background: #fff;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.board-item-done .board-check {
+  background: var(--cleo-red);
+  border-color: var(--cleo-red);
+}
+
+.board-text {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.board-item-done .board-text {
+  color: var(--cleo-ink-faint);
+  text-decoration: line-through;
+  text-decoration-color: #cfd5e4;
+}
+
+.board-remove {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--cleo-ink-faint);
+  font-size: 16px;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.board-item:hover .board-remove,
+.board-remove:focus-visible {
+  opacity: 1;
+}
+
+.board-remove:hover {
+  background: var(--cleo-red-soft);
+  color: var(--cleo-red);
+}
+
+/* ---------- 卡牌 / 家园 ---------- */
+
+.shelf-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.shelf-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.shelf-title {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: 2px;
+}
+
+.shelf-count {
+  font-size: 13px;
+  color: var(--cleo-ink-faint);
+}
+
+.shelf-draw {
+  border: none;
+  border-radius: var(--cleo-radius-md);
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(120deg, var(--cleo-red) 0%, var(--cleo-red-bright) 100%);
+  box-shadow: 0 8px 18px rgba(210, 39, 63, 0.22);
+  transition: transform 120ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+.shelf-draw:hover:not(:disabled) {
+  filter: brightness(1.04);
+  box-shadow: 0 10px 22px rgba(210, 39, 63, 0.28);
+}
+
+.shelf-draw:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.shelf-draw:disabled {
+  color: var(--cleo-ink-faint);
+  background: #f1f2f7;
+  box-shadow: none;
+}
+
+.shelf-tabs {
+  display: flex;
+  gap: 6px;
+  background: #f4f5f9;
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.shelf-tab {
+  flex: 1;
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  padding: 7px 0;
+  font-size: 13px;
+  color: var(--cleo-ink-soft);
+}
+
+.shelf-tab-active {
+  background: #fff;
+  color: var(--cleo-ink);
+  font-weight: 600;
+  box-shadow: var(--cleo-shadow-soft);
+}
+
+.shelf-scene {
+  border: 1px dashed #d9dde9;
+  border-radius: var(--cleo-radius-md);
+  padding: 12px;
+  background: #fbfbfd;
+}
+
+.shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.shelf-slot {
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  background:
+    linear-gradient(45deg, #eef0f5 25%, transparent 25%, transparent 75%, #eef0f5 75%) 0 0 / 14px 14px,
+    #f7f8fb;
+}
+
+.shelf-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--cleo-ink-faint);
+}
+
+.shelf-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--cleo-ink-soft);
+  background: var(--cleo-blue-soft);
+  border-radius: var(--cleo-radius-sm);
+  padding: 9px 11px;
+}
+
+/* ---------- 窄屏 ---------- */
+
+@media (max-width: 1080px) {
+  .cleo-main {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+
+  .shelf-panel {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .cleo-app {
+    padding: 16px 14px 24px;
+  }
+
+  .cleo-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

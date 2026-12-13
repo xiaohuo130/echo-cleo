@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>SR / SSR 的字 · 各三个候选</title>
+<style>
+  :root{
+    --paper:#f4efe4; --paper-hi:#fbf7ee; --ink:#22304f; --ink2:#4b5571; --ink3:#8b90a1;
+    --red:#c0392b; --gold:#b3925a; --line:rgba(34,48,79,.14);
+    --w:190px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{width:1440px}
+  body{width:1440px;height:1010px;padding:30px 56px;font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);
+       background:
+         radial-gradient(1100px 520px at 16% -12%, #fbf7ee 0%, transparent 60%),
+         repeating-linear-gradient(0deg, rgba(34,48,79,.02) 0 1px, transparent 1px 4px),
+         var(--paper);}
+  .kicker{font-size:11px;letter-spacing:.22em;color:var(--ink3)}
+  h1{font-size:25px;margin:6px 0 4px;letter-spacing:.02em}
+  h1 em{font-style:normal;color:var(--red)}
+  .sub{font-size:12px;color:var(--ink2);line-height:1.7}
+  .sub b{color:var(--ink)}
+  .rule{height:1px;background:var(--line);margin:12px 0 14px}
+
+  .block{margin-bottom:12px}
+  .bh{display:flex;align-items:baseline;gap:12px;margin-bottom:9px}
+  .bh b{font-size:15px}
+  .bh span{font-size:11.5px;color:var(--ink3)}
+  .row{display:flex;gap:26px}
+  .item{width:var(--w)}
+  .wrap{position:relative;width:var(--w);height:calc(var(--w)*1.4576);border-radius:12px;
+        filter:drop-shadow(0 10px 16px rgba(34,48,79,.14));}
+  .card{position:relative;width:100%;height:100%;border-radius:12px;overflow:hidden;background:var(--paper-hi)}
+  .art{position:absolute;left:0;right:0;top:0;background:#0d1424;overflow:hidden}
+  .art img{width:100%;height:100%;object-fit:cover;display:block}
+  .meta{position:absolute;left:0;right:0;bottom:0;height:31%;padding:12px 10px;text-align:center;background:var(--paper-hi)}
+  .meta .w{font-family:Georgia,serif;font-size:23px;line-height:1.2}
+  .meta .p{font-size:9px;color:var(--ink3);margin-top:2px;font-family:Georgia,serif}
+  .meta .z{font-size:10.5px;color:var(--ink2);margin-top:3px}
+  .frame{position:absolute;pointer-events:none;z-index:8}
+  .holo,.texture{position:absolute;pointer-events:none;display:none}
+  .badge{position:absolute;z-index:12;font:700 9.5px/1 "Consolas",monospace;letter-spacing:.1em;right:10px;bottom:5px}
+  .seal{position:absolute;z-index:11;width:26px;height:26px;right:11px;top:11px;background:var(--red);
+        border-radius:2px;opacity:0;box-shadow:inset 0 0 0 1.4px rgba(255,240,225,.4),0 2px 5px rgba(120,20,12,.45)}
+  .seal::before,.seal::after{content:"";position:absolute;left:6px;right:6px;background:rgba(255,238,222,.85);height:1.6px}
+  .seal::before{top:7px;box-shadow:0 4px 0 rgba(255,238,222,.85),0 8px 0 rgba(255,238,222,.85)}
+  .seal::after{bottom:6px}
+
+  /* 框：SR */
+  [data-r="sr"] .art{left:13px;right:13px;top:13px;height:calc(70% - 13px);border-radius:2px;
+      box-shadow:0 2px 6px rgba(34,48,79,.24),0 0 0 1.2px rgba(179,146,90,.90),0 0 0 6.5px var(--paper-hi)}
+  [data-r="sr"] .frame{inset:6px;border:1.5px solid rgba(34,48,79,.66);border-radius:9px;
+      background:
+        linear-gradient(var(--gold),var(--gold)) left top/17px 2px no-repeat,
+        linear-gradient(var(--gold),var(--gold)) left top/2px 17px no-repeat,
+        linear-gradient(var(--gold),var(--gold)) right top/17px 2px no-repeat,
+        linear-gradient(var(--gold),var(--gold)) right top/2px 17px no-repeat,
+        linear-gradient(var(--gold),var(--gold)) left bottom/17px 2px no-repeat,
+        linear-gradient(var(--gold),var(--gold)) left bottom/2px 17px no-repeat,
+        linear-gradient(var(--gold),var(--gold)) right bottom/17px 2px no-repeat,
+        linear-gradient(var(--gold),var(--gold)) right bottom/2px 17px no-repeat;}
+  [data-r="sr"] .frame::after{content:"";position:absolute;inset:3px;border:1.1px solid rgba(179,146,90,.80);border-radius:7px}
+
+  /* 框：SSR */
+  [data-r="ssr"] .card{clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),
+        calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px);border-radius:0}
+  [data-r="ssr"] .art{inset:0;height:100%}
+  [data-r="ssr"] .art::after{content:"";position:absolute;inset:0;
+      background:linear-gradient(180deg,rgba(6,8,16,.16) 0%,transparent 24%,transparent 56%,rgba(6,8,16,.7) 100%)}
+  [data-r="ssr"] .holo{display:block;inset:0;z-index:5;mix-blend-mode:overlay;
+      background:linear-gradient(126deg,transparent 8%,rgba(255,238,190,.5) 28%,rgba(200,224,255,.42) 46%,rgba(255,214,236,.38) 62%,transparent 78%,rgba(255,238,190,.4) 92%,transparent 100%)}
+  [data-r="ssr"] .texture{display:block;inset:0;z-index:6;mix-blend-mode:soft-light;
+      background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.20) 0 1px,transparent 1px 4px),
+                       repeating-linear-gradient(-45deg,rgba(0,0,0,.12) 0 1px,transparent 1px 4px)}
+  [data-r="ssr"] .frame{inset:4px;border:1px solid rgba(247,232,189,.92);box-shadow:inset 0 0 0 3px rgba(247,232,189,.16)}
+  [data-r="ssr"] .meta{background:transparent;height:26%;padding-bottom:8px}
+  [data-r="ssr"] .seal{opacity:.95}
+  [data-r="ssr"] .badge{color:rgba(253,248,234,.85)}
+
+  /* ============ SR 三候选 ============ */
+  /* A 空心宋体大写（现状） */
+  .sr-a .meta .w{font-family:"SimSun","宋体",serif;font-weight:700;text-transform:uppercase;
+      font-size:17px;letter-spacing:.15em;color:transparent;-webkit-text-stroke:.85px var(--ink)}
+  /* B 实心宋体大写 + 上下双线（门楣） */
+  .sr-b .meta .w{font-family:"SimSun","宋体",serif;font-weight:700;text-transform:uppercase;
+      font-size:16px;letter-spacing:.2em;color:var(--ink);padding:4px 0;
+      border-top:1px solid rgba(34,48,79,.55);border-bottom:1px solid rgba(34,48,79,.55);display:inline-block}
+  /* C 宋体大写 + 金色轮廓：字边是金，与框的金角花同一色 */
+  .sr-c .meta .w{font-family:"SimSun","宋体",serif;font-weight:700;text-transform:uppercase;
+      font-size:17px;letter-spacing:.14em;color:transparent;
+      -webkit-text-stroke:1px var(--gold);filter:drop-shadow(0 0 .6px rgba(179,146,90,.9))}
+
+  /* ============ SSR 三候选 ============ */
+  /* A 楷体横排（现状） */
+  .ssr-a .meta .w{font-family:"KaiTi","楷体",STKaiti,serif;font-size:27px;color:#fdf8ea;
+      transform:rotate(-2.2deg);text-shadow:0 2px 9px rgba(0,0,0,.75)}
+  /* B 竖排压在画面右侧 */
+  .ssr-b .meta{height:15%;padding:5px 10px}
+  .ssr-b .meta .w{position:absolute;right:14px;top:-130px;writing-mode:vertical-rl;text-orientation:mixed;
+      font-family:"KaiTi","楷体",STKaiti,serif;font-size:27px;letter-spacing:.08em;color:#fffaf0;
+      text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 18px rgba(0,0,0,.5);height:auto;line-height:1.15}
+  /* C 竖排 + 朱印角 + 大字距（题字） */
+  .ssr-c .meta{height:15%;padding:5px 10px}
+  .ssr-c .meta .w{position:absolute;right:15px;top:-140px;writing-mode:vertical-rl;text-orientation:mixed;
+      font-family:"KaiTi","楷体",STKaiti,serif;font-size:28px;letter-spacing:.22em;color:#fffaf0;
+      text-shadow:0 2px 10px rgba(0,0,0,.85);height:auto;line-height:1.2;
+      border-right:1px solid rgba(255,250,240,.35);padding-right:9px}
+
+  .note{margin-top:7px;font-size:10.5px;color:var(--ink3);line-height:1.55}
+  .note b{display:block;color:var(--ink2);font-size:11.5px;margin-bottom:1px}
+  .foot{margin-top:10px;font-size:11px;color:var(--ink3);line-height:1.65;border-top:1px solid var(--line);padding-top:9px}
+  .foot b{color:var(--ink2)}
+  svg.hide{position:absolute;width:0;height:0}
+</style>
+</head>
+<body>
+<svg class="hide" aria-hidden="true">
+  <filter id="rub"><feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="3" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+</svg>
+
+<div class="kicker">知识回响 · ECHO CLEO / P2 卡牌 / 字的分档 · 候选</div>
+<h1>SR 与 SSR 的字，<em>各给三个候选</em></h1>
+<div class="sub">
+  框不动。N 排的字、R 镀的字已经定了，现在只挑后两档。同一个词 <b>arch</b>、同一张插画、同一套框，只换字体与摆法。
+</div>
+<div class="rule"></div>
+
+<!-- ========== SR ========== -->
+<div class="block">
+  <div class="bh"><b>SR · 刻的字</b><span>宋体骨架（横细竖粗、笔画方正）——像木模刻出来再压印</span></div>
+  <div class="row">
+    <div class="item">
+      <div class="wrap" data-r="sr"><div class="card sr-a">
+        <div class="art"><img src="../../public/cards/pixel/sr.png" alt=""></div>
+        <div class="holo"></div><div class="texture"></div><div class="frame"></div><div class="seal"></div>
+        <div class="badge">SR</div>
+        <div class="meta"><div class="w">ARCH</div><div class="p">/ɑːtʃ/</div><div class="z">n. 拱门</div></div>
+      </div></div>
+      <div class="note"><b>A · 空心大写</b>字是"框"出来的空槽，最像刻版。</div>
+    </div>
+
+    <div class="item">
+      <div class="wrap" data-r="sr"><div class="card sr-b">
+        <div class="art"><img src="../../public/cards/pixel/sr.png" alt=""></div>
+        <div class="holo"></div><div class="texture"></div><div class="frame"></div><div class="seal"></div>
+        <div class="badge">SR</div>
+        <div class="meta"><div class="w">ARCH</div><div class="p">/ɑːtʃ/</div><div class="z">n. 拱门</div></div>
+      </div></div>
+      <div class="note"><b>B · 实心 + 上下双线</b>像刻在门楣上的匾额，最"重"。</div>
+    </div>
+
+    <div class="item">
+      <div class="wrap" data-r="sr"><div class="card sr-c">
+        <div class="art"><img src="../../public/cards/pixel/sr.png" alt=""></div>
+        <div class="holo"></div><div class="texture"></div><div class="frame"></div><div class="seal"></div>
+        <div class="badge">SR</div>
+        <div class="meta"><div class="w">ARCH</div><div class="p">/ɑːtʃ/</div><div class="z">n. 拱门</div></div>
+      </div></div>
+      <div class="note"><b>C · 金色轮廓</b>字的边与框的金角花同色，最"贵"也最弱。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SSR ========== -->
+<div class="block">
+  <div class="bh"><b>SSR · 写的字</b><span>楷体骨架 + 摆法变化——横排只是"换个字体"，竖排才是"换了一种写法"</span></div>
+  <div class="row">
+    <div class="item">
+      <div class="wrap" data-r="ssr"><div class="card ssr-a">
+        <div class="art"><img src="../../public/cards/pixel/sr.png" alt=""></div>
+        <div class="holo"></div><div class="texture"></div><div class="frame"></div><div class="seal"></div>
+        <div class="badge">SSR</div>
+        <div class="meta"><div class="w">arch</div><div class="p">/ɑːtʃ/</div><div class="z">n. 拱门</div></div>
+      </div></div>
+      <div class="note"><b>A · 横排楷体</b>跟 N 只差字形，远看容易混。</div>
+    </div>
+
+    <div class="item">
+      <div class="wrap" data-r="ssr"><div class="card ssr-b">
+        <div class="art"><img src="../../public/cards/pixel/sr.png" alt=""></div>
+        <div class="holo"></div><div class="texture"></div><div class="frame"></div><div class="seal"></div>
+        <div class="badge">SSR</div>
+        <div class="meta"><div class="w">arch</div><div class="p">/ɑːtʃ/</div><div class="z">n. 拱门</div></div>
+      </div></div>
+      <div class="note"><b>B · 竖排压在画上</b>字离开底部、竖着题在画右侧，方向就不同。</div>
+    </div>
+
+    <div class="item">
+      <div class="wrap" data-r="ssr"><div class="card ssr-c">
+        <div class="art"><img src="../../public/cards/pixel/sr.png" alt=""></div>
+        <div class="holo"></div><div class="texture"></div><div class="frame"></div><div class="seal"></div>
+        <div class="badge">SSR</div>
+        <div class="meta"><div class="w">arch</div><div class="p">/ɑːtʃ/</div><div class="z">n. 拱门</div></div>
+      </div></div>
+      <div class="note"><b>C · 竖排 + 字距 + 朱印角</b>像题字落款，最"仪式"，也最占画面。</div>
+    </div>
+  </div>
+</div>
+
+<div class="foot">
+  <b>怎么挑：</b>SR 三选里，A 最像刻版但远看偏弱，B 最稳（远看即"匾额"），C 最贵但金边在米色纸上容易糊。
+  SSR 三选里，A 与 N 太近、不建议；B 的差别是<b>方向</b>（横→竖），任何距离都能一眼分开；C 在 B 上再加字距与朱印，代价是压掉右上角一部分画面。
+  <b>推荐：SR-B + SSR-B</b>，两档同时改造、互不模仿。
+</div>
+</body>
+</html>

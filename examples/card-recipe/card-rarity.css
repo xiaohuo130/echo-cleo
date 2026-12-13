@@ -1,0 +1,261 @@
+/* ============================================================
+   卡牌工艺 · 稀有度配方（card-rarity.css）
+   ------------------------------------------------------------
+   这份 CSS 就是「配方实体」。它只依赖两样东西：
+     1) 容器上的 data-rarity 属性（N / R / SR / SSR）
+     2) 一张插画 img
+   换任何生图 API、任何词库，这里一个字都不用改。
+
+   用法：
+     <link rel="stylesheet" href="card-rarity.css">
+     <div class="cr-card" data-rarity="SR">
+       <div class="cr-inner">
+         <div class="cr-art"><img src="…" alt=""></div>
+         <div class="cr-meta">
+           <div class="cr-zh">回廊</div>
+           <div class="cr-en">CORRIDOR</div>
+           <div class="cr-pos">名 · 有柱的长廊</div>
+         </div>
+       </div>
+     </div>
+   ============================================================ */
+
+.cr-card {
+  --cr-paper: #f4efe4;
+  --cr-paper-lt: #faf6ec;
+  --cr-ink: #22304f;
+  --cr-ink-2: #4a5670;
+  --cr-ink-3: #7d879c;
+  --cr-gold: #b3925a;
+  --cr-red: #c0392b;
+
+  position: relative;
+  width: 272px;
+  height: 420px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--cr-paper-lt);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 16px 34px -24px rgba(34, 48, 79, 0.6);
+  font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+.cr-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* 关键：内层自带纸色。否则 R / SR 有 padding 时，字区会透出框的渐变 */
+  background: var(--cr-paper-lt);
+}
+
+.cr-art {
+  position: relative;
+  /* 用比例而不是固定 px：不同稀有度的 padding 不同，固定值会把字区挤扁 */
+  height: 66%;
+  flex: none;
+  overflow: hidden;
+  background: #f7f2e6;
+}
+.cr-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cr-meta {
+  flex: 1;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cr-zh {
+  font-size: 44px;
+  line-height: 1.06;
+  letter-spacing: 0.06em;
+  color: var(--cr-ink);
+}
+.cr-en {
+  margin-top: 6px;
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  color: var(--cr-ink-3);
+}
+.cr-pos {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--cr-ink-2);
+}
+
+/* 稀有度角标（可选） */
+.cr-lv {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 6;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: #fff;
+  background: rgba(34, 48, 79, 0.72);
+  padding: 3px 7px;
+  border-radius: 4px;
+}
+
+/* ============================================================
+   N · 无箔
+   一条细墨线，字是宋体（读作「印的」）
+   ============================================================ */
+.cr-card[data-rarity="N"] {
+  border: 1.2px solid rgba(34, 48, 79, 0.3);
+}
+.cr-card[data-rarity="N"] .cr-zh {
+  font-family: "SimSun", "Songti SC", serif;
+}
+
+/* ============================================================
+   R · 光在框（Reverse Holo）
+   银蓝渐变框 + 外发光；画必须压哑，否则光会散
+   ============================================================ */
+.cr-card[data-rarity="R"] {
+  border: none;
+  border-radius: 12px;
+  padding: 4px;
+  background: linear-gradient(
+    135deg,
+    #8ea6c6 0%,
+    #eef4fb 18%,
+    #7d99bd 38%,
+    #f6f9fd 58%,
+    #8aa3c4 78%,
+    #dfe9f5 100%
+  );
+  box-shadow:
+    0 0 0 1.5px rgba(255, 255, 255, 0.95) inset,
+    0 0 0 1px rgba(120, 145, 180, 0.55),
+    0 0 26px rgba(120, 155, 205, 0.85),
+    0 18px 34px -24px rgba(34, 48, 79, 0.6);
+}
+.cr-card[data-rarity="R"] .cr-inner {
+  border-radius: 9px;
+}
+.cr-card[data-rarity="R"] .cr-art img {
+  filter: saturate(0.8) contrast(0.95) brightness(0.97);
+}
+.cr-card[data-rarity="R"] .cr-zh {
+  font-family: "SimSun", "Songti SC", serif;
+}
+
+/* ============================================================
+   SR · 烫金裱边（画上绝不打光）
+   稀有度全部表达在框上；画面保持干净
+   ============================================================ */
+.cr-card[data-rarity="SR"] {
+  border: none;
+  border-radius: 14px;
+  padding: 6px;
+  background: linear-gradient(
+    135deg,
+    #b3925a 0%,
+    #f2e3bf 16%,
+    #c9a15a 34%,
+    #fbf3dd 52%,
+    #b9924f 70%,
+    #edd9ae 86%,
+    #b3925a 100%
+  );
+  box-shadow:
+    0 0 0 1px rgba(120, 92, 48, 0.55),
+    0 0 0 2px rgba(255, 250, 235, 0.75) inset,
+    0 0 20px rgba(179, 146, 90, 0.4),
+    0 18px 34px -24px rgba(34, 48, 79, 0.55);
+}
+.cr-card[data-rarity="SR"] .cr-inner {
+  border-radius: 6px;
+  border: 1px solid rgba(120, 92, 48, 0.35);
+}
+.cr-card[data-rarity="SR"] .cr-zh {
+  font-family: "STLiti", "LiSu", "STKaiti", serif;
+  font-size: 46px;
+  letter-spacing: 0.1em;
+}
+
+/* ============================================================
+   SSR · 无外框全幅（Full Art）
+   画面满幅出血；内描金线距边 9px，圆角比外框小 4px；
+   底部必须有深色渐隐带，否则浅金文字读不清
+   ============================================================ */
+.cr-card[data-rarity="SSR"] {
+  border: none;
+  padding: 0;
+  background: #1b2334;
+  box-shadow: 0 18px 40px -26px rgba(20, 26, 44, 0.85);
+}
+/* 内描金线：与外轮廓平行 */
+.cr-card[data-rarity="SSR"] .cr-inner::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  pointer-events: none;
+  z-index: 6;
+  border: 1.5px solid rgba(214, 186, 124, 0.66);
+  border-radius: 6px;
+  filter: drop-shadow(0 0 1px rgba(10, 14, 26, 0.8));
+}
+/* 画面满幅：铺满整张卡 */
+.cr-card[data-rarity="SSR"] .cr-art {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+.cr-card[data-rarity="SSR"] .cr-art img {
+  filter: saturate(1.04) brightness(1.02);
+}
+/* 蚀刻网格 + 底部渐隐深色题签带 */
+.cr-card[data-rarity="SSR"] .cr-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 6px),
+    linear-gradient(
+      to top,
+      rgba(15, 20, 36, 0.94) 0%,
+      rgba(15, 20, 36, 0.86) 22%,
+      rgba(15, 20, 36, 0.18) 44%,
+      transparent 58%
+    );
+}
+/* 文字压在画面外的底带上 */
+.cr-card[data-rarity="SSR"] .cr-meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  padding: 16px 18px 18px;
+  background: linear-gradient(
+    to top,
+    rgba(12, 17, 30, 0.96),
+    rgba(12, 17, 30, 0.55) 60%,
+    transparent
+  );
+}
+.cr-card[data-rarity="SSR"] .cr-zh {
+  font-family: "STLiti", "LiSu", "STKaiti", serif;
+  color: #f3e7cd;
+  font-size: 46px;
+  letter-spacing: 0.1em;
+}
+.cr-card[data-rarity="SSR"] .cr-en {
+  color: rgba(243, 231, 205, 0.62);
+}
+.cr-card[data-rarity="SSR"] .cr-pos {
+  color: rgba(243, 231, 205, 0.78);
+}

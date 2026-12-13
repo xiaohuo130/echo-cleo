@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>字 · 纸墨四档</title>
+<style>
+  :root{
+    --paper:#f4efe4; --paper-hi:#fbf7ee;
+    --ink:#22304f; --ink2:#4b5571;
+    --red:#c0392b; --gold:#b3925a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    width:1440px;background:var(--paper);color:var(--ink);
+    font-family:"Georgia","Songti SC","SimSun",serif;
+    padding:40px 56px;
+  }
+  h1{font-size:26px;font-weight:400;letter-spacing:.04em;margin-bottom:6px}
+  .sub{font-size:12.5px;color:var(--ink2);line-height:1.7;margin-bottom:26px;max-width:1180px}
+
+  .row{display:flex;gap:22px}
+  .cell{width:300px}
+  .strip{
+    position:relative;height:150px;border-radius:10px;
+    background:var(--paper-hi);
+    box-shadow:0 1px 0 rgba(34,48,79,.06),0 6px 18px rgba(34,48,79,.05);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  .word{
+    font-size:56px;line-height:1;letter-spacing:.01em;
+  }
+  .ph{font-size:12px;color:var(--ink2);margin-top:8px;letter-spacing:.02em}
+  .zh{font-size:15px;color:var(--ink);margin-top:3px}
+  .cap{font-size:12px;color:var(--ink2);margin-top:10px;line-height:1.6}
+  .cap b{color:var(--ink);font-weight:400;letter-spacing:.06em}
+
+  /* ---------- N 素墨：就是墨排上去 ---------- */
+  .n .word{color:var(--ink)}
+
+  /* ---------- R 纸压印：淡墨 + 上白下墨双影，像纸被压出来的凹 ---------- */
+  .r .strip{background:linear-gradient(180deg,#fbf7ee,#f3eee2)}
+  .r .word{
+    color:rgba(34,48,79,.54);
+    text-shadow:
+      0 1px 0 rgba(255,255,255,.95),
+      0 -1px 0 rgba(34,48,79,.14),
+      0 0 1px rgba(34,48,79,.2);
+  }
+
+  /* ---------- SR 朱墨套印：朱砂填字 + 墨线勾边 ---------- */
+  .sr .word{
+    font-family:"SimSun","Songti SC",serif;font-weight:700;
+    background-image:url(mat-cinnabar.jpg);
+    background-size:300px auto;background-position:50% 46%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    -webkit-text-stroke:1.1px rgba(34,48,79,.78);
+    filter:saturate(.72) brightness(.86) contrast(1.06);
+  }
+
+  /* ---------- SSR 墨字 + 洒金 + 朱印 ---------- */
+  .ssr .strip{background:linear-gradient(180deg,#1c2743,#141d33)}
+  .ssr .word{
+    color:transparent;
+    background-image:
+      radial-gradient(circle at 18% 34%,rgba(255,226,170,.95) 0 1.4px,transparent 2px),
+      radial-gradient(circle at 63% 66%,rgba(255,214,140,.9) 0 1.1px,transparent 1.7px),
+      radial-gradient(circle at 41% 20%,rgba(255,236,190,.85) 0 .9px,transparent 1.5px),
+      radial-gradient(circle at 82% 46%,rgba(255,220,150,.9) 0 1.2px,transparent 1.8px),
+      radial-gradient(circle at 30% 74%,rgba(255,230,180,.8) 0 .8px,transparent 1.3px),
+      radial-gradient(circle at 55% 42%,rgba(255,240,200,.7) 0 .7px,transparent 1.2px),
+      linear-gradient(180deg,#f6ecca,#e6d3a6);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-stroke:.6px rgba(20,29,51,.55);
+    filter:drop-shadow(0 1px 0 rgba(0,0,0,.35));
+  }
+  .seal{
+    position:absolute;right:14px;bottom:12px;width:34px;height:34px;
+    border:1.6px solid var(--red);border-radius:3px;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--red);font-size:15px;line-height:1;
+    font-family:"SimSun",serif;opacity:.92;
+  }
+  .seal::after{content:"回"}
+
+  .note{margin-top:34px;font-size:12.5px;color:var(--ink2);line-height:1.9;max-width:1180px}
+  .note b{color:var(--ink);font-weight:400;letter-spacing:.05em}
+</style>
+</head>
+<body>
+
+<h1>字 · 纸墨四档</h1>
+<p class="sub">同一套字形骨架（ARCH），四档只换"字被怎么落在这张纸上"。N 素墨 → R 压印（凹）→ SR 朱砂套印（红）→ SSR 墨底洒金 + 朱印（贵）。<br>这里没有金属、没有彩虹、没有发光——全部只来自纸、墨、朱砂、金屑。</p>
+
+<div class="row">
+  <div class="cell n">
+    <div class="strip">
+      <div class="word">ARCH</div>
+      <div class="ph">/ɑːtʃ/</div>
+      <div class="zh">n. 拱门</div>
+    </div>
+    <p class="cap"><b>N · 素墨</b><br>墨色排印，不加工。信息优先。</p>
+  </div>
+
+  <div class="cell r">
+    <div class="strip">
+      <div class="word">ARCH</div>
+      <div class="ph">/ɑːtʃ/</div>
+      <div class="zh">n. 拱门</div>
+    </div>
+    <p class="cap"><b>R · 纸压印</b><br>淡墨 + 上白下墨双影，像纸被压出凹痕。不打光。</p>
+  </div>
+
+  <div class="cell sr">
+    <div class="strip">
+      <div class="word">ARCH</div>
+      <div class="ph">/ɑːtʃ/</div>
+      <div class="zh">n. 拱门</div>
+    </div>
+    <p class="cap"><b>SR · 朱墨套印</b><br>朱砂填字，墨线勾边。朱只做字，不做框。</p>
+  </div>
+
+  <div class="cell ssr">
+    <div class="strip">
+      <div class="word">ARCH</div>
+      <div class="ph">/ɑːtʃ/</div>
+      <div class="zh">n. 拱门</div>
+      <div class="seal"></div>
+    </div>
+    <p class="cap"><b>SSR · 墨底洒金</b><br>墨色字身 + 稀疏金屑 + 右下朱印。金只是屑，不是箔。</p>
+  </div>
+</div>
+
+<p class="note">
+  <b>为什么这么分：</b>这台产品的纸墨只有四种材料可用——纸、墨、朱砂、金屑。四档不是"越来越亮"，而是<b>四种不同的落笔方式</b>：印上去（N）、压下去（R）、盖上去（SR）、写上去再洒金压印（SSR）。<br>
+  <b>待定：</b>墨渗那张纹理太花，铺满字会糊；朱砂饱和偏高，要压到接近 #c0392b。这两张重生成后再定稿。
+</p>
+
+</body>
+</html>

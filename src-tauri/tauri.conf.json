@@ -1,0 +1,52 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "知识回响",
+  "version": "0.1.0",
+  "identifier": "com.xiaohuo.echocleo",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "知识回响 · Echo Cleo",
+        "width": 1280,
+        "height": 840,
+        "minWidth": 1080,
+        "minHeight": 720,
+        "center": true,
+        "resizable": true,
+        "theme": "Light",
+        "backgroundColor": "#f4efe4"
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "category": "Education",
+    "shortDescription": "知识回响：顺着生活的轨迹，慢慢和单词熟起来",
+    "longDescription": "知识回响（Echo Cleo）把每日计划、像素卡牌与英语学习连在一起：完成三件待办，从当天做的事里长出一个词；顺着生活的轨迹，慢慢和单词熟起来。",
+    "copyright": "© 2026 xiaohuo130 · MulanPSL-2.0",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["SimpChinese", "English"]
+      }
+    }
+  }
+}

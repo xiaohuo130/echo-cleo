@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><title>墨线淡彩</title>
+<style>
+  :root{--paper:#f4efe4;--paper-lt:#fbf7ee;--ink:#22304f;--ink2:#4b5571;--ink3:#8b90a1;--line:rgba(34,48,79,.14);--red:#c0392b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{width:1440px;background:var(--paper)}
+  body{width:1440px;padding:50px 62px;font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);
+    background:radial-gradient(1100px 520px at 8% -8%,#fffdf7 0%,transparent 62%),radial-gradient(900px 460px at 96% 6%,#f7f1e2 0%,transparent 60%),var(--paper)}
+  .kicker{font-size:12px;letter-spacing:.26em;color:var(--ink3);margin-bottom:13px}
+  h1{font-size:33px;font-weight:800;margin-bottom:11px}
+  .sub{font-size:14.5px;line-height:1.8;color:var(--ink2)}
+  .sub b{color:var(--red)}
+  .row{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:32px}
+  .card{border-radius:14px;overflow:hidden;background:var(--paper-lt);border:1px solid var(--line);box-shadow:0 14px 30px -22px rgba(34,48,79,.55)}
+  .art{width:100%;height:420px;overflow:hidden;background:#f7f2e6}
+  .art img{width:100%;height:100%;object-fit:cover;display:block}
+  .meta{padding:14px 16px 16px}
+  .zh{font-family:"SimSun",serif;font-size:30px;letter-spacing:.06em;line-height:1.1}
+  .en{margin-top:6px;font-size:11px;letter-spacing:.18em;color:var(--ink3)}
+  .tip{margin-top:5px;font-size:11.5px;color:var(--ink2)}
+  .foot{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+</style>
+</head>
+<body>
+  <div class="kicker">知识回响 · ECHO CLEO / P2 卡牌 / 插画画风 A</div>
+  <h1>墨线淡彩</h1>
+  <p class="sub">米纸底 + 藏青墨线 + 一处朱红。四张共用同一段画风描述，只换主体，所以像同一个人的手。图内无字。</p>
+
+  <div class="row">
+    <div class="card"><div class="art"><img src="art-ink-shelf.jpg" alt=""></div>
+      <div class="meta"><div class="zh">书架</div><div class="en">SHELF</div><div class="tip">放书的架子</div></div></div>
+    <div class="card"><div class="art"><img src="art-ink-lamp.jpg" alt=""></div>
+      <div class="meta"><div class="zh">台灯</div><div class="en">LAMP</div><div class="tip">照亮的灯</div></div></div>
+    <div class="card"><div class="art"><img src="art-ink-corridor.jpg" alt=""></div>
+      <div class="meta"><div class="zh">回廊</div><div class="en">CORRIDOR</div><div class="tip">有柱的长廊</div></div></div>
+    <div class="card"><div class="art"><img src="art-ink-torii.jpg" alt=""></div>
+      <div class="meta"><div class="zh">鸟居</div><div class="en">TORII</div><div class="tip">神社的门</div></div></div>
+  </div>
+
+  <div class="foot">seedream-5.0-lite · 1600×2400 · 四张同一画风 · 每张约 24 秒</div>
+</body>
+</html>
