@@ -1,0 +1,10370 @@
+[
+  {
+    "word": "thing",
+    "freq": 97,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "even",
+    "freq": 107,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "good",
+    "freq": 110,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "life",
+    "freq": 114,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "still",
+    "freq": 126,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "state",
+    "freq": 137,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "become",
+    "freq": 139,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "high",
+    "freq": 141,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "something",
+    "freq": 142,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "really",
+    "freq": 143,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "leave",
+    "freq": 150,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "group",
+    "freq": 163,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "seem",
+    "freq": 165,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "country",
+    "freq": 166,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "problem",
+    "freq": 171,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "american",
+    "freq": 176,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "part",
+    "freq": 178,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "case",
+    "freq": 186,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "company",
+    "freq": 189,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "program",
+    "freq": 194,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "government",
+    "freq": 201,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "number",
+    "freq": 204,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "point",
+    "freq": 211,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "believe",
+    "freq": 212,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "hold",
+    "freq": 213,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "happen",
+    "freq": 216,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "large",
+    "freq": 220,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "area",
+    "freq": 230,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "fact",
+    "freq": 235,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "different",
+    "freq": 237,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "business",
+    "freq": 246,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "side",
+    "freq": 249,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "provide",
+    "freq": 262,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "service",
+    "freq": 263,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "important",
+    "freq": 266,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "power",
+    "freq": 271,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "yet",
+    "freq": 275,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "line",
+    "freq": 276,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "end",
+    "freq": 278,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "ever",
+    "freq": 280,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "lose",
+    "freq": 283,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "however",
+    "freq": 284,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "member",
+    "freq": 285,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "pay",
+    "freq": 286,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "law",
+    "freq": 287,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "almost",
+    "freq": 291,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "include",
+    "freq": 292,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "continue",
+    "freq": 293,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "set",
+    "freq": 294,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "later",
+    "freq": 295,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "community",
+    "freq": 296,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "once",
+    "freq": 300,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "least",
+    "freq": 302,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "president",
+    "freq": 303,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "real",
+    "freq": 305,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "change",
+    "freq": 306,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "team",
+    "freq": 307,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "several",
+    "freq": 310,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "information",
+    "freq": 314,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "nothing",
+    "freq": 315,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "lead",
+    "freq": 318,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "social",
+    "freq": 319,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "understand",
+    "freq": 320,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "together",
+    "freq": 324,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "follow",
+    "freq": 325,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "anything",
+    "freq": 331,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "create",
+    "freq": 332,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "public",
+    "freq": 333,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "already",
+    "freq": 334,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "level",
+    "freq": 338,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "allow",
+    "freq": 339,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "add",
+    "freq": 340,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "office",
+    "freq": 341,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "spend",
+    "freq": 342,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "health",
+    "freq": 344,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "person",
+    "freq": 345,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "war",
+    "freq": 349,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "history",
+    "freq": 350,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "grow",
+    "freq": 353,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "result",
+    "freq": 354,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "reason",
+    "freq": 359,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "low",
+    "freq": 360,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "research",
+    "freq": 362,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "moment",
+    "freq": 369,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "force",
+    "freq": 372,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "enough",
+    "freq": 374,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "remember",
+    "freq": 379,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "maybe",
+    "freq": 383,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "able",
+    "freq": 385,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "everything",
+    "freq": 389,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "consider",
+    "freq": 394,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "appear",
+    "freq": 395,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "actually",
+    "freq": 396,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "probably",
+    "freq": 398,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "human",
+    "freq": 399,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "serve",
+    "freq": 401,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "market",
+    "freq": 402,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "die",
+    "freq": 403,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "send",
+    "freq": 404,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "expect",
+    "freq": 405,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "sense",
+    "freq": 407,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "build",
+    "freq": 408,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "stay",
+    "freq": 409,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "fall",
+    "freq": 410,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "nation",
+    "freq": 412,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "plan",
+    "freq": 413,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "college",
+    "freq": 415,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "interest",
+    "freq": 416,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "death",
+    "freq": 417,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "course",
+    "freq": 418,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "someone",
+    "freq": 419,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "experience",
+    "freq": 420,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "reach",
+    "freq": 422,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "local",
+    "freq": 423,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "kill",
+    "freq": 425,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "remain",
+    "freq": 426,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "effect",
+    "freq": 427,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "suggest",
+    "freq": 430,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "control",
+    "freq": 432,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "raise",
+    "freq": 433,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "care",
+    "freq": 434,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "perhaps",
+    "freq": 435,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "field",
+    "freq": 439,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "else",
+    "freq": 440,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "pass",
+    "freq": 441,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "require",
+    "freq": 446,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "report",
+    "freq": 450,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "role",
+    "freq": 451,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "better",
+    "freq": 452,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "effort",
+    "freq": 454,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "decide",
+    "freq": 456,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "possible",
+    "freq": 459,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "heart",
+    "freq": 460,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "voice",
+    "freq": 465,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "wife",
+    "freq": 466,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "whole",
+    "freq": 467,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "mind",
+    "freq": 469,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "pull",
+    "freq": 471,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "return",
+    "freq": 472,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "free",
+    "freq": 473,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "price",
+    "freq": 475,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "less",
+    "freq": 477,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "according",
+    "freq": 478,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "explain",
+    "freq": 480,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "son",
+    "freq": 481,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "hope",
+    "freq": 482,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "develop",
+    "freq": 484,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "view",
+    "freq": 485,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "relationship",
+    "freq": 486,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "carry",
+    "freq": 487,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "town",
+    "freq": 488,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "road",
+    "freq": 489,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "drive",
+    "freq": 490,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "true",
+    "freq": 492,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "break",
+    "freq": 494,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "difference",
+    "freq": 496,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "receive",
+    "freq": 497,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "value",
+    "freq": 499,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "international",
+    "freq": 500,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "building",
+    "freq": 501,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "action",
+    "freq": 502,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "model",
+    "freq": 504,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "join",
+    "freq": 505,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "society",
+    "freq": 507,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "director",
+    "freq": 510,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "position",
+    "freq": 512,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "agree",
+    "freq": 514,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "especially",
+    "freq": 515,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "record",
+    "freq": 516,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "pick",
+    "freq": 517,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "special",
+    "freq": 520,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "ground",
+    "freq": 522,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "form",
+    "freq": 523,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "support",
+    "freq": 524,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "event",
+    "freq": 525,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "matter",
+    "freq": 528,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "everyone",
+    "freq": 529,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "center",
+    "freq": 530,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "couple",
+    "freq": 531,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "project",
+    "freq": 534,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "hit",
+    "freq": 535,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "activity",
+    "freq": 537,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "produce",
+    "freq": 542,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "teach",
+    "freq": 545,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "oil",
+    "freq": 546,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "situation",
+    "freq": 548,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "cost",
+    "freq": 550,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "industry",
+    "freq": 551,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "cover",
+    "freq": 560,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "quite",
+    "freq": 561,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "clear",
+    "freq": 563,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "practice",
+    "freq": 564,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "piece",
+    "freq": 565,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "land",
+    "freq": 566,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "recent",
+    "freq": 567,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "describe",
+    "freq": 568,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "product",
+    "freq": 569,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "patient",
+    "freq": 572,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "news",
+    "freq": 574,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "test",
+    "freq": 575,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "movie",
+    "freq": 576,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "north",
+    "freq": 578,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "personal",
+    "freq": 580,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "technology",
+    "freq": 585,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "step",
+    "freq": 587,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "attention",
+    "freq": 591,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "nearly",
+    "freq": 599,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "choose",
+    "freq": 600,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "cause",
+    "freq": 601,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "century",
+    "freq": 605,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "soon",
+    "freq": 610,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "culture",
+    "freq": 611,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "chance",
+    "freq": 613,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "energy",
+    "freq": 615,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "realize",
+    "freq": 616,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "period",
+    "freq": 617,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "likely",
+    "freq": 624,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "term",
+    "freq": 626,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "letter",
+    "freq": 628,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "condition",
+    "freq": 629,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "choice",
+    "freq": 630,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "single",
+    "freq": 632,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "rule",
+    "freq": 633,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "daughter",
+    "freq": 634,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "south",
+    "freq": 636,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "husband",
+    "freq": 637,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "material",
+    "freq": 641,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "population",
+    "freq": 642,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "medical",
+    "freq": 646,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "risk",
+    "freq": 650,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "future",
+    "freq": 654,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "anyone",
+    "freq": 659,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "increase",
+    "freq": 660,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "bank",
+    "freq": 663,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "west",
+    "freq": 665,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "board",
+    "freq": 667,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "officer",
+    "freq": 671,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "private",
+    "freq": 672,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "rest",
+    "freq": 673,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "deal",
+    "freq": 674,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "fight",
+    "freq": 676,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "throw",
+    "freq": 677,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "goal",
+    "freq": 681,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "order",
+    "freq": 684,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "focus",
+    "freq": 688,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "foreign",
+    "freq": 689,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "drop",
+    "freq": 690,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "blood",
+    "freq": 692,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "push",
+    "freq": 695,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "nature",
+    "freq": 696,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "store",
+    "freq": 700,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "reduce",
+    "freq": 701,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "sound",
+    "freq": 702,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "note",
+    "freq": 703,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "page",
+    "freq": 708,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "enter",
+    "freq": 709,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "common",
+    "freq": 710,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "poor",
+    "freq": 713,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "race",
+    "freq": 716,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "similar",
+    "freq": 720,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "language",
+    "freq": 722,
+    "band": "S",
+    "cardable": true
+  },
+  {
+    "word": "dead",
+    "freq": 726,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "rise",
+    "freq": 727,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "article",
+    "freq": 731,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "shoot",
+    "freq": 732,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "east",
+    "freq": 733,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "save",
+    "freq": 735,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "artist",
+    "freq": 736,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "central",
+    "freq": 743,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "exactly",
+    "freq": 748,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "protect",
+    "freq": 749,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "lie",
+    "freq": 751,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "size",
+    "freq": 752,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "serious",
+    "freq": 755,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "media",
+    "freq": 757,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "ready",
+    "freq": 758,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "sign",
+    "freq": 759,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "thought",
+    "freq": 760,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "list",
+    "freq": 761,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "simple",
+    "freq": 763,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "quality",
+    "freq": 764,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "pressure",
+    "freq": 765,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "accept",
+    "freq": 766,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "meeting",
+    "freq": 772,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "prepare",
+    "freq": 774,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "disease",
+    "freq": 775,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "whatever",
+    "freq": 776,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "success",
+    "freq": 777,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "argue",
+    "freq": 778,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "recognize",
+    "freq": 779,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "ability",
+    "freq": 783,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "character",
+    "freq": 786,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "loss",
+    "freq": 788,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "degree",
+    "freq": 789,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "wonder",
+    "freq": 790,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "attack",
+    "freq": 791,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "training",
+    "freq": 796,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "pretty",
+    "freq": 797,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "everybody",
+    "freq": 799,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "trade",
+    "freq": 800,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "lay",
+    "freq": 803,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "general",
+    "freq": 804,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "feeling",
+    "freq": 805,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "standard",
+    "freq": 806,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "message",
+    "freq": 807,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "fail",
+    "freq": 808,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "bill",
+    "freq": 809,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "outside",
+    "freq": 810,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "arrive",
+    "freq": 811,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "benefit",
+    "freq": 813,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "forward",
+    "freq": 816,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "lawyer",
+    "freq": 817,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "present",
+    "freq": 818,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "skill",
+    "freq": 822,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "stage",
+    "freq": 830,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "compare",
+    "freq": 832,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "design",
+    "freq": 835,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "act",
+    "freq": 838,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "knowledge",
+    "freq": 840,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "gun",
+    "freq": 841,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "station",
+    "freq": 842,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "discuss",
+    "freq": 848,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "truth",
+    "freq": 851,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "example",
+    "freq": 853,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "check",
+    "freq": 855,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "environment",
+    "freq": 856,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "dark",
+    "freq": 858,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "rather",
+    "freq": 861,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "laugh",
+    "freq": 862,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "guess",
+    "freq": 863,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "prove",
+    "freq": 867,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "hang",
+    "freq": 868,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "rock",
+    "freq": 870,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "forget",
+    "freq": 873,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "enjoy",
+    "freq": 882,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "final",
+    "freq": 888,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "main",
+    "freq": 889,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "seat",
+    "freq": 895,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "expert",
+    "freq": 900,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "firm",
+    "freq": 903,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "radio",
+    "freq": 905,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "avoid",
+    "freq": 909,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "imagine",
+    "freq": 910,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "tonight",
+    "freq": 911,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "huge",
+    "freq": 912,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "finish",
+    "freq": 917,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "popular",
+    "freq": 925,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "traditional",
+    "freq": 926,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "peace",
+    "freq": 934,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "pain",
+    "freq": 938,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "wide",
+    "freq": 941,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "shake",
+    "freq": 943,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "interview",
+    "freq": 945,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "manage",
+    "freq": 946,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "camera",
+    "freq": 950,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "bit",
+    "freq": 953,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "perform",
+    "freq": 954,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "weight",
+    "freq": 955,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "discover",
+    "freq": 957,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "treat",
+    "freq": 961,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "trip",
+    "freq": 963,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "inside",
+    "freq": 965,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "unit",
+    "freq": 967,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "style",
+    "freq": 969,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "adult",
+    "freq": 970,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "mention",
+    "freq": 972,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "deep",
+    "freq": 976,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "trouble",
+    "freq": 982,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "necessary",
+    "freq": 983,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "challenge",
+    "freq": 985,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "fear",
+    "freq": 986,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "shoulder",
+    "freq": 987,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "dream",
+    "freq": 991,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "instead",
+    "freq": 995,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "improve",
+    "freq": 996,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "method",
+    "freq": 999,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "somebody",
+    "freq": 1001,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "magazine",
+    "freq": 1002,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "hotel",
+    "freq": 1003,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "soldier",
+    "freq": 1004,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "heat",
+    "freq": 1010,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "purpose",
+    "freq": 1015,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "surface",
+    "freq": 1016,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "machine",
+    "freq": 1023,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "gas",
+    "freq": 1024,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "ahead",
+    "freq": 1026,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "address",
+    "freq": 1029,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "cancer",
+    "freq": 1030,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "coach",
+    "freq": 1034,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "yard",
+    "freq": 1036,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "beat",
+    "freq": 1037,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "total",
+    "freq": 1039,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "finger",
+    "freq": 1043,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "notice",
+    "freq": 1045,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "modern",
+    "freq": 1047,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "task",
+    "freq": 1048,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "partner",
+    "freq": 1049,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "positive",
+    "freq": 1050,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "budget",
+    "freq": 1055,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "scientist",
+    "freq": 1058,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "capital",
+    "freq": 1062,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "nor",
+    "freq": 1063,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "newspaper",
+    "freq": 1065,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "smile",
+    "freq": 1069,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "score",
+    "freq": 1071,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "account",
+    "freq": 1072,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "rich",
+    "freq": 1076,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "vote",
+    "freq": 1079,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "citizen",
+    "freq": 1085,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "none",
+    "freq": 1087,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "born",
+    "freq": 1089,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "wind",
+    "freq": 1093,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "key",
+    "freq": 1094,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "alone",
+    "freq": 1098,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "customer",
+    "freq": 1099,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "suffer",
+    "freq": 1100,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "speech",
+    "freq": 1101,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "fresh",
+    "freq": 1108,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "forest",
+    "freq": 1109,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "video",
+    "freq": 1110,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "restaurant",
+    "freq": 1115,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "judge",
+    "freq": 1116,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "publish",
+    "freq": 1117,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "opinion",
+    "freq": 1125,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "corner",
+    "freq": 1128,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "safety",
+    "freq": 1133,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "basic",
+    "freq": 1145,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "sky",
+    "freq": 1148,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "nobody",
+    "freq": 1152,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "achieve",
+    "freq": 1153,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "object",
+    "freq": 1154,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "perfect",
+    "freq": 1161,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "therefore",
+    "freq": 1162,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "conversation",
+    "freq": 1165,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "touch",
+    "freq": 1167,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "attend",
+    "freq": 1169,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "spirit",
+    "freq": 1181,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "british",
+    "freq": 1184,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "encourage",
+    "freq": 1185,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "camp",
+    "freq": 1190,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "brain",
+    "freq": 1191,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "weekend",
+    "freq": 1195,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "date",
+    "freq": 1203,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "african",
+    "freq": 1205,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "complete",
+    "freq": 1209,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "stick",
+    "freq": 1211,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "hole",
+    "freq": 1215,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "normal",
+    "freq": 1219,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "stone",
+    "freq": 1222,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "university",
+    "freq": 1227,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "introduce",
+    "freq": 1228,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "wood",
+    "freq": 1240,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "truck",
+    "freq": 1241,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "mountain",
+    "freq": 1244,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "survey",
+    "freq": 1245,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "tradition",
+    "freq": 1247,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "village",
+    "freq": 1249,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "refuse",
+    "freq": 1251,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "hide",
+    "freq": 1259,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "gold",
+    "freq": 1260,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "club",
+    "freq": 1261,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "european",
+    "freq": 1267,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "shape",
+    "freq": 1271,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "express",
+    "freq": 1276,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "apartment",
+    "freq": 1277,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "band",
+    "freq": 1281,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "ride",
+    "freq": 1287,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "guard",
+    "freq": 1288,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "text",
+    "freq": 1293,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "wild",
+    "freq": 1296,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "average",
+    "freq": 1303,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "advantage",
+    "freq": 1305,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "quick",
+    "freq": 1307,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "pound",
+    "freq": 1310,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "bright",
+    "freq": 1312,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "operate",
+    "freq": 1313,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "guest",
+    "freq": 1314,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "tiny",
+    "freq": 1317,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "block",
+    "freq": 1318,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "feed",
+    "freq": 1321,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "collect",
+    "freq": 1322,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "count",
+    "freq": 1335,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "marry",
+    "freq": 1337,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "folk",
+    "freq": 1343,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "survive",
+    "freq": 1346,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "lift",
+    "freq": 1347,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "fit",
+    "freq": 1353,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "worth",
+    "freq": 1357,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "french",
+    "freq": 1366,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "responsible",
+    "freq": 1369,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "spread",
+    "freq": 1375,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "baseball",
+    "freq": 1377,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "soft",
+    "freq": 1378,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "anybody",
+    "freq": 1384,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "review",
+    "freq": 1388,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "coffee",
+    "freq": 1392,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "speed",
+    "freq": 1394,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "cross",
+    "freq": 1395,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "influence",
+    "freq": 1396,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "anyway",
+    "freq": 1397,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "youth",
+    "freq": 1401,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "wave",
+    "freq": 1402,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "afraid",
+    "freq": 1404,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "quarter",
+    "freq": 1405,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "background",
+    "freq": 1406,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "deny",
+    "freq": 1410,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "suit",
+    "freq": 1415,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "blow",
+    "freq": 1418,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "intelligence",
+    "freq": 1421,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "burn",
+    "freq": 1426,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "grade",
+    "freq": 1430,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "mistake",
+    "freq": 1434,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "indian",
+    "freq": 1440,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "promise",
+    "freq": 1442,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "aware",
+    "freq": 1443,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "active",
+    "freq": 1448,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "dangerous",
+    "freq": 1461,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "remind",
+    "freq": 1462,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "victory",
+    "freq": 1467,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "negative",
+    "freq": 1474,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "medicine",
+    "freq": 1477,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "tour",
+    "freq": 1478,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "depend",
+    "freq": 1479,
+    "band": "A",
+    "cardable": true
+  },
+  {
+    "word": "direct",
+    "freq": 1483,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "daily",
+    "freq": 1488,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "fair",
+    "freq": 1489,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "knee",
+    "freq": 1493,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "tape",
+    "freq": 1495,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "familiar",
+    "freq": 1497,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "actor",
+    "freq": 1502,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "birth",
+    "freq": 1504,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "search",
+    "freq": 1505,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "tie",
+    "freq": 1506,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "primary",
+    "freq": 1509,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "circle",
+    "freq": 1511,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "progress",
+    "freq": 1513,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "bottom",
+    "freq": 1516,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "island",
+    "freq": 1517,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "lady",
+    "freq": 1522,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "application",
+    "freq": 1524,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "lean",
+    "freq": 1525,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "neck",
+    "freq": 1526,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "plastic",
+    "freq": 1528,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "plate",
+    "freq": 1530,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "hate",
+    "freq": 1531,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "alive",
+    "freq": 1537,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "army",
+    "freq": 1544,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "shut",
+    "freq": 1546,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "danger",
+    "freq": 1551,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "literature",
+    "freq": 1554,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "respect",
+    "freq": 1559,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "paint",
+    "freq": 1560,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "nod",
+    "freq": 1562,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "leaf",
+    "freq": 1564,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "dry",
+    "freq": 1566,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "russian",
+    "freq": 1567,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "instruction",
+    "freq": 1568,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "pool",
+    "freq": 1570,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "climb",
+    "freq": 1571,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "sweet",
+    "freq": 1572,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "salt",
+    "freq": 1576,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "fat",
+    "freq": 1580,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "ticket",
+    "freq": 1581,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "strange",
+    "freq": 1585,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "somewhere",
+    "freq": 1593,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "sugar",
+    "freq": 1596,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "planet",
+    "freq": 1597,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "explore",
+    "freq": 1599,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "enemy",
+    "freq": 1601,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "athlete",
+    "freq": 1605,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "invite",
+    "freq": 1606,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "repeat",
+    "freq": 1607,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "impossible",
+    "freq": 1611,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "meaning",
+    "freq": 1613,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "instrument",
+    "freq": 1616,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "pocket",
+    "freq": 1625,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "temperature",
+    "freq": 1627,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "surprise",
+    "freq": 1629,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "breath",
+    "freq": 1633,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "balance",
+    "freq": 1636,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "straight",
+    "freq": 1639,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "connect",
+    "freq": 1641,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "belong",
+    "freq": 1644,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "aid",
+    "freq": 1645,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "advice",
+    "freq": 1646,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "organize",
+    "freq": 1648,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "empty",
+    "freq": 1650,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "novel",
+    "freq": 1653,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "storm",
+    "freq": 1662,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "expensive",
+    "freq": 1670,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "ring",
+    "freq": 1684,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "mark",
+    "freq": 1689,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "bridge",
+    "freq": 1694,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "recommend",
+    "freq": 1695,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "comfortable",
+    "freq": 1709,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "accident",
+    "freq": 1715,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "meal",
+    "freq": 1718,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "traffic",
+    "freq": 1720,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "prefer",
+    "freq": 1724,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "japanese",
+    "freq": 1726,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "thick",
+    "freq": 1730,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "cash",
+    "freq": 1731,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "museum",
+    "freq": 1732,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "emergency",
+    "freq": 1734,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "stress",
+    "freq": 1740,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "bottle",
+    "freq": 1749,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "hardly",
+    "freq": 1750,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "sick",
+    "freq": 1755,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "ad",
+    "freq": 1757,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "duty",
+    "freq": 1761,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "mix",
+    "freq": 1769,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "airport",
+    "freq": 1775,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "pilot",
+    "freq": 1782,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "warn",
+    "freq": 1783,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "guide",
+    "freq": 1789,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "steal",
+    "freq": 1794,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "funny",
+    "freq": 1799,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "soil",
+    "freq": 1801,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "correct",
+    "freq": 1804,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "crazy",
+    "freq": 1813,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "kick",
+    "freq": 1825,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "ancient",
+    "freq": 1827,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "manner",
+    "freq": 1828,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "german",
+    "freq": 1833,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "solve",
+    "freq": 1835,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "landscape",
+    "freq": 1837,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "bowl",
+    "freq": 1839,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "except",
+    "freq": 1846,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "hall",
+    "freq": 1849,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "host",
+    "freq": 1850,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "trust",
+    "freq": 1851,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "ocean",
+    "freq": 1852,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "row",
+    "freq": 1853,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "afford",
+    "freq": 1856,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "fix",
+    "freq": 1860,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "mirror",
+    "freq": 1863,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "tooth",
+    "freq": 1864,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "smart",
+    "freq": 1866,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "secret",
+    "freq": 1878,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "bedroom",
+    "freq": 1879,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "confidence",
+    "freq": 1880,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "anywhere",
+    "freq": 1889,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "pleasure",
+    "freq": 1892,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "master",
+    "freq": 1893,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "era",
+    "freq": 1894,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "fun",
+    "freq": 1898,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "wing",
+    "freq": 1899,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "separate",
+    "freq": 1902,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "pour",
+    "freq": 1908,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "doubt",
+    "freq": 1916,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "hero",
+    "freq": 1922,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "cloud",
+    "freq": 1924,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "winner",
+    "freq": 1926,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "fashion",
+    "freq": 1932,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "pepper",
+    "freq": 1933,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "copy",
+    "freq": 1937,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "cheap",
+    "freq": 1940,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "aim",
+    "freq": 1941,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "dish",
+    "freq": 1945,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "everywhere",
+    "freq": 1948,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "gray",
+    "freq": 1949,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "divide",
+    "freq": 1952,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "terrible",
+    "freq": 1954,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "rush",
+    "freq": 1966,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "match",
+    "freq": 1982,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "proud",
+    "freq": 1993,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "waste",
+    "freq": 1996,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "engineer",
+    "freq": 2007,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "wheel",
+    "freq": 2009,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "narrow",
+    "freq": 2017,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "gate",
+    "freq": 2020,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "noise",
+    "freq": 2023,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "hat",
+    "freq": 2026,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "succeed",
+    "freq": 2029,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "celebrate",
+    "freq": 2030,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "talent",
+    "freq": 2041,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "taste",
+    "freq": 2042,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "characteristic",
+    "freq": 2043,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "sentence",
+    "freq": 2047,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "height",
+    "freq": 2051,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "plenty",
+    "freq": 2055,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "creative",
+    "freq": 2061,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "honor",
+    "freq": 2068,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "proper",
+    "freq": 2069,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "compete",
+    "freq": 2076,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "weak",
+    "freq": 2081,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "passenger",
+    "freq": 2091,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "forever",
+    "freq": 2093,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "knock",
+    "freq": 2099,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "lab",
+    "freq": 2101,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "climate",
+    "freq": 2115,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "cheese",
+    "freq": 2116,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "sir",
+    "freq": 2120,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "graduate",
+    "freq": 2127,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "universe",
+    "freq": 2132,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "excellent",
+    "freq": 2135,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "factory",
+    "freq": 2145,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "diet",
+    "freq": 2152,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "post",
+    "freq": 2161,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "shout",
+    "freq": 2167,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "chip",
+    "freq": 2172,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "silent",
+    "freq": 2173,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "suppose",
+    "freq": 2174,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "desert",
+    "freq": 2210,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "double",
+    "freq": 2216,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "sand",
+    "freq": 2219,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "print",
+    "freq": 2221,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "passage",
+    "freq": 2224,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "reply",
+    "freq": 2233,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "lock",
+    "freq": 2235,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "opposite",
+    "freq": 2236,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "sale",
+    "freq": 2248,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "pot",
+    "freq": 2249,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "knife",
+    "freq": 2254,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "joke",
+    "freq": 2260,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "jacket",
+    "freq": 2281,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "glad",
+    "freq": 2283,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "pack",
+    "freq": 2287,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "volunteer",
+    "freq": 2298,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "amazing",
+    "freq": 2308,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "shock",
+    "freq": 2312,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "kiss",
+    "freq": 2316,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "illness",
+    "freq": 2317,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "habit",
+    "freq": 2322,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "whenever",
+    "freq": 2328,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "disaster",
+    "freq": 2335,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "boss",
+    "freq": 2338,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "king",
+    "freq": 2353,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "symbol",
+    "freq": 2355,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "asian",
+    "freq": 2366,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "bean",
+    "freq": 2367,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "digital",
+    "freq": 2371,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "usual",
+    "freq": 2375,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "round",
+    "freq": 2387,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "luck",
+    "freq": 2399,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "smell",
+    "freq": 2406,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "nervous",
+    "freq": 2409,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "tourist",
+    "freq": 2410,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "butter",
+    "freq": 2418,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "bathroom",
+    "freq": 2420,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "electronic",
+    "freq": 2423,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "journey",
+    "freq": 2425,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "tower",
+    "freq": 2428,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "smoke",
+    "freq": 2430,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "smooth",
+    "freq": 2438,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "relative",
+    "freq": 2444,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "belt",
+    "freq": 2446,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "coast",
+    "freq": 2452,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "silver",
+    "freq": 2455,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "teenager",
+    "freq": 2456,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "flag",
+    "freq": 2460,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "gentleman",
+    "freq": 2463,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "corn",
+    "freq": 2464,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "junior",
+    "freq": 2467,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "throat",
+    "freq": 2470,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "dig",
+    "freq": 2476,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "wet",
+    "freq": 2487,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "poem",
+    "freq": 2510,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "bind",
+    "freq": 2512,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "stomach",
+    "freq": 2519,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "weigh",
+    "freq": 2520,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "concert",
+    "freq": 2531,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "false",
+    "freq": 2532,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "honest",
+    "freq": 2546,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "advise",
+    "freq": 2568,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "wealth",
+    "freq": 2575,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "onion",
+    "freq": 2583,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "flat",
+    "freq": 2585,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "mad",
+    "freq": 2588,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "award",
+    "freq": 2589,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "classic",
+    "freq": 2632,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "vacation",
+    "freq": 2638,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "drama",
+    "freq": 2647,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "chocolate",
+    "freq": 2652,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "italian",
+    "freq": 2653,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "canadian",
+    "freq": 2654,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "bell",
+    "freq": 2662,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "found",
+    "freq": 2680,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "communicate",
+    "freq": 2688,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "lost",
+    "freq": 2691,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "electric",
+    "freq": 2712,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "virus",
+    "freq": 2717,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "blind",
+    "freq": 2733,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "translate",
+    "freq": 2746,
+    "band": "B",
+    "cardable": true
+  },
+  {
+    "word": "olympic",
+    "freq": 2753,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "square",
+    "freq": 2764,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "champion",
+    "freq": 2775,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "friendly",
+    "freq": 2777,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "salad",
+    "freq": 2790,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "dialogue",
+    "freq": 2811,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "pride",
+    "freq": 2818,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "freeze",
+    "freq": 2824,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "joy",
+    "freq": 2833,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "tap",
+    "freq": 2860,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "relax",
+    "freq": 2878,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "sudden",
+    "freq": 2885,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "oven",
+    "freq": 2937,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "poet",
+    "freq": 2940,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "exciting",
+    "freq": 2943,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "honey",
+    "freq": 2949,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "pale",
+    "freq": 2952,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "shelf",
+    "freq": 2965,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "meter",
+    "freq": 3043,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "rapid",
+    "freq": 3048,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "ski",
+    "freq": 3051,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "friendship",
+    "freq": 3055,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "uniform",
+    "freq": 3062,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "mall",
+    "freq": 3069,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "examination",
+    "freq": 3088,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "tent",
+    "freq": 3090,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "asleep",
+    "freq": 3100,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "loud",
+    "freq": 3113,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "glove",
+    "freq": 3114,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "curious",
+    "freq": 3131,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "laboratory",
+    "freq": 3151,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "cotton",
+    "freq": 3155,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "god",
+    "freq": 3196,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "lemon",
+    "freq": 3200,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "wound",
+    "freq": 3223,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "shower",
+    "freq": 3225,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "borrow",
+    "freq": 3235,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "brush",
+    "freq": 3244,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "wise",
+    "freq": 3255,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "actress",
+    "freq": 3257,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "medium",
+    "freq": 3262,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "basket",
+    "freq": 3276,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "ugly",
+    "freq": 3283,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "cookie",
+    "freq": 3290,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "awful",
+    "freq": 3297,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "admire",
+    "freq": 3298,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "charity",
+    "freq": 3308,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "everyday",
+    "freq": 3312,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "rope",
+    "freq": 3330,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "pie",
+    "freq": 3345,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "courage",
+    "freq": 3346,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "abroad",
+    "freq": 3385,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "rose",
+    "freq": 3390,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "mess",
+    "freq": 3404,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "shine",
+    "freq": 3408,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "invent",
+    "freq": 3421,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "insect",
+    "freq": 3428,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "magic",
+    "freq": 3434,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "physics",
+    "freq": 3440,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "hunt",
+    "freq": 3443,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "jeans",
+    "freq": 3444,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "medal",
+    "freq": 3474,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "greet",
+    "freq": 3498,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "snake",
+    "freq": 3504,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "excuse",
+    "freq": 3507,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "t-shirt",
+    "freq": 3514,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "beef",
+    "freq": 3529,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "sandwich",
+    "freq": 3555,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "lend",
+    "freq": 3574,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "strict",
+    "freq": 3579,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "flood",
+    "freq": 3608,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "curtain",
+    "freq": 3649,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "harm",
+    "freq": 3678,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "guitar",
+    "freq": 3685,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "behave",
+    "freq": 3687,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "prize",
+    "freq": 3714,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "bat",
+    "freq": 3720,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "alarm",
+    "freq": 3721,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "festival",
+    "freq": 3723,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "praise",
+    "freq": 3747,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "fork",
+    "freq": 3787,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "shame",
+    "freq": 3796,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "click",
+    "freq": 3824,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "scare",
+    "freq": 3837,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "noon",
+    "freq": 3850,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "handsome",
+    "freq": 3868,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "opera",
+    "freq": 3881,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "hug",
+    "freq": 3888,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "punish",
+    "freq": 3892,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "repair",
+    "freq": 3904,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "gym",
+    "freq": 3906,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "bath",
+    "freq": 3920,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "purple",
+    "freq": 3924,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "cancel",
+    "freq": 3945,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "lamp",
+    "freq": 3967,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "silk",
+    "freq": 4000,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "lonely",
+    "freq": 4033,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "artificial",
+    "freq": 4034,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "silly",
+    "freq": 4040,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "cooperate",
+    "freq": 4046,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "fool",
+    "freq": 4062,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "elder",
+    "freq": 4088,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "treasure",
+    "freq": 4106,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "rocket",
+    "freq": 4126,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "donate",
+    "freq": 4127,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "queen",
+    "freq": 4150,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "refrigerator",
+    "freq": 4166,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "cage",
+    "freq": 4176,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "unite",
+    "freq": 4179,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "wolf",
+    "freq": 4183,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "cartoon",
+    "freq": 4188,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "calm",
+    "freq": 4222,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "exam",
+    "freq": 4257,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "biology",
+    "freq": 4259,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "whale",
+    "freq": 4267,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "boil",
+    "freq": 4295,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "earthquake",
+    "freq": 4298,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "pork",
+    "freq": 4304,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "spell",
+    "freq": 4337,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "diary",
+    "freq": 4372,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "spoon",
+    "freq": 4377,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "cheat",
+    "freq": 4408,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "fever",
+    "freq": 4411,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "coin",
+    "freq": 4415,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "shy",
+    "freq": 4447,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "notebook",
+    "freq": 4467,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "shark",
+    "freq": 4478,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "hike",
+    "freq": 4496,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "pioneer",
+    "freq": 4513,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "lightning",
+    "freq": 4605,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "spare",
+    "freq": 4629,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "regret",
+    "freq": 4639,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "carrot",
+    "freq": 4641,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "cheer",
+    "freq": 4665,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "awake",
+    "freq": 4691,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "palace",
+    "freq": 4722,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "mobile",
+    "freq": 4730,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "calendar",
+    "freq": 4733,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "voluntary",
+    "freq": 4745,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "chemistry",
+    "freq": 4780,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "crowded",
+    "freq": 4783,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "fantastic",
+    "freq": 4792,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "policeman",
+    "freq": 4799,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "balloon",
+    "freq": 4819,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "homework",
+    "freq": 4823,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "sofa",
+    "freq": 4827,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "brave",
+    "freq": 4901,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "seldom",
+    "freq": 4926,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "plea",
+    "freq": 4942,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "till",
+    "freq": 4945,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "fog",
+    "freq": 4961,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "boring",
+    "freq": 4963,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "butterfly",
+    "freq": 4971,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "website",
+    "freq": 4998,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "delicious",
+    "freq": 5036,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "chat",
+    "freq": 5107,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "tilt",
+    "freq": 5122,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "dragon",
+    "freq": 5137,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "stamp",
+    "freq": 5193,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "geography",
+    "freq": 5217,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "australian",
+    "freq": 5226,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "snack",
+    "freq": 5241,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "bleed",
+    "freq": 5273,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "classmate",
+    "freq": 5305,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "slim",
+    "freq": 5372,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "countryside",
+    "freq": 5380,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "pronounce",
+    "freq": 5392,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "underground",
+    "freq": 5401,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "convenient",
+    "freq": 5428,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "strawberry",
+    "freq": 5497,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "prince",
+    "freq": 5522,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "polite",
+    "freq": 5555,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "absent",
+    "freq": 5579,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "keyboard",
+    "freq": 5604,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "wallet",
+    "freq": 5652,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "picnic",
+    "freq": 5686,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "dean",
+    "freq": 5725,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "aloud",
+    "freq": 5765,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "x-ray",
+    "freq": 5812,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "skate",
+    "freq": 5828,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "lively",
+    "freq": 5847,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "recycle",
+    "freq": 5879,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "ant",
+    "freq": 5884,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "paragraph",
+    "freq": 5973,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "advertisement",
+    "freq": 6035,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "scarf",
+    "freq": 6222,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "cough",
+    "freq": 6239,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "lazy",
+    "freq": 6321,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "passport",
+    "freq": 6322,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "packet",
+    "freq": 6323,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "dentist",
+    "freq": 6386,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "sore",
+    "freq": 6435,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "download",
+    "freq": 6470,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "thereafter",
+    "freq": 6590,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "hobby",
+    "freq": 6648,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "blouse",
+    "freq": 6681,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "violin",
+    "freq": 6761,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "deaf",
+    "freq": 6852,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "pear",
+    "freq": 6957,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "princess",
+    "freq": 6996,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "postcard",
+    "freq": 7029,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "pity",
+    "freq": 7032,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "chess",
+    "freq": 7053,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "cabbage",
+    "freq": 7088,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "emperor",
+    "freq": 7168,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "energetic",
+    "freq": 7243,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "socialism",
+    "freq": 7356,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "glue",
+    "freq": 7387,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "pancake",
+    "freq": 7451,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "dine",
+    "freq": 7481,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "rainbow",
+    "freq": 7549,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "fox",
+    "freq": 7586,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "hamburger",
+    "freq": 7608,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "ache",
+    "freq": 7853,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "pardon",
+    "freq": 7969,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "volleyball",
+    "freq": 8037,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "hen",
+    "freq": 8078,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "biscuit",
+    "freq": 8214,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "thunder",
+    "freq": 8237,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "litter",
+    "freq": 8240,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "disappoint",
+    "freq": 8356,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "bamboo",
+    "freq": 8400,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "cucumber",
+    "freq": 8447,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "weekday",
+    "freq": 8465,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "jog",
+    "freq": 8489,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "lantern",
+    "freq": 8492,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "grammar",
+    "freq": 8522,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "railway",
+    "freq": 8524,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "dictionary",
+    "freq": 8650,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "scissors",
+    "freq": 9089,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "fireman",
+    "freq": 9261,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "chalk",
+    "freq": 9287,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "pollute",
+    "freq": 9405,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "fridge",
+    "freq": 9518,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "careless",
+    "freq": 10158,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "fret",
+    "freq": 10159,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "thirsty",
+    "freq": 10556,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "hostess",
+    "freq": 10572,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "watermelon",
+    "freq": 11221,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "penguin",
+    "freq": 11918,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "frenchman",
+    "freq": 11972,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "teamwork",
+    "freq": 12126,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "antarctic",
+    "freq": 12689,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "gymnasium",
+    "freq": 13481,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "fore",
+    "freq": 13832,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "dumpling",
+    "freq": 14790,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "rubbish",
+    "freq": 15524,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "giraffe",
+    "freq": 16035,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "housework",
+    "freq": 16452,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "dialog",
+    "freq": 16900,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "eraser",
+    "freq": 17337,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "madam",
+    "freq": 17770,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "chopsticks",
+    "freq": 18358,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "porridge",
+    "freq": 19750,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "badminton",
+    "freq": 21337,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "postman",
+    "freq": 21365,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "mutton",
+    "freq": 23746,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "worse",
+    "freq": 28222,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "honour",
+    "freq": 36516,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "worst",
+    "freq": 38158,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "grey",
+    "freq": 43958,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "yoghurt",
+    "freq": 53853,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "a.m.",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "africa",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "america",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "americana",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "asia",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "australia",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "britain",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "canada",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "cent",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "centre",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "christmas",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "congratulation",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "dollar",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "england",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "europe",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "firework",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "france",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "germany",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "humour",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "india",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "italy",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "japan",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "kilo",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "kilogram",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "kilometer",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "kilometre",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "london",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "metre",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "mile",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "neighbour",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "organise",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "p.m.",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "paris",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "percent",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "programme",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "recognise",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "russia",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "singapore",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "theatre",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "ton",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "uk",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "un",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "usa",
+    "freq": null,
+    "band": "C",
+    "cardable": true
+  },
+  {
+    "word": "the",
+    "freq": 1,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "be",
+    "freq": 2,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "and",
+    "freq": 3,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "of",
+    "freq": 4,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "a",
+    "freq": 5,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "in",
+    "freq": 6,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "to",
+    "freq": 7,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "have",
+    "freq": 8,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "it",
+    "freq": 10,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "i",
+    "freq": 11,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "that",
+    "freq": 12,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "for",
+    "freq": 13,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "you",
+    "freq": 14,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "he",
+    "freq": 15,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "with",
+    "freq": 16,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "on",
+    "freq": 17,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "do",
+    "freq": 18,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "say",
+    "freq": 19,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "this",
+    "freq": 20,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "they",
+    "freq": 21,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "at",
+    "freq": 22,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "but",
+    "freq": 23,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "we",
+    "freq": 24,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "his",
+    "freq": 25,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "from",
+    "freq": 26,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "not",
+    "freq": 28,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "by",
+    "freq": 30,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "she",
+    "freq": 31,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "or",
+    "freq": 32,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "as",
+    "freq": 33,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "what",
+    "freq": 34,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "go",
+    "freq": 35,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "their",
+    "freq": 36,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "can",
+    "freq": 37,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "who",
+    "freq": 38,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "get",
+    "freq": 39,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "if",
+    "freq": 40,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "would",
+    "freq": 41,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "her",
+    "freq": 42,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "all",
+    "freq": 43,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "my",
+    "freq": 44,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "make",
+    "freq": 45,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "about",
+    "freq": 46,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "know",
+    "freq": 47,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "will",
+    "freq": 48,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "up",
+    "freq": 50,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "one",
+    "freq": 51,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "time",
+    "freq": 52,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "there",
+    "freq": 53,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "year",
+    "freq": 54,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "so",
+    "freq": 55,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "think",
+    "freq": 56,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "when",
+    "freq": 57,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "which",
+    "freq": 58,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "them",
+    "freq": 59,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "some",
+    "freq": 60,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "me",
+    "freq": 61,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "people",
+    "freq": 62,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "take",
+    "freq": 63,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "out",
+    "freq": 64,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "into",
+    "freq": 65,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "just",
+    "freq": 66,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "see",
+    "freq": 67,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "him",
+    "freq": 68,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "your",
+    "freq": 69,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "come",
+    "freq": 70,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "could",
+    "freq": 71,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "now",
+    "freq": 72,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "than",
+    "freq": 73,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "like",
+    "freq": 74,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "other",
+    "freq": 75,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "how",
+    "freq": 76,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "then",
+    "freq": 77,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "its",
+    "freq": 78,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "our",
+    "freq": 79,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "two",
+    "freq": 80,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "more",
+    "freq": 81,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "these",
+    "freq": 82,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "want",
+    "freq": 83,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "way",
+    "freq": 84,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "look",
+    "freq": 85,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "first",
+    "freq": 86,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "also",
+    "freq": 87,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "new",
+    "freq": 88,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "because",
+    "freq": 89,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "day",
+    "freq": 90,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "use",
+    "freq": 92,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "no",
+    "freq": 93,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "man",
+    "freq": 94,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "find",
+    "freq": 95,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "here",
+    "freq": 96,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "give",
+    "freq": 98,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "many",
+    "freq": 99,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "well",
+    "freq": 100,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "only",
+    "freq": 101,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "those",
+    "freq": 102,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "tell",
+    "freq": 103,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "very",
+    "freq": 105,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "back",
+    "freq": 108,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "any",
+    "freq": 109,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "woman",
+    "freq": 111,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "through",
+    "freq": 112,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "us",
+    "freq": 113,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "child",
+    "freq": 115,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "work",
+    "freq": 117,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "down",
+    "freq": 118,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "may",
+    "freq": 119,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "after",
+    "freq": 120,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "should",
+    "freq": 121,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "call",
+    "freq": 122,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "world",
+    "freq": 123,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "over",
+    "freq": 124,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "school",
+    "freq": 125,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "try",
+    "freq": 127,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "last",
+    "freq": 130,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "ask",
+    "freq": 131,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "need",
+    "freq": 132,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "too",
+    "freq": 133,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "feel",
+    "freq": 134,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "three",
+    "freq": 135,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "never",
+    "freq": 138,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "between",
+    "freq": 140,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "most",
+    "freq": 144,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "another",
+    "freq": 145,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "much",
+    "freq": 146,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "family",
+    "freq": 147,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "own",
+    "freq": 148,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "put",
+    "freq": 151,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "old",
+    "freq": 152,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "while",
+    "freq": 153,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "mean",
+    "freq": 154,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "keep",
+    "freq": 156,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "student",
+    "freq": 157,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "why",
+    "freq": 158,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "let",
+    "freq": 159,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "great",
+    "freq": 160,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "same",
+    "freq": 161,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "big",
+    "freq": 162,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "begin",
+    "freq": 164,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "help",
+    "freq": 167,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "talk",
+    "freq": 168,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "where",
+    "freq": 169,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "turn",
+    "freq": 170,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "every",
+    "freq": 172,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "start",
+    "freq": 173,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "hand",
+    "freq": 174,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "might",
+    "freq": 175,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "show",
+    "freq": 177,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "against",
+    "freq": 180,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "place",
+    "freq": 181,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "such",
+    "freq": 183,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "again",
+    "freq": 184,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "few",
+    "freq": 185,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "week",
+    "freq": 188,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "each",
+    "freq": 192,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "right",
+    "freq": 193,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "hear",
+    "freq": 195,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "question",
+    "freq": 197,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "during",
+    "freq": 198,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "play",
+    "freq": 200,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "run",
+    "freq": 202,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "small",
+    "freq": 203,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "off",
+    "freq": 205,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "always",
+    "freq": 206,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "move",
+    "freq": 207,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "night",
+    "freq": 209,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "live",
+    "freq": 210,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "today",
+    "freq": 214,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "bring",
+    "freq": 215,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "next",
+    "freq": 217,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "without",
+    "freq": 218,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "before",
+    "freq": 219,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "million",
+    "freq": 222,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "must",
+    "freq": 223,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "home",
+    "freq": 224,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "under",
+    "freq": 225,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "water",
+    "freq": 226,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "room",
+    "freq": 227,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "write",
+    "freq": 228,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "mother",
+    "freq": 229,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "money",
+    "freq": 232,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "story",
+    "freq": 233,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "young",
+    "freq": 234,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "month",
+    "freq": 236,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "lot",
+    "freq": 238,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "study",
+    "freq": 240,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "book",
+    "freq": 241,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "eye",
+    "freq": 242,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "job",
+    "freq": 243,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "word",
+    "freq": 244,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "though",
+    "freq": 245,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "four",
+    "freq": 247,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "kind",
+    "freq": 250,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "head",
+    "freq": 251,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "far",
+    "freq": 252,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "black",
+    "freq": 253,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "long",
+    "freq": 254,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "both",
+    "freq": 255,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "little",
+    "freq": 256,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "house",
+    "freq": 257,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "yes",
+    "freq": 258,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "since",
+    "freq": 260,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "around",
+    "freq": 264,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "friend",
+    "freq": 265,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "father",
+    "freq": 267,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "sit",
+    "freq": 268,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "away",
+    "freq": 269,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "until",
+    "freq": 270,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "hour",
+    "freq": 272,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "game",
+    "freq": 273,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "often",
+    "freq": 274,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "among",
+    "freq": 279,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "stand",
+    "freq": 281,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "bad",
+    "freq": 282,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "meet",
+    "freq": 288,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "car",
+    "freq": 289,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "city",
+    "freq": 290,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "name",
+    "freq": 298,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "five",
+    "freq": 299,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "white",
+    "freq": 301,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "learn",
+    "freq": 304,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "minute",
+    "freq": 308,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "best",
+    "freq": 309,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "idea",
+    "freq": 311,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "kid",
+    "freq": 312,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "body",
+    "freq": 313,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "ago",
+    "freq": 316,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "whether",
+    "freq": 321,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "watch",
+    "freq": 323,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "parent",
+    "freq": 327,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "stop",
+    "freq": 329,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "face",
+    "freq": 330,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "speak",
+    "freq": 335,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "read",
+    "freq": 337,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "door",
+    "freq": 343,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "art",
+    "freq": 346,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "sure",
+    "freq": 347,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "party",
+    "freq": 351,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "within",
+    "freq": 352,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "open",
+    "freq": 355,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "morning",
+    "freq": 357,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "walk",
+    "freq": 358,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "win",
+    "freq": 361,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "girl",
+    "freq": 363,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "early",
+    "freq": 365,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "food",
+    "freq": 366,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "himself",
+    "freq": 367,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "air",
+    "freq": 370,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "teacher",
+    "freq": 371,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "offer",
+    "freq": 373,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "education",
+    "freq": 376,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "across",
+    "freq": 377,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "although",
+    "freq": 378,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "foot",
+    "freq": 380,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "second",
+    "freq": 381,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "boy",
+    "freq": 382,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "toward",
+    "freq": 384,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "age",
+    "freq": 386,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "love",
+    "freq": 390,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "music",
+    "freq": 392,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "buy",
+    "freq": 397,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "wait",
+    "freq": 400,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "cut",
+    "freq": 414,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "behind",
+    "freq": 421,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "six",
+    "freq": 424,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "class",
+    "freq": 431,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "late",
+    "freq": 437,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "hard",
+    "freq": 438,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "sell",
+    "freq": 443,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "sometimes",
+    "freq": 445,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "along",
+    "freq": 447,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "themselves",
+    "freq": 449,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "strong",
+    "freq": 458,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "light",
+    "freq": 464,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "police",
+    "freq": 468,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "arm",
+    "freq": 491,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "thank",
+    "freq": 498,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "season",
+    "freq": 506,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "wear",
+    "freq": 518,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "paper",
+    "freq": 519,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "space",
+    "freq": 521,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "whose",
+    "freq": 527,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "table",
+    "freq": 539,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "eat",
+    "freq": 543,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "half",
+    "freq": 547,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "easy",
+    "freq": 549,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "street",
+    "freq": 554,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "itself",
+    "freq": 556,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "phone",
+    "freq": 557,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "either",
+    "freq": 558,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "picture",
+    "freq": 562,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "doctor",
+    "freq": 570,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "wall",
+    "freq": 571,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "worker",
+    "freq": 573,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "third",
+    "freq": 584,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "catch",
+    "freq": 586,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "baby",
+    "freq": 588,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "computer",
+    "freq": 589,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "draw",
+    "freq": 592,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "film",
+    "freq": 593,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "tree",
+    "freq": 596,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "red",
+    "freq": 598,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "hair",
+    "freq": 602,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "window",
+    "freq": 607,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "difficult",
+    "freq": 608,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "listen",
+    "freq": 609,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "brother",
+    "freq": 614,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "hundred",
+    "freq": 621,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "plant",
+    "freq": 623,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "short",
+    "freq": 627,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "floor",
+    "freq": 639,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "hospital",
+    "freq": 647,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "close",
+    "freq": 649,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "thousand",
+    "freq": 651,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "fire",
+    "freq": 653,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "wrong",
+    "freq": 655,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "myself",
+    "freq": 662,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "sport",
+    "freq": 666,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "subject",
+    "freq": 670,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "top",
+    "freq": 678,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "past",
+    "freq": 680,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "bed",
+    "freq": 683,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "color",
+    "freq": 697,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "fine",
+    "freq": 704,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "near",
+    "freq": 706,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "share",
+    "freq": 711,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "hot",
+    "freq": 721,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "animal",
+    "freq": 728,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "seven",
+    "freq": 734,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "eight",
+    "freq": 739,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "happy",
+    "freq": 747,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "dog",
+    "freq": 753,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "answer",
+    "freq": 767,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "left",
+    "freq": 771,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "cup",
+    "freq": 780,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "herself",
+    "freq": 792,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "television",
+    "freq": 794,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "box",
+    "freq": 795,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "physical",
+    "freq": 802,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "glass",
+    "freq": 821,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "sister",
+    "freq": 824,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "ok",
+    "freq": 831,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "miss",
+    "freq": 834,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "ten",
+    "freq": 839,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "blue",
+    "freq": 843,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "song",
+    "freq": 852,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "leg",
+    "freq": 857,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "cold",
+    "freq": 886,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "science",
+    "freq": 890,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "green",
+    "freq": 891,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "card",
+    "freq": 893,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "above",
+    "freq": 894,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "nice",
+    "freq": 898,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "spring",
+    "freq": 902,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "visit",
+    "freq": 906,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "ball",
+    "freq": 913,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "yourself",
+    "freq": 916,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "chair",
+    "freq": 947,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "fish",
+    "freq": 948,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "evening",
+    "freq": 962,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "worry",
+    "freq": 971,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "middle",
+    "freq": 989,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "sea",
+    "freq": 990,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "beautiful",
+    "freq": 993,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "heavy",
+    "freq": 1006,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "bag",
+    "freq": 1009,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "sing",
+    "freq": 1014,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "whom",
+    "freq": 1019,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "garden",
+    "freq": 1044,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "kitchen",
+    "freq": 1052,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "wish",
+    "freq": 1056,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "safe",
+    "freq": 1059,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "mouth",
+    "freq": 1061,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "interesting",
+    "freq": 1073,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "dinner",
+    "freq": 1077,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "front",
+    "freq": 1088,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "fast",
+    "freq": 1097,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "bird",
+    "freq": 1123,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "stare",
+    "freq": 1132,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "hurt",
+    "freq": 1141,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "plane",
+    "freq": 1151,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "nine",
+    "freq": 1155,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "please",
+    "freq": 1168,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "sleep",
+    "freq": 1173,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "afternoon",
+    "freq": 1193,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "am",
+    "freq": 1194,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "sorry",
+    "freq": 1207,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "fan",
+    "freq": 1210,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "chinese",
+    "freq": 1220,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "ship",
+    "freq": 1221,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "driver",
+    "freq": 1229,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "park",
+    "freq": 1231,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "ice",
+    "freq": 1234,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "boat",
+    "freq": 1235,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "drink",
+    "freq": 1236,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "sun",
+    "freq": 1237,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "winter",
+    "freq": 1248,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "farm",
+    "freq": 1262,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "horse",
+    "freq": 1283,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "lesson",
+    "freq": 1329,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "river",
+    "freq": 1331,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "unless",
+    "freq": 1336,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "tomorrow",
+    "freq": 1338,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "ear",
+    "freq": 1341,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "shop",
+    "freq": 1342,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "jump",
+    "freq": 1350,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "cry",
+    "freq": 1355,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "warm",
+    "freq": 1360,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "egg",
+    "freq": 1380,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "gift",
+    "freq": 1386,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "wonderful",
+    "freq": 1409,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "cook",
+    "freq": 1423,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "shoe",
+    "freq": 1427,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "clothes",
+    "freq": 1438,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "quiet",
+    "freq": 1439,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "dress",
+    "freq": 1441,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "below",
+    "freq": 1454,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "cool",
+    "freq": 1455,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "bus",
+    "freq": 1457,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "internet",
+    "freq": 1471,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "healthy",
+    "freq": 1472,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "photo",
+    "freq": 1480,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "classroom",
+    "freq": 1484,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "pair",
+    "freq": 1490,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "famous",
+    "freq": 1491,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "exercise",
+    "freq": 1492,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "flower",
+    "freq": 1494,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "yesterday",
+    "freq": 1510,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "clean",
+    "freq": 1519,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "train",
+    "freq": 1521,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "tall",
+    "freq": 1529,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "football",
+    "freq": 1539,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "chicken",
+    "freq": 1543,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "map",
+    "freq": 1547,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "welcome",
+    "freq": 1550,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "rain",
+    "freq": 1555,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "fourth",
+    "freq": 1575,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "lunch",
+    "freq": 1591,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "farmer",
+    "freq": 1594,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "mom",
+    "freq": 1614,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "weather",
+    "freq": 1619,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "bear",
+    "freq": 1624,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "thin",
+    "freq": 1626,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "photograph",
+    "freq": 1649,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "desk",
+    "freq": 1665,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "fruit",
+    "freq": 1668,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "yellow",
+    "freq": 1671,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "dance",
+    "freq": 1677,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "angry",
+    "freq": 1713,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "earth",
+    "freq": 1728,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "nose",
+    "freq": 1744,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "slow",
+    "freq": 1771,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "wake",
+    "freq": 1774,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "ourselves",
+    "freq": 1776,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "brown",
+    "freq": 1779,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "shirt",
+    "freq": 1781,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "cat",
+    "freq": 1785,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "snow",
+    "freq": 1791,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "english",
+    "freq": 1792,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "meat",
+    "freq": 1798,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "neither",
+    "freq": 1800,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "basketball",
+    "freq": 1809,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "dad",
+    "freq": 1824,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "fee",
+    "freq": 1836,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "nurse",
+    "freq": 1885,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "busy",
+    "freq": 1934,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "vegetable",
+    "freq": 1944,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "beach",
+    "freq": 1947,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "careful",
+    "freq": 1962,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "core",
+    "freq": 1964,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "tired",
+    "freq": 1969,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "holiday",
+    "freq": 1973,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "beside",
+    "freq": 1991,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "towards",
+    "freq": 2014,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "hill",
+    "freq": 2022,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "grass",
+    "freq": 2025,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "milk",
+    "freq": 2044,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "hi",
+    "freq": 2083,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "twenty",
+    "freq": 2098,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "bread",
+    "freq": 2125,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "library",
+    "freq": 2142,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "wash",
+    "freq": 2156,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "sad",
+    "freq": 2158,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "bike",
+    "freq": 2176,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "tea",
+    "freq": 2177,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "lake",
+    "freq": 2198,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "shall",
+    "freq": 2211,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "mine",
+    "freq": 2250,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "hello",
+    "freq": 2252,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "coat",
+    "freq": 2261,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "potato",
+    "freq": 2267,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "cap",
+    "freq": 2320,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "juice",
+    "freq": 2324,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "breakfast",
+    "freq": 2397,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "tomato",
+    "freq": 2416,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "toy",
+    "freq": 2434,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "birthday",
+    "freq": 2449,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "moon",
+    "freq": 2466,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "pink",
+    "freq": 2504,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "grandmother",
+    "freq": 2511,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "fifth",
+    "freq": 2513,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "cake",
+    "freq": 2556,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "clock",
+    "freq": 2651,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "sweep",
+    "freq": 2655,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "apple",
+    "freq": 2711,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "cousin",
+    "freq": 2730,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "rice",
+    "freq": 2757,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "thirty",
+    "freq": 2850,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "swim",
+    "freq": 2865,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "stair",
+    "freq": 2880,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "dirty",
+    "freq": 2886,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "grandfather",
+    "freq": 2968,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "math",
+    "freq": 3002,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "tail",
+    "freq": 3004,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "fifteen",
+    "freq": 3014,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "soup",
+    "freq": 3016,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "fifty",
+    "freq": 3057,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "helpful",
+    "freq": 3073,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "cow",
+    "freq": 3097,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "menu",
+    "freq": 3105,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "orange",
+    "freq": 3164,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "yours",
+    "freq": 3175,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "hungry",
+    "freq": 3202,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "twelve",
+    "freq": 3239,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "pet",
+    "freq": 3299,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "lovely",
+    "freq": 3305,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "piano",
+    "freq": 3320,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "mouse",
+    "freq": 3326,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "dear",
+    "freq": 3359,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "uncle",
+    "freq": 3367,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "candy",
+    "freq": 3469,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "march",
+    "freq": 3506,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "pig",
+    "freq": 3511,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "duck",
+    "freq": 3545,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "sixth",
+    "freq": 3552,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "pen",
+    "freq": 3609,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "hurry",
+    "freq": 3635,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "skirt",
+    "freq": 3664,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "forty",
+    "freq": 3762,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "traveler",
+    "freq": 3825,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "doll",
+    "freq": 3853,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "hers",
+    "freq": 3879,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "candle",
+    "freq": 3958,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "toilet",
+    "freq": 4014,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "ours",
+    "freq": 4131,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "seventh",
+    "freq": 4142,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "aunt",
+    "freq": 4199,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "sheep",
+    "freq": 4243,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "bee",
+    "freq": 4283,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "mathematics",
+    "freq": 4293,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "eleven",
+    "freq": 4310,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "sock",
+    "freq": 4314,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "lion",
+    "freq": 4343,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "cute",
+    "freq": 4383,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "elephant",
+    "freq": 4394,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "bicycle",
+    "freq": 4405,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "rabbit",
+    "freq": 4412,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "pencil",
+    "freq": 4450,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "eighth",
+    "freq": 4465,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "fleet",
+    "freq": 4486,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "robot",
+    "freq": 4564,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "monkey",
+    "freq": 4600,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "banana",
+    "freq": 4721,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "supermarket",
+    "freq": 4726,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "grape",
+    "freq": 4809,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "sweater",
+    "freq": 4834,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "sunny",
+    "freq": 4913,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "shorts",
+    "freq": 4915,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "zero",
+    "freq": 4934,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "twentieth",
+    "freq": 4937,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "clever",
+    "freq": 5028,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "autumn",
+    "freq": 5061,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "ninth",
+    "freq": 5111,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "taxi",
+    "freq": 5215,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "sixteen",
+    "freq": 5384,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "excite",
+    "freq": 5388,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "theirs",
+    "freq": 5481,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "hometown",
+    "freq": 5534,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "eighteen",
+    "freq": 5543,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "fourteen",
+    "freq": 5561,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "ruler",
+    "freq": 5616,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "sixty",
+    "freq": 5710,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "thirteen",
+    "freq": 5717,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "astronaut",
+    "freq": 5726,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "umbrella",
+    "freq": 5734,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "playground",
+    "freq": 5866,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "seventeen",
+    "freq": 6403,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "tiger",
+    "freq": 6863,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "trousers",
+    "freq": 7236,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "eighty",
+    "freq": 7611,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "tenth",
+    "freq": 7698,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "nineteen",
+    "freq": 7956,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "seventy",
+    "freq": 8030,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "noodle",
+    "freq": 8083,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "cinema",
+    "freq": 8315,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "ninety",
+    "freq": 8432,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "windy",
+    "freq": 9047,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "china",
+    "freq": 9246,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "kite",
+    "freq": 9720,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "tidy",
+    "freq": 10093,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "cloudy",
+    "freq": 10472,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "sixteenth",
+    "freq": 10493,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "mend",
+    "freq": 11122,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "grandma",
+    "freq": 11465,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "twelfth",
+    "freq": 12975,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "blackboard",
+    "freq": 13765,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "eleventh",
+    "freq": 13880,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "panda",
+    "freq": 15238,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "grandpa",
+    "freq": 17178,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "bye",
+    "freq": 19365,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "august",
+    "freq": 23777,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "favourite",
+    "freq": 23854,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "maths",
+    "freq": 45764,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "april",
+    "freq": null,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "are",
+    "freq": null,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "colour",
+    "freq": null,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "december",
+    "freq": null,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "february",
+    "freq": null,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "friday",
+    "freq": null,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "january",
+    "freq": null,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "july",
+    "freq": null,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "june",
+    "freq": null,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "monday",
+    "freq": null,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "mr",
+    "freq": null,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "mr.",
+    "freq": null,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "mrs",
+    "freq": null,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "mrs.",
+    "freq": null,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "ms",
+    "freq": null,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "ms.",
+    "freq": null,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "november",
+    "freq": null,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "october",
+    "freq": null,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "saturday",
+    "freq": null,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "schoolbag",
+    "freq": null,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "september",
+    "freq": null,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "sunday",
+    "freq": null,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "thursday",
+    "freq": null,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "tuesday",
+    "freq": null,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "tv",
+    "freq": null,
+    "band": null,
+    "cardable": false
+  },
+  {
+    "word": "yourselves",
+    "freq": null,
+    "band": null,
+    "cardable": false
+  }
+]

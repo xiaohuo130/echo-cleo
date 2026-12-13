@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>稀有度的表达方式 v2 · 光的位置</title>
+<style>
+  :root{
+    --paper:#f4efe4; --paper-hi:#fbf7ee; --ink:#22304f; --ink2:#4b5571; --ink3:#8b90a1;
+    --red:#c0392b; --gold:#b3925a; --line:rgba(34,48,79,.14);
+    --w:246px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{width:1440px}
+  body{width:1440px;height:1010px;padding:40px 56px;font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);
+       background:
+         radial-gradient(1100px 520px at 16% -12%, #fbf7ee 0%, transparent 60%),
+         repeating-linear-gradient(0deg, rgba(34,48,79,.02) 0 1px, transparent 1px 4px),
+         var(--paper);}
+  .kicker{font-size:11.5px;letter-spacing:.22em;color:var(--ink3)}
+  h1{font-size:29px;margin:7px 0 5px;letter-spacing:.02em}
+  h1 em{font-style:normal;color:var(--red)}
+  .sub{font-size:12.5px;color:var(--ink2);line-height:1.75}
+  .sub b{color:var(--ink)}
+  .rule{height:1px;background:var(--line);margin:15px 0 22px}
+
+  /* ---------------- 四张卡 ---------------- */
+  .stage{display:flex;gap:42px}
+  .item{width:var(--w)}
+  .wrap{position:relative;width:var(--w);height:calc(var(--w)*1.4576);border-radius:14px;
+        filter:drop-shadow(0 12px 20px rgba(34,48,79,.15));}
+  .card{position:relative;width:100%;height:100%;border-radius:14px;overflow:hidden;background:var(--paper-hi)}
+  .art{position:absolute;left:0;right:0;top:0;background:#0d1424;overflow:hidden}
+  .art img{width:100%;height:100%;object-fit:cover;display:block}
+  .meta{position:absolute;left:0;right:0;bottom:0;height:31%;padding:15px 12px;text-align:center;background:var(--paper-hi)}
+  .meta .w{font-family:Georgia,serif;font-size:29px;line-height:1.2}
+  .meta .p{font-size:10px;color:var(--ink3);margin-top:3px}
+  .meta .z{font-size:11.5px;color:var(--ink2);margin-top:5px}
+  .frame{position:absolute;pointer-events:none;z-index:8}
+  .holo,.texture,.sheen{position:absolute;pointer-events:none;display:none}
+  .badge{position:absolute;z-index:12;font:700 10.5px/1 "Consolas",monospace;letter-spacing:.1em;right:12px;bottom:6px}
+  .seal{position:absolute;z-index:11;width:32px;height:32px;right:14px;top:14px;background:var(--red);
+        border-radius:2px;opacity:0;box-shadow:inset 0 0 0 1.5px rgba(255,240,225,.4),0 2px 6px rgba(120,20,12,.45)}
+  .seal::before,.seal::after{content:"";position:absolute;left:8px;right:8px;background:rgba(255,238,222,.85);height:2px}
+  .seal::before{top:9px;box-shadow:0 5px 0 rgba(255,238,222,.85),0 10px 0 rgba(255,238,222,.85)}
+  .seal::after{bottom:8px}
+
+  /* ============ N · 全哑（平卡） ============ */
+  [data-r="n"] .card{background-image:repeating-linear-gradient(0deg,rgba(34,48,79,.028) 0 1px,transparent 1px 3px)}
+  [data-r="n"] .art{left:14px;right:14px;top:14px;height:calc(70% - 14px);border-radius:2px;
+                    box-shadow:0 2px 6px rgba(34,48,79,.20)}
+  [data-r="n"] .frame{inset:7px;border:1.2px solid rgba(34,48,79,.26);border-radius:10px}
+
+  /* ============ R · 光在框上（Reverse Holo 思路） ============ */
+  [data-r="r"] .art{left:16px;right:16px;top:16px;height:calc(70% - 16px);border-radius:2px;
+                    box-shadow:0 2px 6px rgba(34,48,79,.22)}
+  [data-r="r"] .frame{inset:6px;border:3px solid transparent;border-radius:10px;
+      background:linear-gradient(112deg,#8fa4c4 0%,#f4faff 14%,#b9d4f2 28%,#fff3d0 42%,#dcc8ff 56%,#f4faff 70%,#8fa4c4 100%) border-box;
+      -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor;
+              mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);
+              mask-composite:exclude;
+      filter:drop-shadow(0 0 6px rgba(150,195,255,.55));}
+  [data-r="r"] .card{background-image:
+      repeating-linear-gradient(112deg,rgba(190,215,255,.18) 0 2px,transparent 2px 7px),
+      repeating-linear-gradient(0deg,rgba(34,48,79,.025) 0 1px,transparent 1px 3px)}
+  [data-r="r"] .badge{color:#5a6f90}
+
+  /* ============ SR · 双层花框 + 裱画卡纸（画上零叠加） ============ */
+  /* 结构差异三件：① 画外面裱一圈金线 + 纸边（像装裱过的 mat board）
+                    ② 外框内再套一道金线（双层框）
+                    ③ 四角 L 形角花（22px，够大才看得见） */
+  [data-r="sr"] .art{left:16px;right:16px;top:16px;height:calc(70% - 16px);border-radius:2px;
+      box-shadow:
+        0 2px 7px rgba(34,48,79,.24),
+        0 0 0 1.4px rgba(179,146,90,.90),
+        0 0 0 8px var(--paper-hi)}
+  [data-r="sr"] .holo{display:none}
+  [data-r="sr"] .frame{inset:7px;border:1.7px solid rgba(34,48,79,.66);border-radius:11px;
+      background:
+        linear-gradient(var(--gold),var(--gold)) left top/22px 2.5px no-repeat,
+        linear-gradient(var(--gold),var(--gold)) left top/2.5px 22px no-repeat,
+        linear-gradient(var(--gold),var(--gold)) right top/22px 2.5px no-repeat,
+        linear-gradient(var(--gold),var(--gold)) right top/2.5px 22px no-repeat,
+        linear-gradient(var(--gold),var(--gold)) left bottom/22px 2.5px no-repeat,
+        linear-gradient(var(--gold),var(--gold)) left bottom/2.5px 22px no-repeat,
+        linear-gradient(var(--gold),var(--gold)) right bottom/22px 2.5px no-repeat,
+        linear-gradient(var(--gold),var(--gold)) right bottom/2.5px 22px no-repeat;}
+  [data-r="sr"] .frame::after{content:"";position:absolute;inset:3.5px;border:1.3px solid rgba(179,146,90,.80);border-radius:8px}
+    /* SR 的字：朱砂填字——字是"盖"上去的印，不是画上去的墨 */
+  [data-r="sr"] .meta .w{font-family:"Georgia","Songti SC",serif;
+      font-size:30px;letter-spacing:.05em;font-weight:400;
+      display:inline-block;padding:6px 3px 8px;
+      background-image:url(../../public/assets/card/mat-cinnabar.webp);
+      background-size:cover;background-position:50% 50%;
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      -webkit-text-stroke:1.1px rgba(34,48,79,.78);
+      filter:saturate(.72) brightness(.86) contrast(1.06);
+      border-top:1px solid rgba(34,48,79,.5);border-bottom:1px solid rgba(34,48,79,.5)}
+  
+  /* ============ SSR · 光在整张 + 蚀刻纹理（Full Art 思路） ============ */
+  [data-r="ssr"] .card{clip-path:polygon(17px 0,calc(100% - 17px) 0,100% 17px,100% calc(100% - 17px),
+        calc(100% - 17px) 100%,17px 100%,0 calc(100% - 17px),0 17px);border-radius:0}
+  [data-r="ssr"] .art{inset:0;height:100%}
+  [data-r="ssr"] .art::after{content:"";position:absolute;inset:0;
+      background:linear-gradient(180deg,rgba(6,8,16,.16) 0%,transparent 24%,transparent 58%,rgba(6,8,16,.66) 100%)}
+  [data-r="ssr"] .holo{display:block;inset:0;z-index:5;mix-blend-mode:overlay;
+      background:linear-gradient(126deg,transparent 8%,rgba(255,238,190,.5) 28%,rgba(200,224,255,.42) 46%,rgba(255,214,236,.38) 62%,transparent 78%,rgba(255,238,190,.4) 92%,transparent 100%)}
+  [data-r="ssr"] .texture{display:block;inset:0;z-index:6;mix-blend-mode:soft-light;
+      background-image:
+        repeating-linear-gradient(45deg,rgba(255,255,255,.20) 0 1px,transparent 1px 4px),
+        repeating-linear-gradient(-45deg,rgba(0,0,0,.12) 0 1px,transparent 1px 4px)}
+  [data-r="ssr"] .frame{inset:5px;border:1.2px solid rgba(247,232,189,.92);
+      box-shadow:inset 0 0 0 4px rgba(247,232,189,.16)}
+  [data-r="ssr"] .meta{background:linear-gradient(to top,rgba(8,12,22,.82),rgba(8,12,22,.44) 58%,transparent);
+      height:23%;padding:4px 12px 9px;z-index:9}
+    /* SSR 的字：墨底上的米金题字 + 几点金屑（金只做碎屑，不做整块） */
+  [data-r="ssr"] .meta .w{position:static;writing-mode:horizontal-tb;
+      height:auto;line-height:1;letter-spacing:.05em;font-size:34px;font-weight:400;
+      font-family:"Georgia","Songti SC",serif;
+      background-image:
+        radial-gradient(circle at 18% 26%, rgba(255,240,196,.95) 0 1.1px, transparent 1.5px),
+        radial-gradient(circle at 37% 72%, rgba(255,240,196,.9) 0 1px, transparent 1.4px),
+        radial-gradient(circle at 58% 34%, rgba(255,232,176,.95) 0 1.3px, transparent 1.7px),
+        radial-gradient(circle at 79% 66%, rgba(255,240,196,.85) 0 1px, transparent 1.4px),
+        radial-gradient(circle at 91% 22%, rgba(255,232,176,.8) 0 .9px, transparent 1.3px),
+        linear-gradient(#f4e8c8,#e3d0a2);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      -webkit-text-stroke:.7px rgba(28,34,52,.9);
+      filter:drop-shadow(0 2px 5px rgba(0,0,0,.55));
+      }
+    [data-r="ssr"] .meta .p{color:rgba(255,248,234,.7)}
+  [data-r="ssr"] .meta .z{color:rgba(255,248,234,.92)}
+  [data-r="ssr"] .seal{display:none}
+  [data-r="ssr"] .badge{color:rgba(253,248,234,.7);font-size:7px;right:8px;bottom:5px;opacity:.8}
+
+  /* 标签 */
+  .cap{margin-top:12px;text-align:center}
+  .cap b{display:block;font-size:14px}
+  .cap span{display:block;font-size:11px;color:var(--ink3);margin-top:2px}
+  .cap .one{display:inline-block;margin-top:7px;font-size:11.5px;padding:3px 8px;border-radius:3px;
+            background:rgba(192,57,43,.08);color:var(--red)}
+  [data-r="r"] ~ .cap .one{}
+  .item.light .one{background:rgba(90,140,210,.12);color:#3b6ba8}
+
+  /* 矩阵 */
+  .matrix{margin-top:24px;border-top:1px solid var(--line);padding-top:15px}
+  .grid{display:grid;grid-template-columns:118px repeat(4,1fr);border-top:1px solid var(--line)}
+  .grid>div{padding:6px 9px;font-size:11px;color:var(--ink2);border-bottom:1px solid rgba(34,48,79,.08);line-height:1.5}
+  .grid .hd{font-size:11.5px;font-weight:700;color:var(--ink);letter-spacing:.06em}
+  .grid .row-l{color:var(--ink3);letter-spacing:.05em}
+  .grid .k{color:var(--ink);font-weight:600}
+  .grid .n{background:rgba(34,48,79,.03)}
+  .grid .r{background:rgba(120,160,220,.10)}
+  .grid .sr{background:rgba(179,146,90,.12)}
+  .grid .ssr{background:rgba(192,57,43,.08)}
+  .foot{margin-top:10px;font-size:11px;color:var(--ink3);line-height:1.65}
+</style>
+</head>
+<body>
+  <div class="kicker">知识回响 · ECHO CLEO / P2 卡牌 / 稀有度 v2</div>
+  <h1>四档不看"加了多少"，看<em>加在哪一块</em></h1>
+  <div class="sub">
+    同一张插画、同一个 DOM，只切 <code style="font-family:Consolas,monospace;background:rgba(34,48,79,.06);padding:1px 4px;border-radius:3px">data-r</code>。
+    四档的差别落在两处：<b>卡的外框</b>（光加在哪一圈）和<b>字</b>（这个字是谁写的）。
+    <b>中间那张插画一根线都不动</b>——这也是桌游卡的做法：先定框架，原画在框架里画，两者不互相盖。
+  </div>
+  <div class="rule"></div>
+
+  <div class="stage">
+    <!-- N -->
+    <div class="item">
+      <div class="wrap" data-r="n"><div class="card">
+        <div class="art"><img src="../../public/cards/pixel/sr.png" alt=""></div>
+        <div class="holo"></div><div class="texture"></div>
+        <div class="frame"></div><div class="seal"></div>
+        <div class="badge">N</div>
+        <div class="meta"><div class="w">arch</div><div class="p">/ɑːtʃ/</div><div class="z">n. 拱门</div></div>
+      </div></div>
+      <div class="cap"><b>N</b><span>素卡</span><div class="one">全哑 · 一张纸</div></div>
+    </div>
+
+    <!-- R -->
+    <div class="item light">
+      <div class="wrap" data-r="r"><div class="card">
+        <div class="art"><img src="../../public/cards/pixel/sr.png" alt=""></div>
+        <div class="holo"></div><div class="texture"></div>
+        <div class="frame"></div><div class="seal"></div>
+        <div class="badge">R</div>
+        <div class="meta"><div class="w">arch</div><div class="p">/ɑːtʃ/</div><div class="z">n. 拱门</div></div>
+      </div></div>
+      <div class="cap"><b>R</b><span>箔框卡</span><div class="one">光在框上 · 画是哑的</div></div>
+    </div>
+
+    <!-- SR -->
+    <div class="item">
+      <div class="wrap" data-r="sr"><div class="card">
+        <div class="art"><img src="../../public/cards/pixel/sr.png" alt=""></div>
+        <div class="holo"></div><div class="texture"></div>
+        <div class="frame"></div><div class="seal"></div>
+        <div class="badge">SR</div>
+        <div class="meta"><div class="w">arch</div><div class="p">/ɑːtʃ/</div><div class="z">n. 拱门</div></div>
+      </div></div>
+      <div class="cap"><b>SR</b><span>双层花框卡</span><div class="one">裱画 + 双层框 · 画一点不动</div></div>
+    </div>
+
+    <!-- SSR -->
+    <div class="item">
+      <div class="wrap" data-r="ssr"><div class="card">
+        <div class="art"><img src="../../public/cards/pixel/sr.png" alt=""></div>
+        <div class="holo"></div><div class="texture"></div>
+        <div class="frame"></div><div class="seal"></div>
+        <div class="badge">SSR</div>
+        <div class="meta"><div class="w">arch</div><div class="p">/ɑːtʃ/</div><div class="z">n. 拱门</div></div>
+      </div></div>
+      <div class="cap"><b>SSR</b><span>全幅纹理卡</span><div class="one">没有框 · 整张有蚀刻</div></div>
+    </div>
+  </div>
+
+  <div class="matrix">
+    <div class="grid">
+      <div class="hd row-l">维度</div><div class="hd">N</div><div class="hd">R</div><div class="hd">SR</div><div class="hd">SSR</div>
+
+      <div class="row-l">① 动的是哪块</div>
+      <div class="n">哪块都不动</div>
+      <div class="r"><span class="k">边框</span>（渐变光带 + 外发光）</div>
+      <div class="sr"><span class="k">边框</span>（双层 + 角花）<br>画外加金线裱边</div>
+      <div class="ssr"><span class="k">整张</span>（拆掉框，画铺满）</div>
+
+      <div class="row-l">② 边框</div>
+      <div class="n">1.2px 墨线 · 30%</div>
+      <div class="r"><span class="k">3px 银蓝渐变</span> + 外发光</div>
+      <div class="sr"><span class="k">双层框</span> + 四角金角花</div>
+      <div class="ssr"><span class="k">无边框</span>（仅内缩 5px 金线）</div>
+
+      <div class="row-l">③ 卡形</div>
+      <div class="n">圆角 14</div><div class="r">圆角 14</div><div class="sr">圆角 14</div>
+      <div class="ssr"><span class="k">切角</span> 45° 裁 17px</div>
+
+      <div class="row-l">④ 插画</div>
+      <div class="n">贴片 · 内缩 14px</div>
+      <div class="r">贴片 · 内缩 16px</div>
+      <div class="sr">贴片 · 内缩 16px<br><span class="k">外加金线裱边 + 纸边</span></div>
+      <div class="ssr"><span class="k">全幅</span> · 铺满整张</div>
+
+      <div class="row-l">⑤ 纹理</div>
+      <div class="n">纸纹（极淡横纹）</div>
+      <div class="r">斜向细箔纹</div>
+      <div class="sr">无</div>
+      <div class="ssr"><span class="k">45° 双向蚀刻网格</span></div>
+
+      <div class="row-l">⑥ 徽记</div>
+      <div class="n">字母 N</div><div class="r">字母 R · 冷蓝</div><div class="sr">字母 SR</div>
+      <div class="ssr"><span class="k">朱印</span>（无字方印）</div>
+
+      <div class="row-l">⑦ 字</div>
+      <div class="n">Georgia 小写 · 横排<br>「排的」</div>
+      <div class="r">同字形 · 镀金<br>「镀的」</div>
+      <div class="sr"><span class="k">银箔花体</span><br>花体 + 银渐变 + 墨描边「刻的」</div>
+      <div class="ssr"><span class="k">描金花体</span><br>连笔 + 金箔 + 朱砂套印「写的」</div>
+    </div>
+    <div class="foot">
+      <strong>为什么这次拉开了：</strong>N <strong>单层细框</strong>（一张纸）→ R <strong>单层亮框</strong>（框会发光，画是哑的）→ SR <strong>裱画 + 双层花框</strong>（画外面先裱一圈金线和纸边，外框内再套一道金线，四角加 L 形角花——画本身还是不动的）→ SSR <strong>没有框</strong>（切角 + 画铺满 + 蚀刻纹理）。
+      卡片的<strong>边框结构</strong>换了三次——不是同一个框加粗、加亮、加金三次，所以四档不会互相糊。
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>中文卡面 · 四档</title>
+<style>
+  :root{
+    --paper:#f4efe4; --paper-lt:#fbf7ee; --ink:#22304f; --ink-2:#4b5571;
+    --ink-3:#8b90a1; --line:rgba(34,48,79,.14); --gold:#b3925a; --red:#c0392b;
+    --cw:300px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{width:1440px;background:var(--paper)}
+  body{
+    width:1440px;padding:46px 60px 0;
+    font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);
+    background:
+      radial-gradient(1100px 520px at 8% -8%, #fffdf7 0%, transparent 62%),
+      radial-gradient(900px 460px at 96% 4%, #f7f1e2 0%, transparent 60%),
+      var(--paper);
+  }
+  .kicker{font-size:12px;letter-spacing:.26em;color:var(--ink-3);margin-bottom:12px}
+  h1{font-size:32px;font-weight:800;margin-bottom:10px}
+  .sub{font-size:14.5px;line-height:1.85;color:var(--ink-2);max-width:1200px}
+  .sub b{color:var(--red)}
+
+  .row{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:28px}
+  .col{display:flex;flex-direction:column;align-items:center}
+
+  /* ===== 卡 ===== */
+  .card{
+    width:var(--cw);height:calc(var(--cw) * 1.4576);
+    position:relative;border-radius:14px;overflow:hidden;isolation:isolate;
+    background:var(--paper-lt);
+    box-shadow:0 18px 40px -26px rgba(34,48,79,.6);
+  }
+  .art{position:absolute;inset:0 0 30% 0;overflow:hidden}
+  .art img{width:100%;height:100%;object-fit:cover;display:block}
+  .meta{
+    position:absolute;left:0;right:0;bottom:0;height:30%;
+    background:var(--paper-lt);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:2px;padding:14px 12px 16px;
+  }
+  .zh{font-size:52px;line-height:1.05;letter-spacing:.06em;color:var(--ink)}
+  .en{font-size:13px;letter-spacing:.2em;color:var(--ink-3);text-transform:uppercase}
+  .pos{font-size:11.5px;color:var(--ink-3);letter-spacing:.1em}
+
+  /* N 宋体 */
+  [data-r="n"] .zh{font-family:"SimSun","宋体",serif}
+  /* R 黑体 + 细金描边 */
+  [data-r="r"] .zh{font-family:"SimHei","黑体",sans-serif;font-weight:700;
+      -webkit-text-stroke:.8px var(--gold)}
+  /* SR 楷体 + 朱砂填字 */
+  [data-r="sr"] .zh{
+      font-family:"STKaiti","楷体",serif;font-size:56px;
+      background-image:url(../../public/assets/card/mat-cinnabar.webp);
+      background-size:cover;background-position:center;
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      -webkit-text-stroke:1px rgba(20,28,48,.8)}
+  /* SSR 隶书 + 金粉，深底 */
+  [data-r="ssr"] .meta{background:#1b2334}
+  [data-r="ssr"] .zh{
+      font-family:"STLiti","隶书",serif;font-size:58px;letter-spacing:.1em;
+      background-image:url(../../public/assets/card/mat-golddust.webp),
+                       linear-gradient(#f6e9c8,#e2cd9e);
+      background-size:cover,100% 100%;background-blend-mode:overlay,normal;
+      -webkit-background-clip:text;background-clip:text;color:transparent}
+  [data-r="ssr"] .en{color:rgba(247,232,189,.62)}
+  [data-r="ssr"] .pos{color:rgba(247,232,189,.5)}
+
+  /* 角标 */
+  .tier{position:absolute;top:10px;right:10px;z-index:3;
+    font-size:10px;font-weight:800;letter-spacing:.12em;
+    padding:3px 7px;border-radius:4px;background:rgba(34,48,79,.72);color:#f4efe4}
+
+  .nm{margin-top:10px;font-size:14px;font-weight:700}
+  .tag{margin-top:3px;font-size:12px;color:var(--ink-3);text-align:center;line-height:1.6}
+
+  .foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);
+    display:flex;gap:36px;font-size:12.5px;color:var(--ink-3)}
+  .foot b{color:var(--ink)}
+</style>
+</head>
+<body>
+  <div class="kicker">知识回响 · ECHO CLEO / P2 卡牌 / 中文主名</div>
+  <h1>中文做主角，英文退到副标</h1>
+  <p class="sub">像游戏王那样：<b>一眼认出是什么卡</b>。中文名 52–58px 是主视觉，英文只做 13px 的副标。四档的字用四套不同的笔——宋 → 黑 → 楷 → 隶，越来越“手写”，一眼能分出等级。</p>
+
+  <div class="row">
+    <div class="col">
+      <div class="card" data-r="n">
+        <div class="tier">N</div>
+        <div class="art"><img src="../../public/cards/pixel/n.png" alt=""></div>
+        <div class="meta">
+          <div class="zh">书架</div>
+          <div class="en">shelf</div>
+          <div class="pos">名 · 放书的架子</div>
+        </div>
+      </div>
+      <div class="nm">宋体</div>
+      <div class="tag">书里的印刷字，最素</div>
+    </div>
+
+    <div class="col">
+      <div class="card" data-r="r">
+        <div class="tier">R</div>
+        <div class="art"><img src="../../public/cards/pixel/r.png" alt=""></div>
+        <div class="meta">
+          <div class="zh">台灯</div>
+          <div class="en">lamp</div>
+          <div class="pos">名 · 照亮的灯</div>
+        </div>
+      </div>
+      <div class="nm">黑体 + 金边</div>
+      <div class="tag">招牌字，加一圈细金线</div>
+    </div>
+
+    <div class="col">
+      <div class="card" data-r="sr">
+        <div class="tier">SR</div>
+        <div class="art"><img src="../../public/cards/pixel/sr.png" alt=""></div>
+        <div class="meta">
+          <div class="zh">回廊</div>
+          <div class="en">corridor</div>
+          <div class="pos">名 · 有柱的长廊</div>
+        </div>
+      </div>
+      <div class="nm">楷体 + 朱砂</div>
+      <div class="tag">手写的字，拿印泥盖上去</div>
+    </div>
+
+    <div class="col">
+      <div class="card" data-r="ssr">
+        <div class="tier">SSR</div>
+        <div class="art"><img src="../../public/cards/pixel/ssr.png" alt=""></div>
+        <div class="meta">
+          <div class="zh">鸟居</div>
+          <div class="en">torii</div>
+          <div class="pos">名 · 神社的门</div>
+        </div>
+      </div>
+      <div class="nm">隶书 + 金粉</div>
+      <div class="tag">碑上的字，深底洒金</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span><b>主字</b> 中文 52–58px，占信息区一半以上</span>
+    <span><b>英文</b> 13px 小字，只做注音/检索用</span>
+    <span><b>字号对比</b> 中文是英文的 4 倍</span>
+  </div>
+</body>
+</html>

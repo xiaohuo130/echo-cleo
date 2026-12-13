@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>四档的字 · 谁写的</title>
+<style>
+  :root{
+    --paper:#f4efe4; --paper-hi:#fbf7ee; --ink:#22304f; --ink2:#4b5571; --ink3:#8b90a1;
+    --red:#c0392b; --red-d:#9c2b21; --gold:#b3925a; --line:rgba(34,48,79,.14);
+    --w:246px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{width:1440px}
+  body{width:1440px;height:1010px;padding:38px 56px;font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);
+       background:
+         radial-gradient(1100px 520px at 16% -12%, #fbf7ee 0%, transparent 60%),
+         repeating-linear-gradient(0deg, rgba(34,48,79,.02) 0 1px, transparent 1px 4px),
+         var(--paper);}
+  .kicker{font-size:11.5px;letter-spacing:.22em;color:var(--ink3)}
+  h1{font-size:28px;margin:7px 0 5px;letter-spacing:.02em}
+  h1 em{font-style:normal;color:var(--red)}
+  .sub{font-size:12.5px;color:var(--ink2);line-height:1.75;max-width:1180px}
+  .sub b{color:var(--ink)}
+  .rule{height:1px;background:var(--line);margin:14px 0 18px}
+
+  /* ---------------- 卡（框与 rarity-system.html 完全一致） ---------------- */
+  .stage{display:flex;gap:40px}
+  .item{width:var(--w)}
+  .wrap{position:relative;width:var(--w);height:calc(var(--w)*1.4576);border-radius:14px;
+        filter:drop-shadow(0 12px 20px rgba(34,48,79,.15));}
+  .card{position:relative;width:100%;height:100%;border-radius:14px;overflow:hidden;background:var(--paper-hi)}
+  .art{position:absolute;left:0;right:0;top:0;background:#0d1424;overflow:hidden}
+  .art img{width:100%;height:100%;object-fit:cover;display:block}
+  .meta{position:absolute;left:0;right:0;bottom:0;height:31%;padding:15px 12px;text-align:center;background:var(--paper-hi)}
+  .meta .w{font-family:Georgia,serif;font-size:29px;line-height:1.2}
+  .meta .p{font-size:10px;color:var(--ink3);margin-top:3px;font-family:Georgia,serif}
+  .meta .z{font-size:11.5px;color:var(--ink2);margin-top:5px}
+  .frame{position:absolute;pointer-events:none;z-index:8}
+  .holo,.texture{position:absolute;pointer-events:none;display:none}
+  .badge{position:absolute;z-index:12;font:700 10.5px/1 "Consolas",monospace;letter-spacing:.1em;right:12px;bottom:6px}
+  .seal{position:absolute;z-index:11;width:32px;height:32px;right:14px;top:14px;background:var(--red);
+        border-radius:2px;opacity:0;box-shadow:inset 0 0 0 1.5px rgba(255,240,225,.4),0 2px 6px rgba(120,20,12,.45)}
+  .seal::before,.seal::after{content:"";position:absolute;left:8px;right:8px;background:rgba(255,238,222,.85);height:2px}
+  .seal::before{top:9px;box-shadow:0 5px 0 rgba(255,238,222,.85),0 10px 0 rgba(255,238,222,.85)}
+  .seal::after{bottom:8px}
+
+  [data-r="n"] .card{background-image:repeating-linear-gradient(0deg,rgba(34,48,79,.028) 0 1px,transparent 1px 3px)}
+  [data-r="n"] .art{left:14px;right:14px;top:14px;height:calc(70% - 14px);border-radius:2px;box-shadow:0 2px 6px rgba(34,48,79,.20)}
+  [data-r="n"] .frame{inset:7px;border:1.2px solid rgba(34,48,79,.26);border-radius:10px}
+
+  [data-r="r"] .art{left:16px;right:16px;top:16px;height:calc(70% - 16px);border-radius:2px;box-shadow:0 2px 6px rgba(34,48,79,.22)}
+  [data-r="r"] .frame{inset:6px;border:3px solid transparent;border-radius:10px;
+      background:linear-gradient(112deg,#8fa4c4 0%,#f4faff 14%,#b9d4f2 28%,#fff3d0 42%,#dcc8ff 56%,#f4faff 70%,#8fa4c4 100%) border-box;
+      -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor; mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0); mask-composite:exclude;
+      filter:drop-shadow(0 0 6px rgba(150,195,255,.55));}
+  [data-r="r"] .card{background-image:
+      repeating-linear-gradient(112deg,rgba(190,215,255,.18) 0 2px,transparent 2px 7px),
+      repeating-linear-gradient(0deg,rgba(34,48,79,.025) 0 1px,transparent 1px 3px)}
+  [data-r="r"] .badge{color:#5a6f90}
+
+  [data-r="sr"] .art{left:16px;right:16px;top:16px;height:calc(70% - 16px);border-radius:2px;
+      box-shadow:0 2px 7px rgba(34,48,79,.24),0 0 0 1.4px rgba(179,146,90,.90),0 0 0 8px var(--paper-hi)}
+  [data-r="sr"] .frame{inset:7px;border:1.7px solid rgba(34,48,79,.66);border-radius:11px;
+      background:
+        linear-gradient(var(--gold),var(--gold)) left top/22px 2.5px no-repeat,
+        linear-gradient(var(--gold),var(--gold)) left top/2.5px 22px no-repeat,
+        linear-gradient(var(--gold),var(--gold)) right top/22px 2.5px no-repeat,
+        linear-gradient(var(--gold),var(--gold)) right top/2.5px 22px no-repeat,
+        linear-gradient(var(--gold),var(--gold)) left bottom/22px 2.5px no-repeat,
+        linear-gradient(var(--gold),var(--gold)) left bottom/2.5px 22px no-repeat,
+        linear-gradient(var(--gold),var(--gold)) right bottom/22px 2.5px no-repeat,
+        linear-gradient(var(--gold),var(--gold)) right bottom/2.5px 22px no-repeat;}
+  [data-r="sr"] .frame::after{content:"";position:absolute;inset:3.5px;border:1.3px solid rgba(179,146,90,.80);border-radius:8px}
+
+  [data-r="ssr"] .card{clip-path:polygon(17px 0,calc(100% - 17px) 0,100% 17px,100% calc(100% - 17px),
+        calc(100% - 17px) 100%,17px 100%,0 calc(100% - 17px),0 17px);border-radius:0}
+  [data-r="ssr"] .art{inset:0;height:100%}
+  [data-r="ssr"] .art::after{content:"";position:absolute;inset:0;
+      background:linear-gradient(180deg,rgba(6,8,16,.16) 0%,transparent 24%,transparent 58%,rgba(6,8,16,.66) 100%)}
+  [data-r="ssr"] .holo{display:block;inset:0;z-index:5;mix-blend-mode:overlay;
+      background:linear-gradient(126deg,transparent 8%,rgba(255,238,190,.5) 28%,rgba(200,224,255,.42) 46%,rgba(255,214,236,.38) 62%,transparent 78%,rgba(255,238,190,.4) 92%,transparent 100%)}
+  [data-r="ssr"] .texture{display:block;inset:0;z-index:6;mix-blend-mode:soft-light;
+      background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.20) 0 1px,transparent 1px 4px),
+                       repeating-linear-gradient(-45deg,rgba(0,0,0,.12) 0 1px,transparent 1px 4px)}
+  [data-r="ssr"] .frame{inset:5px;border:1.2px solid rgba(247,232,189,.92);box-shadow:inset 0 0 0 4px rgba(247,232,189,.16)}
+  [data-r="ssr"] .meta{background:transparent;height:26%;padding-bottom:11px}
+  [data-r="ssr"] .seal{opacity:.95}
+  [data-r="ssr"] .badge{color:rgba(253,248,234,.85)}
+
+  /* ================= 字：四档四种"谁写的" ================= */
+  /* N · 排的字 —— 正文衬线，收敛、书页感 */
+  [data-r="n"] .meta .w{font-family:Georgia,"Times New Roman",serif;font-size:29px;color:var(--ink)}
+  [data-r="n"] .meta .p,[data-r="n"] .meta .z{color:var(--ink3)}
+
+  /* R · 镀的字 —— 同一个字形，只是表面金属化了 */
+  [data-r="r"] .meta .w{font-family:Georgia,"Times New Roman",serif;font-size:29px;
+      background:linear-gradient(148deg,#8d6b32 0%,#d8b877 22%,#fdf5dc 42%,#c9a35e 58%,#8f6c33 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      filter:drop-shadow(0 1px 1px rgba(120,90,40,.35))}
+
+  /* SR · 刻的字 —— 宋体大写字形，笔画硬、字面宽，像木模刻出来再压印 */
+  [data-r="sr"] .meta .w{font-family:"SimSun","宋体",serif;font-size:24px;font-weight:700;
+      text-transform:uppercase;letter-spacing:.16em;color:transparent;
+      -webkit-text-stroke:1px var(--ink);text-stroke:1px var(--ink);
+      padding-bottom:3px;border-bottom:1px solid rgba(34,48,79,.42);display:inline-block}
+  [data-r="sr"] .meta .w::after{content:"";display:block}
+  [data-r="sr"] .meta .p{letter-spacing:.06em;color:var(--ink2)}
+
+  /* SSR · 写的字 —— 楷体手写斜式，笔画有提按，边缘被拓印吃掉一点 */
+  [data-r="ssr"] .meta{height:29%}
+  [data-r="ssr"] .meta .w{font-family:"KaiTi","楷体",STKaiti,serif;font-size:34px;font-weight:400;
+      letter-spacing:.04em;color:#fdf8ea;transform:rotate(-2.2deg);
+      text-shadow:0 2px 10px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.6);
+      filter:url(#rub)}
+  [data-r="ssr"] .meta .p{color:rgba(255,248,234,.7)}
+  [data-r="ssr"] .meta .z{color:rgba(255,248,234,.92)}
+
+  /* ---------------- 局部放大对照 ---------------- */
+  .zoom{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+  .zoom-h{font-size:12px;color:var(--ink3);letter-spacing:.08em;margin-bottom:2px}
+  .zrow{display:grid;grid-template-columns:104px 1fr 210px;align-items:center;gap:18px;
+        padding:11px 0;border-bottom:1px dashed rgba(34,48,79,.12)}
+  .ztag{font-size:12px;color:var(--ink2);line-height:1.5}
+  .ztag b{display:block;font-size:14.5px;color:var(--ink)}
+  .zsample{font-size:62px;line-height:1.05;white-space:nowrap;overflow:hidden}
+  .znote{font-size:11.5px;color:var(--ink3);line-height:1.6;text-align:right}
+  .znote b{color:var(--ink2)}
+
+  .s1{font-family:Georgia,serif;color:var(--ink)}
+  .s2{font-family:Georgia,serif;
+      background:linear-gradient(148deg,#8d6b32 0%,#d8b877 22%,#fdf5dc 42%,#c9a35e 58%,#8f6c33 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      filter:drop-shadow(0 1px 1px rgba(120,90,40,.35))}
+  .s3{font-family:"SimSun","宋体",serif;font-weight:700;text-transform:uppercase;letter-spacing:.16em;
+      font-size:48px;color:transparent;-webkit-text-stroke:1.3px var(--ink)}
+  .s4{font-family:"KaiTi","楷体",STKaiti,serif;font-size:62px;color:var(--ink);
+      transform:rotate(-2.2deg);filter:url(#rub)}
+
+  .foot{margin-top:14px;font-size:11.5px;color:var(--ink3);line-height:1.7}
+  .foot b{color:var(--ink2)}
+  svg.hide{position:absolute;width:0;height:0}
+</style>
+</head>
+<body>
+<svg class="hide" aria-hidden="true">
+  <filter id="rub">
+    <feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="3" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<div class="kicker">知识回响 · ECHO CLEO / P2 卡牌 / 字的分档</div>
+<h1>四档的字，现在全是<em>同一个 Georgia</em></h1>
+<div class="sub">
+  框已经定死了（N 单层细框 / R 亮框 / SR 双层花框 / SSR 无框全幅），但四张卡的字一模一样，所以 SR 看起来"只是框多了一圈"。
+  这一版框<b>一个像素都不动</b>，只把字按<b>「谁写的」</b>分成四种：<b>排的 → 镀的 → 刻的 → 写的</b>。
+</div>
+<div class="rule"></div>
+
+<div class="stage">
+  <!-- N -->
+  <div class="item">
+    <div class="wrap" data-r="n"><div class="card">
+      <div class="art"><img src="../../public/cards/pixel/sr.png" alt=""></div>
+      <div class="holo"></div><div class="texture"></div>
+      <div class="frame"></div><div class="seal"></div>
+      <div class="badge">N</div>
+      <div class="meta"><div class="w">arch</div><div class="p">/ɑːtʃ/</div><div class="z">n. 拱门</div></div>
+    </div></div>
+    <div class="cap" style="text-align:center;margin-top:10px"><b style="font-size:14px">排的字</b>
+      <span style="display:block;font-size:11px;color:var(--ink3)">Georgia 小写 · 书页正文</span></div>
+  </div>
+
+  <!-- R -->
+  <div class="item">
+    <div class="wrap" data-r="r"><div class="card">
+      <div class="art"><img src="../../public/cards/pixel/sr.png" alt=""></div>
+      <div class="holo"></div><div class="texture"></div>
+      <div class="frame"></div><div class="seal"></div>
+      <div class="badge">R</div>
+      <div class="meta"><div class="w">arch</div><div class="p">/ɑːtʃ/</div><div class="z">n. 拱门</div></div>
+    </div></div>
+    <div class="cap" style="text-align:center;margin-top:10px"><b style="font-size:14px">镀的字</b>
+      <span style="display:block;font-size:11px;color:var(--ink3)">同字形 · 表面做了金属</span></div>
+  </div>
+
+  <!-- SR -->
+  <div class="item">
+    <div class="wrap" data-r="sr"><div class="card">
+      <div class="art"><img src="../../public/cards/pixel/sr.png" alt=""></div>
+      <div class="holo"></div><div class="texture"></div>
+      <div class="frame"></div><div class="seal"></div>
+      <div class="badge">SR</div>
+      <div class="meta"><div class="w">ARCH</div><div class="p">/ɑːtʃ/</div><div class="z">n. 拱门</div></div>
+    </div></div>
+    <div class="cap" style="text-align:center;margin-top:10px"><b style="font-size:14px">刻的字</b>
+      <span style="display:block;font-size:11px;color:var(--ink3)">宋体大写 · 空心 · 字距拉开</span></div>
+  </div>
+
+  <!-- SSR -->
+  <div class="item">
+    <div class="wrap" data-r="ssr"><div class="card">
+      <div class="art"><img src="../../public/cards/pixel/sr.png" alt=""></div>
+      <div class="holo"></div><div class="texture"></div>
+      <div class="frame"></div><div class="seal"></div>
+      <div class="badge">SSR</div>
+      <div class="meta"><div class="w">arch</div><div class="p">/ɑːtʃ/</div><div class="z">n. 拱门</div></div>
+    </div></div>
+    <div class="cap" style="text-align:center;margin-top:10px"><b style="font-size:14px">写的字</b>
+      <span style="display:block;font-size:11px;color:var(--ink3)">楷体 · 微斜 · 边缘有毛</span></div>
+  </div>
+</div>
+
+<div class="zoom">
+  <div class="zoom-h">把四个字单独放大看（同尺寸、同底色）</div>
+
+  <div class="zrow">
+    <div class="ztag"><b>N · 排的字</b>Georgia</div>
+    <div class="zsample s1">arch</div>
+    <div class="znote">书页正文字形，<b>不加工</b>。<br>最低档就该最安静。</div>
+  </div>
+
+  <div class="zrow">
+    <div class="ztag"><b>R · 镀的字</b>Georgia + 金属</div>
+    <div class="zsample s2">arch</div>
+    <div class="znote">字形<b>完全没变</b>，只是表面镀了一层金。<br>和 N 的差别是"材质"，不是"字形"。</div>
+  </div>
+
+  <div class="zrow">
+    <div class="ztag"><b>SR · 刻的字</b>宋体大写</div>
+    <div class="zsample s3">arch</div>
+    <div class="znote"><b>换了字体族</b>：宋体横细竖粗、笔画方正，<br>空心 + 大写字距 = 木模刻版压印。</div>
+  </div>
+
+  <div class="zrow">
+    <div class="ztag"><b>SSR · 写的字</b>楷体</div>
+    <div class="zsample s4">arch</div>
+    <div class="znote"><b>又换一个字体族</b>：楷体有提按和连势，<br>微斜 2° + 边缘毛化 = 手写。</div>
+  </div>
+</div>
+
+<div class="foot">
+  <b>判据：</b>N→R 是<b>同一字形换材质</b>；R→SR 是<b>换字形（书字体→刻字体）</b>；SR→SSR 是<b>再换字形（刻→写）</b>。
+  四档走完，字形动了两次，每次都是"换一种东西"，不是"同一种东西做得更重"。
+</div>
+</body>
+</html>

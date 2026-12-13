@@ -1,0 +1,298 @@
+/* ============================================================
+   卡面：一张卡 = 6 层叠出来的
+   底纸 paper / 压纹 etch / 箔面 foil / 插画 art / 高光 sheen / 卡框 frame
+   指针位置由组件写进 --mx(--my)，各层按自己的系数错位 → 有厚度
+   所有类名统一 cleo-card-* / cleo-layer-* 前缀，避免跨文件撞名
+   ============================================================ */
+
+.cleo-card {
+  --mx: 0.5;
+  --my: 0.32;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 59 / 86;
+  perspective: 760px;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 卡后面的柔光，把卡片从背景里托起来 */
+.cleo-card-backdrop {
+  position: absolute;
+  inset: -12% -10%;
+  border-radius: 22px;
+  background: radial-gradient(60% 55% at 50% 45%, var(--card-glow), transparent 72%);
+  filter: blur(16px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.cleo-card-body {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0e1626;
+  box-shadow:
+    0 10px 22px -8px rgba(8, 12, 22, 0.75),
+    0 2px 0 rgba(255, 255, 255, 0.06) inset;
+  transform: rotateX(calc((var(--my) - 0.5) * -9deg)) rotateY(calc((var(--mx) - 0.5) * 11deg));
+  transition: transform 0.16s ease-out, box-shadow 0.16s ease-out;
+}
+
+.cleo-card:hover .cleo-card-body {
+  box-shadow:
+    0 18px 34px -10px rgba(8, 12, 22, 0.85),
+    0 0 0 1px var(--card-edge) inset;
+}
+
+.cleo-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* 1 卡纸底：三段渐变 + 顶部天光，颜色由稀有度给 */
+.cleo-layer-paper {
+  background:
+    radial-gradient(120% 85% at 50% -10%, rgba(255, 255, 255, 0.16), transparent 62%),
+    linear-gradient(158deg, var(--card-c1) 0%, var(--card-c2) 52%, var(--card-c3) 100%);
+}
+
+/* 2 压纹：两组 45 度细线交错，overlay 让它在深色上也看得见 */
+.cleo-layer-etch {
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.055) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.14) 0 1px, transparent 1px 5px);
+  mix-blend-mode: overlay;
+  opacity: 0.6;
+}
+
+/* 3 箔面：随指针转的锥形高光，color-dodge 出金属感；稀有度决定强度 */
+.cleo-layer-foil {
+  background: conic-gradient(
+    from calc(var(--mx) * 360deg) at calc(var(--mx) * 100%) calc(var(--my) * 100%),
+    rgba(255, 255, 255, 0) 0deg,
+    var(--foil-a) 58deg,
+    var(--foil-b) 118deg,
+    var(--foil-c) 178deg,
+    rgba(255, 255, 255, 0) 250deg
+  );
+  mix-blend-mode: color-dodge;
+  opacity: var(--foil-op);
+  filter: saturate(1.15);
+}
+
+/* 4 插画层：整层反向位移，比卡框"深"一点，形成分层视差 */
+.cleo-layer-art {
+  display: grid;
+  place-items: center;
+  transform: translate3d(
+    calc((var(--mx) - 0.5) * -7px),
+    calc((var(--my) - 0.5) * -7px),
+    22px
+  );
+}
+
+/* 真插画：铺满整层，只换这一层；底部压暗保证卡名可读 */
+.cleo-art-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  filter: saturate(1.02) contrast(1.02);
+}
+
+.cleo-layer-art[data-has-art='true']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 12, 22, 0.08) 0%,
+    rgba(8, 12, 22, 0) 38%,
+    rgba(8, 12, 22, 0.55) 100%
+  );
+  pointer-events: none;
+}
+
+.cleo-art-seed {
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fff8e6 0%, #f5c45c 42%, #c9455c 100%);
+  box-shadow:
+    0 0 18px rgba(255, 206, 130, 0.55),
+    0 0 44px rgba(210, 39, 63, 0.25);
+}
+
+/* 苗 / 蕾 / 花：先用手感差别代替真插画 */
+.cleo-card[data-stage='sprout'] .cleo-art-seed {
+  width: 40%;
+  border-radius: 50% 50% 46% 46%;
+  background: radial-gradient(circle at 36% 26%, #eafff2 0%, #7fd6a8 45%, #2f8f6b 100%);
+}
+
+.cleo-card[data-stage='bud'] .cleo-art-seed {
+  width: 38%;
+  border-radius: 60% 60% 40% 40%;
+  background: radial-gradient(circle at 34% 26%, #fdf0ff 0%, #c9a0f0 45%, #6b3fa0 100%);
+}
+
+.cleo-card[data-stage='bloom'] .cleo-art-seed {
+  width: 46%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fffdf2 0%, #ffd98a 40%, #d2273f 100%);
+  box-shadow:
+    0 0 26px rgba(255, 226, 160, 0.7),
+    0 0 60px rgba(210, 39, 63, 0.35);
+}
+
+/* 5 高光：跟着指针的一团柔光，soft-light 只提亮不洗色 */
+.cleo-layer-sheen {
+  background: radial-gradient(
+    62% 56% at calc(var(--mx) * 100%) calc(var(--my) * 100%),
+    rgba(255, 255, 255, 0.6) 0%,
+    rgba(255, 255, 255, 0.08) 42%,
+    transparent 72%
+  );
+  mix-blend-mode: soft-light;
+}
+
+/* 6 卡框：内嵌描边 + 上缘受光 + 下缘压暗，假装有厚度 */
+.cleo-layer-frame {
+  box-shadow:
+    inset 0 0 0 1px var(--card-edge),
+    inset 0 0 0 4px rgba(0, 0, 0, 0.22),
+    inset 0 0 0 5px rgba(255, 255, 255, 0.07),
+    inset 0 26px 34px -26px rgba(255, 255, 255, 0.4),
+    inset 0 -34px 44px -32px rgba(0, 0, 0, 0.7);
+}
+
+/* 文字层必须盖在所有混合层之上（z-index 而不是 DOM 顺序） */
+.cleo-card-label {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.cleo-card-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #f7f6f2;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+}
+
+.cleo-card-sub {
+  font-size: 10px;
+  color: rgba(247, 246, 242, 0.6);
+}
+
+.cleo-card-rarity {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  z-index: 3;
+  padding: 1px 5px;
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  color: var(--foil-color);
+  background: rgba(0, 0, 0, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+/* ---- 稀有度：只改变量，图层结构完全一样 ---- */
+.cleo-card[data-rarity='N'] {
+  --card-c1: #2a3448;
+  --card-c2: #1b2334;
+  --card-c3: #121926;
+  --card-edge: rgba(200, 214, 232, 0.28);
+  --card-glow: rgba(120, 150, 190, 0.28);
+  --foil-op: 0.1;
+  --foil-color: #cbd6e4;
+  --foil-a: rgba(220, 234, 255, 0.35);
+  --foil-b: rgba(180, 200, 225, 0.22);
+  --foil-c: rgba(255, 255, 255, 0.18);
+}
+
+.cleo-card[data-rarity='R'] {
+  --card-c1: #2c4470;
+  --card-c2: #1d2b4a;
+  --card-c3: #131c30;
+  --card-edge: rgba(150, 200, 255, 0.42);
+  --card-glow: rgba(60, 140, 232, 0.4);
+  --foil-op: 0.2;
+  --foil-color: #a8d2ff;
+  --foil-a: rgba(150, 210, 255, 0.5);
+  --foil-b: rgba(90, 160, 255, 0.35);
+  --foil-c: rgba(230, 245, 255, 0.3);
+}
+
+.cleo-card[data-rarity='SR'] {
+  --card-c1: #4a2c55;
+  --card-c2: #2b1f3f;
+  --card-c3: #171226;
+  --card-edge: rgba(210, 160, 255, 0.46);
+  --card-glow: rgba(160, 90, 230, 0.42);
+  --foil-op: 0.32;
+  --foil-color: #e2b8ff;
+  --foil-a: rgba(230, 180, 255, 0.55);
+  --foil-b: rgba(150, 110, 255, 0.4);
+  --foil-c: rgba(255, 170, 230, 0.32);
+}
+
+.cleo-card[data-rarity='SSR'] {
+  --card-c1: #6a2f30;
+  --card-c2: #3a2028;
+  --card-c3: #1a1220;
+  --card-edge: rgba(255, 208, 130, 0.55);
+  --card-glow: rgba(255, 170, 70, 0.45);
+  --foil-op: 0.46;
+  --foil-color: #ffd98a;
+  --foil-a: rgba(255, 226, 150, 0.62);
+  --foil-b: rgba(255, 140, 90, 0.45);
+  --foil-c: rgba(255, 210, 120, 0.38);
+}
+
+/* 样张网格：两列，小屏也不会挤 */
+.shelf-samples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0 4px;
+}
+
+/* 品牌缩写标记：正式名「知识回响」，内部一律用缩写「知响」 */
+.cleo-brand-short {
+  margin-left: 6px;
+  padding: 0 5px;
+  font-size: 10px;
+  line-height: 16px;
+  color: rgba(247, 246, 242, 0.62);
+  border: 1px solid rgba(247, 246, 242, 0.22);
+  border-radius: 4px;
+}
+
+/* 尊重系统的减少动态效果设置 */
+@media (prefers-reduced-motion: reduce) {
+  .cleo-card-body {
+    transform: none;
+    transition: none;
+  }
+
+  .cleo-layer-art {
+    transform: none;
+  }
+}

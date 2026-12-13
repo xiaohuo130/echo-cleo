@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>卡面主题装饰示例 · Echo Cleo</title>
+<style>
+  :root {
+    --ink: #1e2a4a;
+    --ink-soft: #5b6580;
+    --red: #d2273f;
+    --red-bright: #f2547d;
+    --blue: #3c8ce8;
+    --bg: #f7f6f2;
+    --line: #e4e7f0;
+    --paper: #f4efe4;
+    --gold: #b3925a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    padding: 32px 24px 48px;
+  }
+  h1 { font-size: 20px; font-weight: 500; margin-bottom: 4px; }
+  .sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 24px; }
+  .deck { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; }
+  .card-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .card-label { font-size: 12px; color: var(--ink-soft); }
+
+  /* ---- 卡面本体（59:86，宽 236 高 344） ---- */
+  .card {
+    position: relative;
+    width: 236px; height: 344px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1.5px solid var(--ink);
+    background:
+      repeating-linear-gradient(0deg, rgba(180,160,120,0.05) 0 1px, transparent 1px 5px),
+      repeating-linear-gradient(90deg, rgba(180,160,120,0.04) 0 1px, transparent 1px 7px),
+      var(--paper);
+  }
+  .card::after {  /* 内层墨线细框 */
+    content: "";
+    position: absolute; inset: 8px;
+    border: 1px solid rgba(30,42,74,0.55);
+    border-radius: 8px;
+    pointer-events: none;
+  }
+
+  /* 朱印（无文字印章装饰，右上角） */
+  .seal {
+    position: absolute; top: 18px; right: 18px;
+    width: 30px; height: 30px;
+    background: var(--red);
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,0.35);
+    opacity: 0.9;
+  }
+  .seal::before {
+    content: "";
+    position: absolute; inset: 8px;
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 3px;
+  }
+
+  /* 可莉欧主题点缀（狐耳，左下角） */
+  .cleo-ears { position: absolute; left: 18px; bottom: 18px; opacity: 0.85; }
+  .ear {
+    display: inline-block;
+    width: 0; height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 20px solid #ffffff;
+    filter: drop-shadow(0 0 0 1px var(--ink));
+    transform-origin: bottom;
+  }
+  .ear.left { transform: rotate(-18deg); margin-right: -4px; }
+  .ear.right { transform: rotate(18deg); margin-left: -4px; }
+
+  /* 插画区（词卡图占位，无文字） */
+  .art-zone {
+    position: absolute; left: 20px; right: 20px; top: 56px; bottom: 58px;
+    border: 1px dashed rgba(30,42,74,0.35);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,0.45);
+  }
+  .art-hint { font-size: 11px; color: rgba(30,42,74,0.5); text-align: center; line-height: 1.6; }
+
+  /* 档位装饰元素（插画区内，无文字） */
+  .deco { position: absolute; left: 0; right: 0; top: 0; bottom: 0; pointer-events: none; }
+
+  /* N · 旧书架：书本条纹 */
+  .deco-n .books { position: absolute; left: 36px; bottom: 30px; width: 44px; height: 52px; }
+  .deco-n .books span {
+    display: block; width: 100%; height: 8px; margin-bottom: 5px;
+    background: #d8d3c8; border-left: 4px solid var(--gold);
+  }
+  /* R · 夜读台灯：灯罩 + 光点 */
+  .deco-r .lamp { position: absolute; right: 34px; top: 34px; }
+  .deco-r .shade { width: 26px; height: 16px; background: var(--ink); border-radius: 8px 8px 2px 2px; margin: 0 auto; }
+  .deco-r .pole { width: 3px; height: 26px; background: var(--ink); margin: 0 auto; }
+  .deco-r .glow { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; margin: 4px auto 0; box-shadow: 0 0 10px 2px rgba(179,146,90,0.5); }
+  /* SR · 回声走廊：拱门 + 波纹 */
+  .deco-sr .arch { position: absolute; left: 50%; top: 36px; transform: translateX(-50%); width: 56px; height: 66px; border: 2px solid var(--ink); border-radius: 28px 28px 0 0; border-bottom: none; }
+  .deco-sr .wave { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); width: 64px; height: 22px; border-top: 2px solid var(--ink); border-radius: 50%; }
+  /* SSR · 雪夜鸟居：鸟居 + 雪点 */
+  .deco-ssr .torii { position: absolute; left: 50%; top: 34px; transform: translateX(-50%); }
+  .deco-ssr .beam { width: 60px; height: 5px; background: var(--red); margin: 0 auto; }
+  .deco-ssr .beam.top { width: 44px; margin-bottom: 4px; }
+  .deco-ssr .posts { display: flex; justify-content: space-between; width: 50px; margin: 0 auto; }
+  .deco-ssr .posts span { width: 5px; height: 42px; background: var(--red); }
+  .deco-ssr .snow { position: absolute; left: 0; right: 0; top: 0; }
+  .deco-ssr .snow span { position: absolute; width: 5px; height: 5px; background: rgba(255,255,255,0.95); border-radius: 50%; }
+
+  /* 稀有度底衬色带（各档位一条主题色带） */
+  .rarity-band { position: absolute; left: 0; right: 0; top: 0; height: 4px; }
+  .card.n .rarity-band { background: #8a8578; }
+  .card.r .rarity-band { background: var(--blue); }
+  .card.sr .rarity-band { background: #7f77dd; }
+  .card.ssr .rarity-band { background: var(--gold); }
+
+  /* 底部 CSS 文字区（演示用——实际卡面图中无文字，文字由 UI 层叠加） */
+  .css-text {
+    position: absolute; left: 0; right: 0; bottom: 12px;
+    text-align: center; line-height: 1.4;
+  }
+  .css-text .word { font-size: 13px; font-weight: 500; color: var(--ink); }
+  .css-text .tag { font-size: 10px; color: var(--ink-soft); }
+
+  /* 说明区 */
+  .notes {
+    max-width: 1000px; margin: 36px auto 0;
+    background: #ffffff; border: 1px solid var(--line); border-radius: 12px;
+    padding: 20px 24px; font-size: 12px; line-height: 1.9; color: var(--ink);
+  }
+  .notes h2 { font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+  .notes li { list-style: none; }
+  .notes li::before { content: "· "; color: var(--red); font-weight: 500; }
+  .iron { color: var(--red); font-weight: 500; }
+</style>
+</head>
+<body>
+
+  <h1>卡面主题装饰示例 · 4 档位</h1>
+  <p class="sub">主题封面元素：可莉欧狐耳点缀 + 和纸底 + 墨线细框 + 朱印 + 档位装饰物 · 颜色全取主题色（藏青 / 暖白 / 绯红 / 金）</p>
+
+  <div class="deck">
+
+    <div class="card-wrap">
+      <div class="card n">
+        <div class="rarity-band"></div>
+        <div class="seal"></div>
+        <div class="art-zone">
+          <div class="deco deco-n">
+            <div class="books"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+        <div class="cleo-ears"><span class="ear left"></span><span class="ear right"></span></div>
+        <div class="css-text"><div class="word">abandon</div><div class="tag">N · 旧书架（装饰元素：书脊条纹）</div></div>
+      </div>
+      <span class="card-label">N 档 · 旧书架</span>
+    </div>
+
+    <div class="card-wrap">
+      <div class="card r">
+        <div class="rarity-band"></div>
+        <div class="seal"></div>
+        <div class="art-zone">
+          <div class="deco deco-r">
+            <div class="lamp"><div class="shade"></div><div class="pole"></div><div class="glow"></div></div>
+          </div>
+        </div>
+        <div class="cleo-ears"><span class="ear left"></span><span class="ear right"></span></div>
+        <div class="css-text"><div class="word">blossom</div><div class="tag">R · 夜读台灯（灯罩 + 暖光点）</div></div>
+      </div>
+      <span class="card-label">R 档 · 夜读台灯</span>
+    </div>
+
+    <div class="card-wrap">
+      <div class="card sr">
+        <div class="rarity-band"></div>
+        <div class="seal"></div>
+        <div class="art-zone">
+          <div class="deco deco-sr">
+            <div class="arch"></div>
+            <div class="wave"></div>
+          </div>
+        </div>
+        <div class="cleo-ears"><span class="ear left"></span><span class="ear right"></span></div>
+        <div class="css-text"><div class="word">echo</div><div class="tag">SR · 回声走廊（拱门 + 波纹）</div></div>
+      </div>
+      <span class="card-label">SR 档 · 回声走廊</span>
+    </div>
+
+    <div class="card-wrap">
+      <div class="card ssr">
+        <div class="rarity-band"></div>
+        <div class="seal"></div>
+        <div class="art-zone">
+          <div class="deco deco-ssr">
+            <div class="torii">
+              <div class="beam top"></div><div class="beam"></div>
+              <div class="posts"><span></span><span></span></div>
+            </div>
+            <div class="snow"><span style="left:12%;top:12%"></span><span style="left:78%;top:20%"></span><span style="left:30%;top:64%"></span><span style="left:70%;top:72%"></span></div>
+          </div>
+        </div>
+        <div class="cleo-ears"><span class="ear left"></span><span class="ear right"></span></div>
+        <div class="css-text"><div class="word">cleo</div><div class="tag">SSR · 雪夜鸟居（朱红鸟居 + 雪点）</div></div>
+      </div>
+      <span class="card-label">SSR 档 · 雪夜鸟居</span>
+    </div>
+
+  </div>
+
+  <div class="notes">
+    <h2>装饰规范（写进 P2 提示词的要点）</h2>
+    <li><span class="iron">铁律</span>：卡面图内绝对不能出现文字 / 字母 / 数字 / 水印——卡名与稀有度由 CSS 层叠加渲染（上方演示即此方案）；</li>
+    <li>统一元素（4 档通用）：和纸底纹、墨线细内框、右上朱印（无字印章）、左下可莉欧白色狐耳点缀；</li>
+    <li>档位差异元素：N 旧书架书脊 / R 夜读台灯 + 金光点 / SR 回声拱门 + 波纹 / SSR 雪夜朱红鸟居 + 雪点；</li>
+    <li>颜色只取主题色：藏青 #1e2a4a、暖白 #f7f6f2、绯红 #d2273f、蓝 #3c8ce8、金 #b3925a；</li>
+    <li>稀有度顶带：N 灰 / R 蓝 / SR 紫 / SSR 金（4px 色带，图内元素）；</li>
+    <li>尺寸沿用 59:86（236×344 演示，实际卡面 768×1120 同比例），圆角 14px；</li>
+    <li>装饰元素全部用 CSS / SVG 画，不额外引入素材图，零体积、零版权风险。</li>
+  </div>
+
+</body>
+</html>

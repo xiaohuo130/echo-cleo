@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>材质字 · 效果</title>
+<style>
+  :root{
+    --paper:#f4efe4; --paper-lt:#fbf7ee; --ink:#22304f; --ink-2:#4b5571;
+    --ink-3:#8b90a1; --line:rgba(34,48,79,.14); --gold:#b3925a; --red:#c0392b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{width:1440px;background:var(--paper)}
+  body{
+    width:1440px;padding:52px 64px 0;
+    font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);
+    background:
+      radial-gradient(1100px 520px at 8% -8%, #fffdf7 0%, transparent 62%),
+      radial-gradient(900px 460px at 96% 6%, #f7f1e2 0%, transparent 60%),
+      var(--paper);
+  }
+  .kicker{font-size:12px;letter-spacing:.26em;color:var(--ink-3);margin-bottom:14px}
+  h1{font-size:34px;font-weight:800;letter-spacing:.02em;margin-bottom:12px}
+  .sub{font-size:15px;line-height:1.85;color:var(--ink-2);max-width:1180px}
+  .sub b{color:var(--red)}
+  .row{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:34px}
+  .col{display:flex;flex-direction:column;align-items:center}
+  .swatch{
+    width:100%;height:150px;border-radius:12px;overflow:hidden;
+    border:1px solid var(--line);box-shadow:0 8px 20px -14px rgba(34,48,79,.5);
+  }
+  .swatch img{width:100%;height:100%;object-fit:cover;display:block}
+  .glyph{
+    margin-top:16px;width:100%;height:150px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--paper-lt);border:1px solid var(--line);
+    box-shadow:0 10px 26px -18px rgba(34,48,79,.55);
+  }
+  .glyph.dark{background:#1a2236;border-color:rgba(255,255,255,.12)}
+  .w{
+    font-family:"Gabriola","Segoe Script",serif;
+    font-size:86px;line-height:1;
+    background-size:cover;background-position:center;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    -webkit-text-stroke:1px rgba(20,28,48,.85);
+  }
+  .glyph.dark .w{-webkit-text-stroke:0;}
+  .nm{margin-top:14px;font-size:14px;font-weight:700;letter-spacing:.06em}
+  .tag{margin-top:4px;font-size:12px;color:var(--ink-3)}
+  .foot{
+    margin-top:34px;padding-top:18px;border-top:1px solid var(--line);
+    display:flex;gap:40px;font-size:12.5px;color:var(--ink-3)
+  }
+  .foot span b{color:var(--ink);font-weight:700}
+</style>
+</head>
+<body>
+  <div class="kicker">知识回响 · ECHO CLEO / P2 卡牌 / 字 = 材质</div>
+  <h1>同一个词，四种材质</h1>
+  <p class="sub">上面是照片原图，下面是把这张照片<b>灌进字形里</b>的结果（<code>-webkit-background-clip:text</code>）。字没有换、字号没有换，只换了那张照片。</p>
+
+  <div class="row">
+    <div class="col">
+      <div class="swatch"><img src="../../public/assets/card/mat-washi.webp" alt=""></div>
+      <div class="glyph"><span class="w" style="background-image:url(../../public/assets/card/mat-washi.webp)">arch</span></div>
+      <div class="nm">N · 和纸</div>
+      <div class="tag">纸纤维，几乎无色</div>
+    </div>
+
+    <div class="col">
+      <div class="swatch"><img src="../../public/assets/card/mat-ink.webp" alt=""></div>
+      <div class="glyph"><span class="w" style="background-image:url(../../public/assets/card/mat-ink.webp)">arch</span></div>
+      <div class="nm">R · 墨</div>
+      <div class="tag">浓淡不匀的墨块</div>
+    </div>
+
+    <div class="col">
+      <div class="swatch"><img src="../../public/assets/card/mat-cinnabar.webp" alt=""></div>
+      <div class="glyph"><span class="w" style="background-image:url(../../public/assets/card/mat-cinnabar.webp)">arch</span></div>
+      <div class="nm">SR · 朱砂</div>
+      <div class="tag">印泥颗粒，最抢眼</div>
+    </div>
+
+    <div class="col">
+      <div class="swatch"><img src="../../public/assets/card/mat-golddust.webp" alt=""></div>
+      <div class="glyph dark"><span class="w" style="background-image:url(../../public/assets/card/mat-golddust.webp)">arch</span></div>
+      <div class="nm">SSR · 金粉</div>
+      <div class="tag">洒金，要深底才亮</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span><b>换档</b> = 换一张 <code>mat-*.webp</code>，DOM 不动</span>
+    <span><b>成本</b> 4 张图共 242 KB，被所有卡复用</span>
+    <span><b>限制</b> 金粉 / 亮色只能在深底上用，浅底要压暗</span>
+  </div>
+</body>
+</html>

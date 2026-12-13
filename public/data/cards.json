@@ -1,0 +1,782 @@
+[
+  {
+    "id": "w_abandon",
+    "word": "abandon",
+    "phonetic": "/əˈbændən/",
+    "pos": "v.",
+    "enDef": "to leave someone or something and not come back",
+    "example": "He had to abandon his old bike by the road.",
+    "exampleZh": "他只好把旧自行车丢在路边。",
+    "zh": "放弃；抛弃",
+    "rarity": "R",
+    "stage": "seed",
+    "waterCount": 0,
+    "learnCount": 0,
+    "lastWateredAt": null,
+    "nextReviewAt": null,
+    "createdAt": 1793794415304,
+    "artSrc": "/cards/card-r.jpg",
+    "artPrompt": "A rusty old bicycle lying alone beside a quiet country road, tall grass growing around its wheels, a small bag hanging from the handlebar, soft evening light, empty fields in the background, simple flat illustration style.",
+    "forms": [
+      {
+        "word": "abandoned",
+        "pos": "adj.",
+        "zh": "被遗弃的",
+        "note": "abandoned building 废弃的建筑"
+      },
+      {
+        "word": "abandoning",
+        "pos": "v.",
+        "zh": "放弃（现在分词）",
+        "note": "常与 be 动词连用构成进行时"
+      }
+    ]
+  },
+  {
+    "id": "w_achieve",
+    "word": "achieve",
+    "phonetic": "/əˈtʃiːv/",
+    "pos": "v.",
+    "enDef": "to get something you want after working hard",
+    "example": "If you keep trying, you can achieve your dream one day.",
+    "exampleZh": "如果你一直努力，总有一天你能实现你的梦想。",
+    "zh": "实现；达到",
+    "rarity": "R",
+    "stage": "seed",
+    "waterCount": 0,
+    "learnCount": 0,
+    "lastWateredAt": null,
+    "nextReviewAt": null,
+    "createdAt": 1793794424643,
+    "artSrc": "/cards/card-r.jpg",
+    "artPrompt": "A young student climbing a tall rocky hill at sunrise, reaching the top with a big smile, arms raised in the air, a bright sun behind, green trees and a winding path below, warm hopeful colors.",
+    "forms": [
+      {
+        "word": "achieved",
+        "pos": "v.",
+        "zh": "实现了（过去式）",
+        "note": "achieve 的过去式与过去分词，双写不适用，直接加 -d"
+      },
+      {
+        "word": "achieving",
+        "pos": "v.",
+        "zh": "正在实现",
+        "note": "去 e 加 -ing"
+      },
+      {
+        "word": "achievement",
+        "pos": "n.",
+        "zh": "成就；成绩",
+        "note": "常考名词形式，如 a great achievement"
+      }
+    ]
+  },
+  {
+    "id": "w_benefit",
+    "word": "benefit",
+    "phonetic": "/ˈbenɪfɪt/",
+    "pos": "n. / v.",
+    "enDef": "a good thing you get from something",
+    "example": "Reading every day can bring you a lot of benefit.",
+    "exampleZh": "每天阅读能给你带来很多好处。",
+    "zh": "好处；受益",
+    "rarity": "R",
+    "stage": "seed",
+    "waterCount": 0,
+    "learnCount": 0,
+    "lastWateredAt": null,
+    "nextReviewAt": null,
+    "createdAt": 1793794427089,
+    "artSrc": "/cards/card-r.jpg",
+    "artPrompt": "A smiling middle school student sitting under a big tree reading a book, warm sunlight through the leaves, a small garden with flowers around, soft cartoon style, bright and friendly colors.",
+    "forms": [
+      {
+        "word": "benefits",
+        "pos": "n.",
+        "zh": "好处（复数）",
+        "note": "benefits of doing sth 做某事的好处"
+      },
+      {
+        "word": "benefited",
+        "pos": "v.",
+        "zh": "受益（过去式）",
+        "note": "benefit from 从……中受益"
+      }
+    ]
+  },
+  {
+    "id": "w_challenge",
+    "word": "challenge",
+    "phonetic": "/ˈtʃælɪndʒ/",
+    "pos": "n. / v.",
+    "enDef": "something hard to do; to ask someone to try hard",
+    "example": "Learning to swim was a big challenge for me last summer.",
+    "exampleZh": "去年夏天学游泳对我来说是个很大的挑战。",
+    "zh": "挑战；向…挑战",
+    "rarity": "SR",
+    "stage": "seed",
+    "waterCount": 0,
+    "learnCount": 0,
+    "lastWateredAt": null,
+    "nextReviewAt": null,
+    "createdAt": 1793794429842,
+    "artSrc": "/cards/card-sr.jpg",
+    "artPrompt": "A young Chinese student standing at the bottom of a tall climbing wall, looking up with determined eyes, hands gripping the first holds, bright sunny outdoor sports ground, colorful safety ropes, simple cartoon style",
+    "forms": [
+      {
+        "word": "challenges",
+        "pos": "n.",
+        "zh": "挑战（复数）",
+        "note": "take on challenges 接受挑战"
+      },
+      {
+        "word": "challenging",
+        "pos": "adj.",
+        "zh": "有挑战性的",
+        "note": "a challenging task 有挑战性的任务"
+      },
+      {
+        "word": "challenged",
+        "pos": "v.",
+        "zh": "挑战了（过去式）",
+        "note": "challenge sb to do sth 挑战某人做某事"
+      }
+    ]
+  },
+  {
+    "id": "w_compete",
+    "word": "compete",
+    "phonetic": "/kəmˈpiːt/",
+    "pos": "v.",
+    "enDef": "to try to win or be better than others",
+    "example": "I compete with my best friend in every running race at school.",
+    "exampleZh": "我在学校的每次跑步比赛中都和我最好的朋友竞争。",
+    "zh": "竞争；比赛",
+    "rarity": "R",
+    "stage": "seed",
+    "waterCount": 0,
+    "learnCount": 0,
+    "lastWateredAt": null,
+    "nextReviewAt": null,
+    "createdAt": 1793794432749,
+    "artSrc": "/cards/card-r.jpg",
+    "artPrompt": "Two teenage runners in school sports clothes sprinting side by side on a red running track, arms pumping, faces focused, bright sunny sky, green grass beside the track, a white finish line ahead, dynamic action scene, cartoon style",
+    "forms": [
+      {
+        "word": "competed",
+        "pos": "v.",
+        "zh": "竞争了（过去式）",
+        "note": "compete with sb 与某人竞争"
+      },
+      {
+        "word": "competing",
+        "pos": "v.",
+        "zh": "正在竞争（现在分词）",
+        "note": "compete in 参加（比赛）"
+      },
+      {
+        "word": "competition",
+        "pos": "n.",
+        "zh": "比赛；竞争",
+        "note": "常考名词形式"
+      },
+      {
+        "word": "competitor",
+        "pos": "n.",
+        "zh": "竞争者；选手",
+        "note": "指参加比赛的人"
+      }
+    ]
+  },
+  {
+    "id": "w_consider",
+    "word": "consider",
+    "phonetic": "/kənˈsɪdə(r)/",
+    "pos": "v.",
+    "enDef": "to think about something carefully before you decide",
+    "example": "Please consider my idea before you say no to it.",
+    "exampleZh": "在拒绝我的想法之前，请考虑一下。",
+    "zh": "考虑；认为",
+    "rarity": "SSR",
+    "stage": "seed",
+    "waterCount": 0,
+    "learnCount": 0,
+    "lastWateredAt": null,
+    "nextReviewAt": null,
+    "createdAt": 1793794435184,
+    "artSrc": "/cards/card-ssr.jpg",
+    "artPrompt": "A young student sitting at a wooden desk by a window, chin resting on one hand, looking thoughtfully at a notebook and a pencil, soft afternoon light, a small plant on the desk, calm and quiet room.",
+    "forms": [
+      {
+        "word": "considered",
+        "pos": "v.",
+        "zh": "考虑过；认为",
+        "note": "consider doing sth 是常考点，不能说 consider to do"
+      },
+      {
+        "word": "considering",
+        "pos": "v.",
+        "zh": "正在考虑",
+        "note": "介词后接动词要用 -ing 形式"
+      },
+      {
+        "word": "consideration",
+        "pos": "n.",
+        "zh": "考虑；体贴",
+        "note": "take ... into consideration 意为“把……考虑进去”"
+      }
+    ]
+  },
+  {
+    "id": "w_contain",
+    "word": "contain",
+    "phonetic": "/kənˈteɪn/",
+    "pos": "v.",
+    "enDef": "to have something inside",
+    "example": "This box can contain all my old books and toys.",
+    "exampleZh": "这个箱子能装下我所有的旧书和玩具。",
+    "zh": "包含；容纳",
+    "rarity": "R",
+    "stage": "seed",
+    "waterCount": 0,
+    "learnCount": 0,
+    "lastWateredAt": null,
+    "nextReviewAt": null,
+    "createdAt": 1793794437832,
+    "artSrc": "/cards/card-r.jpg",
+    "artPrompt": "A large open cardboard box in a child's bedroom, filled with colorful storybooks, a teddy bear, a small toy car and a ball, soft daylight from a window, warm and simple illustration style.",
+    "forms": [
+      {
+        "word": "contains",
+        "pos": "v.",
+        "zh": "包含（第三人称单数）",
+        "note": "主语是第三人称单数时用"
+      },
+      {
+        "word": "contained",
+        "pos": "v.",
+        "zh": "包含（过去式/过去分词）",
+        "note": "注意拼写只加 -ed"
+      },
+      {
+        "word": "containing",
+        "pos": "v.",
+        "zh": "包含（现在分词）",
+        "note": "去 e 加 -ing 不适用，直接加 -ing"
+      },
+      {
+        "word": "container",
+        "pos": "n.",
+        "zh": "容器；箱子",
+        "note": "contain + -er 变名词"
+      }
+    ]
+  },
+  {
+    "id": "w_courage",
+    "word": "courage",
+    "phonetic": "/ˈkʌrɪdʒ/",
+    "pos": "n.",
+    "enDef": "the ability to do something scary or hard",
+    "example": "It takes courage to speak in front of the whole class.",
+    "exampleZh": "在全班同学面前讲话需要勇气。",
+    "zh": "勇气；胆量",
+    "rarity": "R",
+    "stage": "seed",
+    "waterCount": 0,
+    "learnCount": 0,
+    "lastWateredAt": null,
+    "nextReviewAt": null,
+    "createdAt": 1793794440514,
+    "artSrc": "/cards/card-r.jpg",
+    "artPrompt": "A small boy standing at the edge of a high diving board above a bright blue swimming pool, fists clenched, looking down at the water far below, sunny summer day, other kids waiting behind him, warm light, cartoon style",
+    "forms": [
+      {
+        "word": "courageous",
+        "pos": "adj.",
+        "zh": "勇敢的",
+        "note": "常考形容词形式，注意拼写多一个 o"
+      },
+      {
+        "word": "have the courage to do sth",
+        "pos": "phrase",
+        "zh": "有勇气做某事",
+        "note": "高频搭配"
+      }
+    ]
+  },
+  {
+    "id": "w_create",
+    "word": "create",
+    "phonetic": "/kriˈeɪt/",
+    "pos": "v.",
+    "enDef": "to make something new",
+    "example": "Let's create a small garden behind our school together.",
+    "exampleZh": "让我们一起在学校后面建一个小花园吧。",
+    "zh": "创造；创作",
+    "rarity": "R",
+    "stage": "seed",
+    "waterCount": 0,
+    "learnCount": 0,
+    "lastWateredAt": null,
+    "nextReviewAt": null,
+    "createdAt": 1793794443372,
+    "artSrc": "/cards/card-r.jpg",
+    "artPrompt": "A group of children kneeling in soft soil behind a school building, planting small green plants and flowers, holding little shovels and watering cans, bright sunny day, colorful and cheerful scene.",
+    "forms": [
+      {
+        "word": "creates",
+        "pos": "v.",
+        "zh": "创造（第三人称单数）",
+        "note": "主语是第三人称单数时用"
+      },
+      {
+        "word": "created",
+        "pos": "v.",
+        "zh": "创造了（过去式/过去分词）",
+        "note": "常与 last year 等过去时间连用"
+      },
+      {
+        "word": "creating",
+        "pos": "v.",
+        "zh": "正在创造（现在分词）",
+        "note": "be busy creating 忙于创作"
+      },
+      {
+        "word": "creation",
+        "pos": "n.",
+        "zh": "创造；作品",
+        "note": "常考词性转换"
+      }
+    ]
+  },
+  {
+    "id": "w_discover",
+    "word": "discover",
+    "phonetic": "/dɪˈskʌvə(r)/",
+    "pos": "v.",
+    "enDef": "to find something for the first time",
+    "example": "I want to discover a new place near my home this weekend.",
+    "exampleZh": "这个周末我想在家附近发现一个新地方。",
+    "zh": "发现；找到",
+    "rarity": "R",
+    "stage": "seed",
+    "waterCount": 0,
+    "learnCount": 0,
+    "lastWateredAt": null,
+    "nextReviewAt": null,
+    "createdAt": 1793794446125,
+    "artSrc": "/cards/card-r.jpg",
+    "artPrompt": "A young boy with a small backpack pushing aside tall green bushes in a sunny forest, his eyes wide with surprise as he looks at a small wooden bridge over a clear stream, colorful butterflies flying around, warm afternoon light",
+    "forms": [
+      {
+        "word": "discovered",
+        "pos": "v.",
+        "zh": "发现了（过去式）",
+        "note": "discover 的过去式，注意加 -ed"
+      },
+      {
+        "word": "discovering",
+        "pos": "v.",
+        "zh": "正在发现",
+        "note": "去 e 加 -ing"
+      },
+      {
+        "word": "discovery",
+        "pos": "n.",
+        "zh": "发现",
+        "note": "常考名词形式，make a discovery"
+      }
+    ]
+  },
+  {
+    "id": "w_encourage",
+    "word": "encourage",
+    "phonetic": "/ɪnˈkʌrɪdʒ/",
+    "pos": "v.",
+    "enDef": "to give someone hope or help them feel brave",
+    "example": "My teacher always encourages me to speak English in class.",
+    "exampleZh": "我的老师总是鼓励我在课堂上说英语。",
+    "zh": "鼓励，激励",
+    "rarity": "R",
+    "stage": "seed",
+    "waterCount": 0,
+    "learnCount": 0,
+    "lastWateredAt": null,
+    "nextReviewAt": null,
+    "createdAt": 1793794448307,
+    "artSrc": "/cards/card-r.jpg",
+    "artPrompt": "A kind teacher smiling and giving a thumbs up to a shy boy holding an English book, warm classroom with sunlight through the window, bright and friendly atmosphere, simple cartoon style",
+    "forms": [
+      {
+        "word": "encouraged",
+        "pos": "adj.",
+        "zh": "受到鼓舞的",
+        "note": "feel encouraged 感到受鼓舞"
+      },
+      {
+        "word": "encouraging",
+        "pos": "adj.",
+        "zh": "令人鼓舞的",
+        "note": "常考：encouraging news 好消息"
+      },
+      {
+        "word": "encouragement",
+        "pos": "n.",
+        "zh": "鼓励",
+        "note": "give sb. encouragement 给某人鼓励"
+      }
+    ]
+  },
+  {
+    "id": "w_environment",
+    "word": "environment",
+    "phonetic": "/ɪnˈvaɪrənmənt/",
+    "pos": "n.",
+    "enDef": "the air, water and land around us",
+    "example": "We should keep our environment clean and green for everyone.",
+    "exampleZh": "我们应该为大家保持环境干净、绿色。",
+    "zh": "环境",
+    "rarity": "SSR",
+    "stage": "seed",
+    "waterCount": 0,
+    "learnCount": 0,
+    "lastWateredAt": null,
+    "nextReviewAt": null,
+    "createdAt": 1793794450732,
+    "artSrc": "/cards/card-ssr.jpg",
+    "artPrompt": "A bright green park with tall trees, a small river, colorful flowers, birds flying in a clear blue sky, and a clean path with a wooden bench, sunny day, cartoon style",
+    "forms": [
+      {
+        "word": "environments",
+        "pos": "n.",
+        "zh": "环境（复数）",
+        "note": "protect the environment 保护环境"
+      },
+      {
+        "word": "environmental",
+        "pos": "adj.",
+        "zh": "环境的",
+        "note": "environmental problems 环境问题"
+      }
+    ]
+  },
+  {
+    "id": "w_experience",
+    "word": "experience",
+    "phonetic": "/ɪkˈspɪəriəns/",
+    "pos": "n. / v.",
+    "enDef": "things you have done or felt; to have something happen to you",
+    "example": "My father has a lot of experience in cooking Chinese food.",
+    "exampleZh": "我爸爸在做中国菜方面有很多经验。",
+    "zh": "经验；经历",
+    "rarity": "SSR",
+    "stage": "seed",
+    "waterCount": 0,
+    "learnCount": 0,
+    "lastWateredAt": null,
+    "nextReviewAt": null,
+    "createdAt": 1793794453498,
+    "artSrc": "/cards/card-ssr.jpg",
+    "artPrompt": "A warm kitchen scene: a middle-aged father in an apron stands at a stove, stirring a big pot, steam rising, fresh vegetables and bowls on the wooden table, a young child watching and smiling beside him.",
+    "forms": [
+      {
+        "word": "experiences",
+        "pos": "n.",
+        "zh": "经历（复数）",
+        "note": "作'经验'时不可数，作'经历'时可数"
+      },
+      {
+        "word": "experienced",
+        "pos": "adj.",
+        "zh": "有经验的",
+        "note": "be experienced in 在……方面有经验"
+      }
+    ]
+  },
+  {
+    "id": "w_imagine",
+    "word": "imagine",
+    "phonetic": "/ɪˈmædʒɪn/",
+    "pos": "v.",
+    "enDef": "to make a picture of something in your mind",
+    "example": "I like to imagine I am flying in the sky.",
+    "exampleZh": "我喜欢想象自己在天空中飞翔。",
+    "zh": "想象，设想",
+    "rarity": "SSR",
+    "stage": "seed",
+    "waterCount": 0,
+    "learnCount": 0,
+    "lastWateredAt": null,
+    "nextReviewAt": null,
+    "createdAt": 1793794456262,
+    "artSrc": "/cards/card-ssr.jpg",
+    "artPrompt": "A young boy lying on green grass in a sunny park, eyes closed, smiling, with a dreamy thought bubble above his head showing a small airplane and soft white clouds, colorful and warm illustration style",
+    "forms": [
+      {
+        "word": "imagines",
+        "pos": "v.",
+        "zh": "想象（第三人称单数）",
+        "note": "主语是 he/she/it 时用"
+      },
+      {
+        "word": "imagined",
+        "pos": "v.",
+        "zh": "想象（过去式/过去分词）",
+        "note": "常与 have 连用构成完成时"
+      },
+      {
+        "word": "imagining",
+        "pos": "v.",
+        "zh": "想象（现在分词）",
+        "note": "imagine doing sth 是常考搭配"
+      },
+      {
+        "word": "imagination",
+        "pos": "n.",
+        "zh": "想象力",
+        "note": "常考短语 use your imagination"
+      }
+    ]
+  },
+  {
+    "id": "w_improve",
+    "word": "improve",
+    "phonetic": "/ɪmˈpruːv/",
+    "pos": "v.",
+    "enDef": "to make something better than before",
+    "example": "I want to improve my English before the new school year starts.",
+    "exampleZh": "我想在新学年开始前提高我的英语。",
+    "zh": "改进；提高",
+    "rarity": "R",
+    "stage": "seed",
+    "waterCount": 0,
+    "learnCount": 0,
+    "lastWateredAt": null,
+    "nextReviewAt": null,
+    "createdAt": 1793794458618,
+    "artSrc": "/cards/card-r.jpg",
+    "artPrompt": "A young student sitting at a wooden desk, writing carefully in a notebook with a pencil, a small stack of books beside a bright window, morning sunlight, cozy bedroom, simple cartoon style",
+    "forms": [
+      {
+        "word": "improved",
+        "pos": "v.",
+        "zh": "改进了（过去式）",
+        "note": "improve 的过去式和过去分词"
+      },
+      {
+        "word": "improving",
+        "pos": "v.",
+        "zh": "正在改进",
+        "note": "improve 的现在分词"
+      },
+      {
+        "word": "improvement",
+        "pos": "n.",
+        "zh": "改进；进步",
+        "note": "常考搭配 make an improvement"
+      }
+    ]
+  },
+  {
+    "id": "w_protect",
+    "word": "protect",
+    "phonetic": "/prəˈtekt/",
+    "pos": "v.",
+    "enDef": "to keep someone or something safe from danger or harm",
+    "example": "We should protect the animals in the forest near our school.",
+    "exampleZh": "我们应该保护学校附近森林里的动物。",
+    "zh": "保护",
+    "rarity": "R",
+    "stage": "seed",
+    "waterCount": 0,
+    "learnCount": 0,
+    "lastWateredAt": null,
+    "nextReviewAt": null,
+    "createdAt": 1793794461143,
+    "artSrc": "/cards/card-r.jpg",
+    "artPrompt": "A young girl in a yellow raincoat holds a big umbrella over a small wet puppy on a rainy street, warm streetlight glow, puddles reflecting light, gentle and caring scene, soft colors, simple cartoon style",
+    "forms": [
+      {
+        "word": "protects",
+        "pos": "v.",
+        "zh": "保护（第三人称单数）",
+        "note": "主语是 he/she/it 时用"
+      },
+      {
+        "word": "protected",
+        "pos": "v.",
+        "zh": "保护（过去式/过去分词）",
+        "note": "protect ... from ... 保护……免受……"
+      },
+      {
+        "word": "protecting",
+        "pos": "v.",
+        "zh": "保护（现在分词）",
+        "note": "be busy protecting 忙于保护"
+      },
+      {
+        "word": "protection",
+        "pos": "n.",
+        "zh": "保护",
+        "note": "under the protection of 在……的保护下"
+      }
+    ]
+  },
+  {
+    "id": "w_provide",
+    "word": "provide",
+    "phonetic": "/prəˈvaɪd/",
+    "pos": "v.",
+    "enDef": "to give someone something they need",
+    "example": "Can you provide some water for the kids?",
+    "exampleZh": "你能给孩子们提供一些水吗？",
+    "zh": "提供",
+    "rarity": "R",
+    "stage": "seed",
+    "waterCount": 0,
+    "learnCount": 0,
+    "lastWateredAt": null,
+    "nextReviewAt": null,
+    "createdAt": 1793794463738,
+    "artSrc": "/cards/card-r.jpg",
+    "artPrompt": "A kind woman standing at a wooden table, handing a big bottle of water and some bread to two smiling children in a sunny park, green trees behind them, warm afternoon light, simple cartoon style",
+    "forms": [
+      {
+        "word": "provides",
+        "pos": "v.",
+        "zh": "提供（第三人称单数）",
+        "note": "provide sb with sth 常考搭配"
+      },
+      {
+        "word": "provided",
+        "pos": "v.",
+        "zh": "提供了（过去式/过去分词）",
+        "note": "provide sth for sb 也常考"
+      },
+      {
+        "word": "providing",
+        "pos": "v.",
+        "zh": "提供（现在分词）",
+        "note": ""
+      }
+    ]
+  },
+  {
+    "id": "w_realize",
+    "word": "realize",
+    "phonetic": "/ˈriːəlaɪz/",
+    "pos": "v.",
+    "enDef": "to know or understand something suddenly",
+    "example": "I didn't realize you were waiting for me outside.",
+    "exampleZh": "我没意识到你一直在外面等我。",
+    "zh": "意识到；实现",
+    "rarity": "SSR",
+    "stage": "seed",
+    "waterCount": 0,
+    "learnCount": 0,
+    "lastWateredAt": null,
+    "nextReviewAt": null,
+    "createdAt": 1793794466604,
+    "artSrc": "/cards/card-ssr.jpg",
+    "artPrompt": "A teenage boy standing at a bus stop, eyes wide open, one hand raised to his head in surprise, a school bus driving away in the background, sunny afternoon street with trees and a bench.",
+    "forms": [
+      {
+        "word": "realized",
+        "pos": "v.",
+        "zh": "意识到（过去式）",
+        "note": "realize 的过去式，注意 -ize 结尾"
+      },
+      {
+        "word": "realizing",
+        "pos": "v.",
+        "zh": "意识到（现在分词）",
+        "note": "去 e 加 -ing"
+      },
+      {
+        "word": "realization",
+        "pos": "n.",
+        "zh": "认识；实现",
+        "note": "常考名词形式"
+      }
+    ]
+  },
+  {
+    "id": "w_reduce",
+    "word": "reduce",
+    "phonetic": "/rɪˈdjuːs/",
+    "pos": "v.",
+    "enDef": "to make something smaller or less",
+    "example": "We should reduce the time we spend on our phones.",
+    "exampleZh": "我们应该减少花在手机上的时间。",
+    "zh": "减少；降低",
+    "rarity": "R",
+    "stage": "seed",
+    "waterCount": 0,
+    "learnCount": 0,
+    "lastWateredAt": null,
+    "nextReviewAt": null,
+    "createdAt": 1793794468755,
+    "artSrc": "/cards/card-r.jpg",
+    "artPrompt": "A big pile of colorful plastic bags and bottles shrinking into a small neat stack, with a green leaf growing beside it, bright simple cartoon style, clean white background",
+    "forms": [
+      {
+        "word": "reduced",
+        "pos": "adj.",
+        "zh": "减少的",
+        "note": "reduce 的过去式/过去分词"
+      },
+      {
+        "word": "reducing",
+        "pos": "v.",
+        "zh": "正在减少",
+        "note": "reduce 的现在分词"
+      },
+      {
+        "word": "reduce to",
+        "pos": "phr.",
+        "zh": "减少到",
+        "note": "常考搭配，后接具体数字"
+      }
+    ]
+  },
+  {
+    "id": "w_suggest",
+    "word": "suggest",
+    "phonetic": "/səˈdʒest/",
+    "pos": "v.",
+    "enDef": "to tell someone your idea about what to do",
+    "example": "I suggest we go to the park this afternoon.",
+    "exampleZh": "我建议我们今天下午去公园。",
+    "zh": "建议；表明",
+    "rarity": "R",
+    "stage": "seed",
+    "waterCount": 0,
+    "learnCount": 0,
+    "lastWateredAt": null,
+    "nextReviewAt": null,
+    "createdAt": 1793794471021,
+    "artSrc": "/cards/card-r.jpg",
+    "artPrompt": "A friendly teenage boy pointing at a simple hand-drawn map on a table, with a girl and another boy listening and nodding, a sunny park visible through the window behind them, warm colors, cartoon style",
+    "forms": [
+      {
+        "word": "suggests",
+        "pos": "v.",
+        "zh": "建议（第三人称单数）",
+        "note": "suggest + doing，不说 suggest to do"
+      },
+      {
+        "word": "suggested",
+        "pos": "v.",
+        "zh": "建议（过去式）",
+        "note": "suggest that 从句常用 should do"
+      },
+      {
+        "word": "suggestion",
+        "pos": "n.",
+        "zh": "建议",
+        "note": "可数名词，make a suggestion"
+      }
+    ]
+  }
+]

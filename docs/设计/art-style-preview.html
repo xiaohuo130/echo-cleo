@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>手绘插画 · 四张</title>
+<style>
+  :root{
+    --paper:#f4efe4; --paper-lt:#fbf7ee; --ink:#22304f; --ink-2:#4b5571;
+    --ink-3:#8b90a1; --line:rgba(34,48,79,.14); --red:#c0392b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{width:1440px;background:var(--paper)}
+  body{
+    width:1440px;padding:44px 56px 0;
+    font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);
+    background:
+      radial-gradient(1100px 520px at 8% -8%, #fffdf7 0%, transparent 62%),
+      radial-gradient(900px 460px at 96% 6%, #f7f1e2 0%, transparent 60%),
+      var(--paper);
+  }
+  .kicker{font-size:12px;letter-spacing:.26em;color:var(--ink-3);margin-bottom:12px}
+  h1{font-size:30px;font-weight:800;margin-bottom:10px}
+  .sub{font-size:14.5px;line-height:1.8;color:var(--ink-2);max-width:1240px}
+  .sub b{color:var(--red)}
+  .row{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:26px}
+  .cell{}
+  .frame{
+    width:100%;aspect-ratio:59/86;border-radius:10px;overflow:hidden;
+    background:var(--paper-lt);border:1px solid var(--line);
+    box-shadow:0 12px 28px -20px rgba(34,48,79,.6);
+  }
+  .frame img{width:100%;height:100%;object-fit:cover;display:block}
+  .cap{margin-top:10px;display:flex;align-items:baseline;gap:8px}
+  .r{font-size:11px;font-weight:700;letter-spacing:.12em;color:#fff;background:var(--ink);
+     padding:2px 6px;border-radius:3px}
+  .n{font-size:15px;font-weight:700}
+  .d{margin-top:3px;font-size:12px;color:var(--ink-3)}
+  .foot{
+    margin-top:26px;padding-top:16px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--ink-3);line-height:1.9
+  }
+  .foot code{background:rgba(34,48,79,.06);padding:1px 5px;border-radius:3px;color:var(--ink-2)}
+</style>
+</head>
+<body>
+  <div class="kicker">知识回响 · ECHO CLEO / P2 卡牌 / 插画画风</div>
+  <h1>手绘纸片风 · 四张插画</h1>
+  <p class="sub">和主页同一套画法：<b>和纸底 + 墨线勾边 + 水彩淡彩</b>，低饱和的藏青与朱红，线条允许轻微手抖。</p>
+
+  <div class="row">
+    <div class="cell">
+      <div class="frame"><img src="try-art-shelf.jpg" alt=""></div>
+      <div class="cap"><span class="r">N</span><span class="n">书架</span></div>
+      <div class="d">SHELF · 放书的架子</div>
+    </div>
+    <div class="cell">
+      <div class="frame"><img src="try-art-lamp.jpg" alt=""></div>
+      <div class="cap"><span class="r">R</span><span class="n">台灯</span></div>
+      <div class="d">LAMP · 照亮的灯</div>
+    </div>
+    <div class="cell">
+      <div class="frame"><img src="try-art-corridor.jpg" alt=""></div>
+      <div class="cap"><span class="r">SR</span><span class="n">回廊</span></div>
+      <div class="d">CORRIDOR · 有柱的长廊</div>
+    </div>
+    <div class="cell">
+      <div class="frame"><img src="try-art-torii.jpg" alt=""></div>
+      <div class="cap"><span class="r">SSR</span><span class="n">鸟居</span></div>
+      <div class="d">TORII · 神社的门</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    生成方式：<code>seedream-5.0-lite</code>，1600×2400，四张共用同一段画风描述（只换主体词），保证四张像同一个人画的。图内无字。
+  </div>
+</body>
+</html>

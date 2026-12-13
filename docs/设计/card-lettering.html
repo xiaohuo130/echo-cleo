@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>卡面艺术造字 v1 · 回声纸境</title>
+<style>
+  :root{
+    --paper:#f4efe4; --paper-hi:#fbf7ee; --ink:#22304f; --ink2:#4b5571; --ink3:#8b90a1;
+    --red:#c0392b; --red-d:#9c2b21; --gold:#b3925a; --line:rgba(34,48,79,.14);
+    --serif-zh:"Noto Serif SC","Songti SC",serif;
+    --sans-zh:"Noto Sans SC","Microsoft YaHei",sans-serif;
+    --mono:"Cascadia Mono",Consolas,monospace;
+    --en:"Sitka Display","Palatino Linotype",Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1440px;height:1010px;padding:38px 56px;font-family:var(--sans-zh);color:var(--ink);
+       background:
+         radial-gradient(1100px 520px at 16% -12%, #fbf7ee 0%, transparent 60%),
+         repeating-linear-gradient(0deg, rgba(34,48,79,.02) 0 1px, transparent 1px 4px),
+         var(--paper);}
+  .screen{height:934px}
+  .kicker{font-size:11.5px;letter-spacing:.22em;color:var(--ink3)}
+  h1{font-size:27px;margin:6px 0 4px;letter-spacing:.02em}
+  h1 em{font-style:normal;color:var(--red)}
+  .sub{font-size:12.5px;color:var(--ink2);line-height:1.7}
+  .sub b{color:var(--ink)}
+  .rule{height:1px;background:var(--line);margin:13px 0 18px}
+
+  /* ---------- 通用：造字基座 ---------- */
+  .word{font-family:var(--en);font-weight:600;color:var(--ink);line-height:1;
+        display:inline-block;letter-spacing:-.014em}
+
+  /* 1 拉长：招牌字（竖长 1.18，压字距） */
+  .w-tall{transform:scaleY(1.38) scaleX(.86);transform-origin:50% 100%;letter-spacing:-.04em}
+  /* 2 抬头：字重 700 + 微斜，写匾额感 */
+  .w-raise{font-weight:700;transform:skewX(-10deg) scaleY(1.1);letter-spacing:.01em}
+  /* 3 空心：只剩轮廓（灯笼字/线框） */
+  .w-hollow{color:transparent;-webkit-text-stroke:1.3px var(--ink)}
+  /* 4 双线：实心 + 内侧描边留白 = 立体招牌 */
+  .w-double{color:var(--ink);
+            text-shadow:0 2px 0 var(--paper-hi), 0 4px 0 rgba(34,48,79,.45),
+                        0 6px 0 var(--paper-hi), 0 8px 0 rgba(34,48,79,.2)}
+  /* 5 墨迹毛边：SVG 位移滤镜，边缘被噪声推碎 */
+  .w-rough{filter:url(#rough)}
+  /* 6 斑驳残缺：噪声当 alpha 蒙版，切出墨洞 */
+  .w-ink{filter:url(#ink)}
+  /* 7 渐变墨：上浓下淡，像笔头蘸墨 */
+  .w-grad{background:linear-gradient(180deg,#0a1120 0%,#39445c 50%,#a4a9b6 100%);
+          -webkit-background-clip:text;background-clip:text;color:transparent}
+  /* 8 双色套印：朱层偏 1.5px 叠在墨层下 */
+  .w-misreg{position:relative;z-index:0;color:var(--ink)}
+  .w-misreg::before{content:attr(data-t);position:absolute;left:3px;top:3px;
+                    color:var(--red);z-index:-1;opacity:.85}
+  /* 9 拓印：噪点 + 高对比，像从碑上拓下来 */
+  .w-rub{filter:url(#rub)}
+  /* 10 描金：金色描边 + 墨心（R 档） */
+  .w-gilt{color:#2a2418;
+          -webkit-text-stroke:1.1px var(--gold);
+          text-shadow:0 0 6px rgba(179,146,90,.45)}
+
+  /* ---------- S1 对比 ---------- */
+  .duo{display:grid;grid-template-columns:1fr 62px 1fr;gap:0;align-items:start}
+  .pane{background:rgba(255,255,255,.5);border:1px solid var(--line);border-radius:10px;padding:18px 20px 16px}
+  .pane.old{opacity:.86}
+  .pane-h{font-size:10.5px;letter-spacing:.18em;color:var(--ink3);margin-bottom:14px}
+  .pane-h b{color:var(--ink);letter-spacing:.06em}
+  .stage{height:196px;display:flex;align-items:center;justify-content:center}
+  .s-plain{font-family:var(--en);font-weight:600;font-size:64px;color:var(--ink);letter-spacing:-.014em}
+  .s-art{font-family:var(--en);font-weight:700;font-size:70px;color:var(--ink);
+         letter-spacing:-.055em;transform:scaleY(1.34) scaleX(.89);transform-origin:50% 55%;
+         filter:url(#rough);position:relative}
+  .s-art::after{content:"";position:absolute;left:50%;bottom:-16px;width:64%;height:4px;
+                transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(192,57,43,.85),transparent)}
+  .arrow{display:flex;align-items:center;justify-content:center;height:196px;color:var(--ink3);font-size:22px}
+  .pane-note{font-size:11px;color:var(--ink2);line-height:1.6;border-top:1px dashed var(--line);padding-top:9px;margin-top:6px}
+  .pane-note b{color:var(--ink)}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+  .t3{background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:9px;padding:13px 15px}
+  .t3 .k{font-size:10px;letter-spacing:.2em;color:var(--red)}
+  .t3 .h{font-size:14px;font-weight:700;margin:5px 0 4px}
+  .t3 .d{font-size:11px;color:var(--ink2);line-height:1.6}
+  .s1-demo{height:104px;display:flex;align-items:center;justify-content:center;margin:2px 0 2px;
+           border-radius:6px;background:rgba(244,239,228,.7)}
+
+  /* ---------- S2 手法格 ---------- */
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+  .cell{background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:9px;padding:12px 13px 11px;
+        display:flex;flex-direction:column;min-height:246px}
+  .cell .no{font-family:var(--mono);font-size:10px;color:var(--ink3);letter-spacing:.1em}
+  .cell .nm{font-size:12.5px;font-weight:700;margin-top:3px}
+  .cell .dz{font-size:10.5px;color:var(--ink2);line-height:1.5;margin-top:2px;min-height:31px}
+  .cell .demo{flex:1;display:flex;align-items:center;justify-content:center;
+              background:rgba(244,239,228,.72);border-radius:6px;margin:7px 0 6px;overflow:hidden}
+  .cell .code{font-family:var(--mono);font-size:9.5px;color:var(--ink3);line-height:1.5;
+              border-top:1px dashed var(--line);padding-top:5px;word-break:break-all}
+
+  /* ---------- 卡片 ---------- */
+  .cardrow{display:flex;justify-content:center;gap:26px;margin-top:4px}
+  .c{position:relative;width:246px;height:358px;border-radius:12px;background:var(--paper-hi);
+     box-shadow:0 8px 18px rgba(34,48,79,.15), 0 0 0 1px rgba(34,48,79,.08);overflow:hidden}
+  .c .art{position:absolute;left:11px;right:11px;top:11px;height:212px;border-radius:2px;
+          background:radial-gradient(120% 90% at 50% 0%, #2b3a58 0%, #121b2d 55%, #0a1120 100%);
+          overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+  .c .cap{position:absolute;left:0;right:0;bottom:0;height:124px;padding:9px 13px 11px;text-align:center}
+  .c .cap .w{font-family:var(--en);font-weight:600;font-size:40px;line-height:1;letter-spacing:-.014em;color:var(--ink)}
+  .c .cap .ipa{font-family:"Cambria",serif;font-style:italic;font-size:10px;color:var(--ink3);
+               letter-spacing:.05em;margin-top:3px}
+  .c .cap .zh{font-family:var(--serif-zh);font-size:11.5px;color:var(--ink2);letter-spacing:.09em;margin-top:2px}
+  .c .cap .no{position:absolute;right:10px;bottom:8px;font-family:var(--mono);font-size:8px;color:var(--ink3)}
+  .c .pod{position:absolute;left:11px;top:11px;font-family:var(--mono);font-size:8.5px;
+          color:#f4efe4;background:rgba(34,48,79,.62);padding:2px 6px;border-radius:3px;letter-spacing:.08em}
+  .c .stamp{position:absolute;right:12px;top:170px;width:20px;height:20px;border:1.4px solid var(--red);
+            border-radius:2px;color:var(--red);font-size:9px;display:flex;align-items:center;justify-content:center}
+  .c .bar{height:2px;background:var(--red);width:34px;margin:6px auto 0;opacity:.8}
+
+  /* 稀有度差异（只体现在字的画风上，这里用于 S3 演示） */
+  .r-n .cap .w{color:var(--ink)}
+  .r-r .cap .w{color:#2a2418;-webkit-text-stroke:1px var(--gold);text-shadow:0 0 6px rgba(179,146,90,.4)}
+  .r-sr .cap .w{filter:url(#rough);color:var(--ink);transform:scaleY(1.12);transform-origin:50% 100%}
+  .r-ssr .cap .w{font-family:var(--serif-zh);font-weight:400;font-size:34px;color:var(--ink);
+                 letter-spacing:.16em;filter:url(#rub)}
+
+  /* ---------- S3/S4 说明条 ---------- */
+  .legend{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:18px}
+  .lg{background:rgba(255,255,255,.5);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+  .lg .t{font-size:11px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+  .lg .t i{font-family:var(--mono);font-style:normal;font-size:9.5px;color:var(--ink3)}
+  .lg .d{font-size:10.5px;color:var(--ink2);line-height:1.55;margin-top:4px}
+  .callout{margin-top:16px;background:rgba(192,57,43,.06);border-left:2px solid var(--red);
+           padding:11px 14px;font-size:11.5px;color:var(--ink2);line-height:1.7;border-radius:0 6px 6px 0}
+  .callout b{color:var(--ink)}
+  .tech{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .tq{background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:8px;padding:11px 13px}
+  .tq .h{font-size:11.5px;font-weight:700;margin-bottom:4px}
+  .tq .b{font-family:var(--mono);font-size:9.5px;color:var(--ink3);line-height:1.6;word-break:break-all}
+
+  /* ---------- 底部补充块 ---------- */
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:20px}
+  .fl{background:rgba(255,255,255,.5);border:1px solid var(--line);border-radius:8px;padding:11px 13px;position:relative}
+  .fl .i{font-family:var(--mono);font-size:9.5px;color:var(--red);letter-spacing:.1em}
+  .fl .n{font-size:12.5px;font-weight:700;margin:3px 0 3px}
+  .fl .d{font-size:10.5px;color:var(--ink2);line-height:1.55}
+  .fl .w{position:absolute;right:11px;top:10px;font-size:9.5px;color:var(--ink3)}
+  .codebox{background:rgba(34,48,79,.055);border:1px solid var(--line);border-radius:8px;
+           padding:12px 15px;font-family:var(--mono);font-size:10px;line-height:1.8;
+           color:var(--ink2);white-space:pre;margin-top:14px;overflow:hidden}
+  .codebox b{color:var(--red);font-weight:400}
+
+  /* ---------- S5 置换填充 ---------- */
+  .fill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+  .fg{background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:9px;padding:12px 13px}
+  .fg .h{font-size:11px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+  .fg .h i{font-family:var(--mono);font-style:normal;font-size:9.5px;color:var(--ink3)}
+  .fg .d{font-size:10.5px;color:var(--ink2);line-height:1.55;margin-top:3px;min-height:32px}
+  .fg .stage2{height:132px;display:flex;align-items:center;justify-content:center;
+              border-radius:7px;margin:7px 0 6px;overflow:hidden;background:rgba(244,239,228,.7)}
+  .wg{font-family:var(--en);font-weight:700;font-size:70px;line-height:1;letter-spacing:-.03em;
+      display:inline-block}
+  /* 1 填插画：字里透出走廊 */
+  .wg-img{background:url(../../public/cards/pixel/sr.png) 50% 33% / auto 320% no-repeat;
+          -webkit-background-clip:text;background-clip:text;color:transparent;
+          -webkit-text-stroke:.7px rgba(34,48,79,.55)}
+  /* 2 填暗部：先压暗再取景，字里是"景的暗处" */
+  .wg-dark{background:linear-gradient(rgba(12,18,32,.58),rgba(12,18,32,.58)),
+                      url(../../public/cards/pixel/sr.png) 50% 40% / auto 360% no-repeat;
+           -webkit-background-clip:text;background-clip:text;color:transparent;
+           -webkit-text-stroke:.8px rgba(34,48,79,.7)}
+  /* 3 填纸纹：安全选项，等于给字换纸 */
+  .wg-paper{background:repeating-linear-gradient(0deg,rgba(34,48,79,.07) 0 1px,transparent 1px 3px),
+                       radial-gradient(120% 90% at 40% 18%,#f2ead8,#cfc2a8);
+            -webkit-background-clip:text;background-clip:text;color:transparent;
+            -webkit-text-stroke:1px rgba(34,48,79,.72)}
+  .tiny-note{font-size:10px;color:var(--ink3);margin-top:6px;line-height:1.5}
+  .codebox2{background:rgba(34,48,79,.055);border:1px solid var(--line);border-radius:8px;
+            padding:11px 14px;font-family:var(--mono);font-size:10px;line-height:1.75;
+            color:var(--ink2);white-space:pre;margin-top:12px;overflow:hidden}
+  .codebox2 b{color:var(--red);font-weight:400}
+
+  /* ---------- S6 字与背景融合 ---------- */
+  .fuse-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:6px}
+  .fz{background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:9px;padding:10px 11px}
+  .fz .h{font-size:10.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+  .fz .h i{font-family:var(--mono);font-style:normal;font-size:9px;color:var(--ink3);letter-spacing:.04em}
+  .st3{position:relative;height:176px;border-radius:7px;overflow:hidden;background:
+        radial-gradient(120% 100% at 30% 0%,#fbf7ee,#e9e1cf 70%,#ded3bd)}
+  .st3 svg{position:absolute;inset:0;width:100%;height:100%}
+  .fw{position:absolute;left:44px;top:56px;z-index:3;
+      font-family:var(--en);font-weight:700;font-size:60px;line-height:1;letter-spacing:-.02em;
+      color:#2a3a55}
+  /* ① 只填材质：字里有画的纹理，但边界是硬的 */
+  .s-fill .fw{background:url(../../public/cards/pixel/ssr.png) 46% 28% / auto 460% no-repeat;
+              -webkit-background-clip:text;background-clip:text;color:transparent;
+              -webkit-text-stroke:.5px rgba(34,48,79,.45)}
+  /* ② + 接续：字的 b 竖笔与树干对齐，字成了树的上半截 */
+  .s-join .fw{background:url(../../public/cards/pixel/ssr.png) 46% 28% / auto 460% no-repeat;
+              -webkit-background-clip:text;background-clip:text;color:transparent;
+              -webkit-text-stroke:.5px rgba(34,48,79,.45)}
+  /* ③ 挡住：前景枝叶压在字上，字退到树后面 */
+  .s-occl .fw{background:url(../../public/cards/pixel/ssr.png) 46% 28% / auto 460% no-repeat;
+              -webkit-background-clip:text;background-clip:text;color:transparent;
+              -webkit-text-stroke:.5px rgba(34,48,79,.4)}
+  /* ④ 同光 + 边界柔化：高光从左上落，和画同一个光源 */
+  .s-light .fw{background:url(../../public/cards/pixel/ssr.png) 46% 28% / auto 460% no-repeat;
+               -webkit-background-clip:text;background-clip:text;color:transparent;
+               -webkit-text-stroke:.5px rgba(34,48,79,.36);
+               filter:drop-shadow(0 0 1.2px rgba(255,255,255,.55))}
+  .s-light::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+                  background:linear-gradient(118deg,rgba(255,247,230,.32) 0%,rgba(255,247,230,0) 38%,
+                             rgba(20,28,45,.16) 100%);mix-blend-mode:soft-light}
+  .fz .d{font-size:10px;color:var(--ink2);line-height:1.5;margin-top:6px;min-height:44px}
+  .fuse-h{font-size:11px;font-weight:700;margin:16px 0 7px;color:var(--ink2)}
+</style>
+</head>
+<body>
+
+<!-- SVG 滤镜库：造字全靠这几个 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- 墨迹毛边：低频噪声把轮廓推开 -->
+  <filter id="rough" x="-12%" y="-12%" width="124%" height="124%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="5" seed="11" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <!-- 斑驳残缺：高频噪声转 alpha 蒙版，切出墨洞 -->
+  <filter id="ink" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.42" numOctaves="5" seed="5" result="t"/>
+    <feColorMatrix in="t" type="matrix"
+      values="0 0 0 0 0
+              0 0 0 0 0
+              0 0 0 0 0
+              0 0 0 -3.0 2.05" result="m"/>
+    <feComposite in="SourceGraphic" in2="m" operator="in"/>
+  </filter>
+  <!-- 拓印：粗颗粒 + 边缘碎 -->
+  <filter id="rub" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="5" seed="21" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feColorMatrix in="t" type="matrix"
+      values="0 0 0 0 0
+              0 0 0 0 0
+              0 0 0 0 0
+              0 0 0 -1.9 1.6" result="m"/>
+    <feComposite in="d" in2="m" operator="in"/>
+  </filter>
+</svg>
+
+<!-- ============ S1 ============ -->
+<section class="screen" id="s1">
+  <div class="kicker">回声纸境 · 卡面文字 · LETTERING</div>
+  <h1>字不是<em>排</em>出来的，是<em>造</em>出来的</h1>
+  <p class="sub">同一句 shelf，左边是选一个字体打出来，右边是把它当图形重新设计：<b>形状</b>拉高、<b>边缘</b>做碎、<b>色彩</b>走墨、<b>画风</b>跟插画同源。</p>
+  <div class="rule"></div>
+
+  <div class="duo">
+    <div class="pane old">
+      <div class="pane-h"><b>现在的做法</b> · 排版</div>
+      <div class="stage"><span class="s-plain">shelf</span></div>
+      <div class="pane-note">字体文件决定一切：<b>Sitka Display 600 · -0.014em</b>。<br>干净、不犯错，但和插画是两张皮。</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="pane">
+      <div class="pane-h"><b>造字</b> · 当成图形来画</div>
+      <div class="stage"><span class="s-art">shelf</span></div>
+      <div class="pane-note">竖拉 1.34、横压 .86、字距 -.055em、边缘毛边 + 朱线托底。<br>同样的字，<b>自己长出来的</b>。</div>
+    </div>
+  </div>
+
+  <div class="three">
+    <div class="t3">
+      <div class="k">01 SHAPE</div>
+      <div class="h">形状</div>
+      <div class="s1-demo"><span class="word w-tall" style="font-size:40px">shelf</span></div>
+      <div class="d">改比例、改骨架、断笔连笔。字会说话：拉长=老招牌，压扁=圆润，斜切=手写。</div>
+    </div>
+    <div class="t3">
+      <div class="k">02 COLOR</div>
+      <div class="h">色彩</div>
+      <div class="s1-demo"><span class="word w-grad" style="font-size:40px">shelf</span></div>
+      <div class="d">字不必是墨色。可以上浓下淡、可以描金、可以朱墨双色套印——字本身就是一块色。</div>
+    </div>
+    <div class="t3">
+      <div class="k">03 TEXTURE</div>
+      <div class="h">画风</div>
+      <div class="s1-demo"><span class="word w-ink" style="font-size:40px">shelf</span></div>
+      <div class="d">毛边、斑驳、颗粒、拓印。让字和插画同一种"手作"，而不是印上去的标签。</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>为什么这件事对卡牌很重要：</b>卡牌右半边全是"手绘纸片"的插画，如果底部单词还是标准字体排版，它就会像贴上去的标签。造字是让<b>文字也属于这张画</b>的最后一步。
+  </div>
+
+  <div class="pane-h" style="margin:22px 0 8px"><b>教程里的流程</b> · 我们卡面只做后三步（字本来就有，不用钢笔描）</div>
+  <div class="flow">
+    <div class="fl"><div class="i">STEP 01</div><div class="w">跳过</div>
+      <div class="n">描字</div><div class="d">把字形转成贝塞尔路径，让字变成可以随便改的图形。</div></div>
+    <div class="fl"><div class="i">STEP 02</div>
+      <div class="n">改形</div><div class="d">拉高、压扁、斜切、断笔、连笔。字从"印的"变成"写的"。</div></div>
+    <div class="fl"><div class="i">STEP 03</div>
+      <div class="n">上质</div><div class="d">叠纹理、做毛边、切斑驳。让字的边缘跟插画同一种手感。</div></div>
+    <div class="fl"><div class="i">STEP 04</div>
+      <div class="n">定色</div><div class="d">墨、金、朱、渐变。字本身成为一块颜色，不再只是"文字"。</div></div>
+  </div>
+</section>
+
+<!-- ============ S2 ============ -->
+<section class="screen" id="s2" style="display:none">
+  <div class="kicker">回声纸境 · 卡面文字 · 十个手法</div>
+  <h1>造字的十个手法，<em>全部用代码实现</em></h1>
+  <p class="sub">不用打开 PS。下面每个效果都是一条 CSS 或一个 SVG 滤镜，能直接搬到 <b>src/styles/card.css</b>。</p>
+  <div class="rule"></div>
+
+  <div class="grid4">
+    <div class="cell">
+      <div class="no">01</div><div class="nm">拉长</div>
+      <div class="dz">竖拉 1.34、横压 .86、字距收紧——老招牌的比例</div>
+      <div class="demo"><span class="word w-tall" style="font-size:34px">shelf</span></div>
+      <div class="code">scaleY(1.34) scaleX(.86)</div>
+    </div>
+    <div class="cell">
+      <div class="no">02</div><div class="nm">斜切</div>
+      <div class="dz">整体 -4°，像手写时手腕自然歪的那一下</div>
+      <div class="demo"><span class="word w-raise" style="font-size:34px">shelf</span></div>
+      <div class="code">transform:skewX(-4deg)</div>
+    </div>
+    <div class="cell">
+      <div class="no">03</div><div class="nm">空心</div>
+      <div class="dz">只剩轮廓线。灯笼字、线装书封面</div>
+      <div class="demo"><span class="word w-hollow" style="font-size:34px">shelf</span></div>
+      <div class="code">-webkit-text-stroke:1.3px var(--ink)</div>
+    </div>
+    <div class="cell">
+      <div class="no">04</div><div class="nm">双线</div>
+      <div class="dz">实心 + 下方两层错位，做出木牌厚度</div>
+      <div class="demo"><span class="word w-double" style="font-size:34px">shelf</span></div>
+      <div class="code">text-shadow:0 2px 0 rgba(...)</div>
+    </div>
+
+    <div class="cell">
+      <div class="no">05</div><div class="nm">墨迹毛边 ★</div>
+      <div class="dz">噪声把轮廓推开，边缘不再笔直——最关键的一招</div>
+      <div class="demo"><span class="word w-rough" style="font-size:34px">shelf</span></div>
+      <div class="code">filter:url(#rough)  feDisplacementMap</div>
+    </div>
+    <div class="cell">
+      <div class="no">06</div><div class="nm">斑驳残缺</div>
+      <div class="dz">噪声转 alpha 蒙版，切出墨洞，像旧印次</div>
+      <div class="demo"><span class="word w-ink" style="font-size:34px">shelf</span></div>
+      <div class="code">filter:url(#ink)  feComposite in</div>
+    </div>
+    <div class="cell">
+      <div class="no">07</div><div class="nm">渐变墨</div>
+      <div class="dz">上浓下淡，像笔尖蘸墨后的一笔</div>
+      <div class="demo"><span class="word w-grad" style="font-size:34px">shelf</span></div>
+      <div class="code">background-clip:text</div>
+    </div>
+    <div class="cell">
+      <div class="no">08</div><div class="nm">双色套印</div>
+      <div class="dz">朱层偏 1.6px 压在墨层下，旧印刷的错版</div>
+      <div class="demo"><span class="word w-misreg" data-t="shelf" style="font-size:34px">shelf</span></div>
+      <div class="code">::before + 偏移 1.6px</div>
+    </div>
+
+    <div class="cell">
+      <div class="no">09</div><div class="nm">拓印</div>
+      <div class="dz">粗颗粒 + 位移，像从碑上拓下来的</div>
+      <div class="demo"><span class="word w-rub" style="font-size:34px">shelf</span></div>
+      <div class="code">filter:url(#rub) baseFrequency .09</div>
+    </div>
+    <div class="cell">
+      <div class="no">10</div><div class="nm">描金</div>
+      <div class="dz">金边墨心，只给 R 档以上用</div>
+      <div class="demo"><span class="word w-gilt" style="font-size:34px">shelf</span></div>
+      <div class="code">-webkit-text-stroke:1.1px var(--gold)</div>
+    </div>
+    <div class="cell" style="background:rgba(34,48,79,.05)">
+      <div class="no">+</div><div class="nm">组合规则</div>
+      <div class="dz">造字不是堆满。一张卡最多用 <b>两招</b>：一改形、一改质。</div>
+      <div class="demo" style="background:transparent;flex-direction:column;gap:6px">
+        <span class="word w-tall w-rough" style="font-size:26px">好</span>
+        <span style="font-size:10px;color:var(--ink3)">形 + 质 ✓</span>
+      </div>
+      <div class="code">max 2 手法 / 一个字</div>
+    </div>
+    <div class="cell" style="background:rgba(192,57,43,.05)">
+      <div class="no">!</div><div class="nm">底线</div>
+      <div class="dz">再花也不能牺牲可读性。52px 下小写字母的<b>字碗</b>必须完整。</div>
+      <div class="demo" style="background:transparent">
+        <span class="word w-ink" style="font-size:34px;filter:url(#ink) blur(0.4px)">shelf</span>
+      </div>
+      <div class="code">✗ 过碎 → 认不出</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S3 ============ -->
+<section class="screen" id="s3" style="display:none">
+  <div class="kicker">回声纸境 · 卡面文字 · 四档</div>
+  <h1>稀有度不同，<em>字的画风</em>也不同</h1>
+  <p class="sub">不是"字更大更亮"，是<b>字的质地换了</b>：N 是排的，R 是镀的，SR 是拓的，SSR 是写的。四档一眼能分。</p>
+  <div class="rule"></div>
+
+  <div class="cardrow">
+    <div class="c r-n">
+      <div class="art"></div><div class="pod">N</div>
+      <div class="cap">
+        <div class="w">shelf</div><div class="ipa">/ʃelf/</div><div class="zh">n. 书架</div>
+        <div class="bar"></div><div class="no">0231</div>
+      </div>
+    </div>
+    <div class="c r-r">
+      <div class="art"></div><div class="pod">R</div>
+      <div class="cap">
+        <div class="w">shelf</div><div class="ipa">/ʃelf/</div><div class="zh">n. 书架</div>
+        <div class="bar"></div><div class="no">0231</div>
+      </div>
+    </div>
+    <div class="c r-sr">
+      <div class="art"></div><div class="pod">SR</div>
+      <div class="cap">
+        <div class="w">shelf</div><div class="ipa">/ʃelf/</div><div class="zh">n. 书架</div>
+        <div class="bar"></div><div class="no">0231</div>
+      </div>
+    </div>
+    <div class="c r-ssr">
+      <div class="art"></div><div class="pod">SSR</div><div class="stamp">回</div>
+      <div class="cap">
+        <div class="w">书 架</div><div class="ipa">/ʃelf/</div><div class="zh">n. shelf</div>
+        <div class="bar"></div><div class="no">0231</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="lg"><div class="t">N · 排的 <i>typeset</i></div>
+      <div class="d">标准字形，不加工。墨色 100%，字距 -0.014em。<b>规矩就是它的身份</b>。</div></div>
+    <div class="lg"><div class="t">R · 镀的 <i>gilt</i></div>
+      <div class="d">金边墨心 + 外微光。字没变形，但<b>材质变了</b>：从墨变成金属。</div></div>
+    <div class="lg"><div class="t">SR · 拓的 <i>rubbing</i></div>
+      <div class="d">毛边 + 斑驳 + 竖拉 1.12。<b>字形被手作破坏过</b>，像从旧纸上拓下来。</div></div>
+    <div class="lg"><div class="t">SSR · 写的 <i>brushed</i></div>
+      <div class="d">换中文字、加字距到 .16em、颗粒压印。<b>不再是英文排版，是题字</b>——配朱印。</div></div>
+  </div>
+
+  <div class="callout">
+    <b>关键判断：</b>四档的差别不在"效果多少"，在<b>字是谁写的</b>。N 是印刷厂排的，R 是工坊镀的，SR 是碑上拓的，SSR 是书法家题的。这个层级和卡框（单线 / 亮框 / 双层角花 / 无框全幅）是同一套逻辑。
+  </div>
+
+  <div class="pane-h" style="margin:22px 0 8px"><b>落地顺序</b> · 先做一档就能看出差别，别一次全上</div>
+  <div class="flow" style="grid-template-columns:repeat(3,1fr)">
+    <div class="fl"><div class="i">优先 1</div><div class="w">改动最小</div>
+      <div class="n">SR · 拓的</div><div class="d">只加一个 <b>filter:url(#rough)</b> + 竖拉 1.12。画和字都不用改，效果立刻能看出来。</div></div>
+    <div class="fl"><div class="i">优先 2</div><div class="w">只改色</div>
+      <div class="n">R · 镀的</div><div class="d">金描边 + 微光，不动字形也不动结构。和 R 档的亮框是同一套"金属"语言。</div></div>
+    <div class="fl"><div class="i">优先 3</div><div class="w">要换字</div>
+      <div class="n">SSR · 写的</div><div class="d">要从英文换中文字、加字距、配朱印。等前两档跑通、卡面稳定后再做。</div></div>
+  </div>
+</section>
+
+<!-- ============ S4 ============ -->
+<section class="screen" id="s4" style="display:none">
+  <div class="kicker">回声纸境 · 卡面文字 · 落地</div>
+  <h1>落到代码里：<em>一个属性</em>切换全部字画风</h1>
+  <p class="sub">和稀有度一样，DOM 不动，只切 <b>data-r</b>；造字效果写成一组工具类，卡面只引用类名。</p>
+  <div class="rule"></div>
+
+  <div class="tech">
+    <div class="tq">
+      <div class="h">① 三个 SVG 滤镜（全局一份，所有卡共用）</div>
+      <div class="b">#rough 毛边 · #ink 斑驳 · #rub 拓印<br>放在 index.html 顶部，零请求、零图片、可无限复用</div>
+    </div>
+    <div class="tq">
+      <div class="h">② 四个工具类，按 data-r 挂</div>
+      <div class="b">.w-typeset / .w-gilt / .w-rubbing / .w-brushed<br>卡片只写 &lt;span class="card-word"&gt;shelf&lt;/span&gt;</div>
+    </div>
+  </div>
+
+  <div class="cardrow" style="margin-top:22px">
+    <div class="c r-sr" style="width:300px;height:437px">
+      <div class="art" style="height:262px"></div><div class="pod">SR · 拓的</div>
+      <div class="cap" style="height:150px;padding-top:14px">
+        <div class="w" style="font-size:50px">echo</div>
+        <div class="ipa" style="font-size:11px">/ˈekəʊ/</div>
+        <div class="zh" style="font-size:12.5px">n. 回声 · 回响</div>
+        <div class="bar"></div><div class="no">0117</div>
+      </div>
+    </div>
+    <div class="c r-r" style="width:300px;height:437px">
+      <div class="art" style="height:262px"></div><div class="pod">R · 镀的</div>
+      <div class="cap" style="height:150px;padding-top:14px">
+        <div class="w" style="font-size:50px">lamp</div>
+        <div class="ipa" style="font-size:11px">/læmp/</div>
+        <div class="zh" style="font-size:12.5px">n. 台灯</div>
+        <div class="bar"></div><div class="no">0088</div>
+      </div>
+    </div>
+    <div class="c r-ssr" style="width:300px;height:437px">
+      <div class="art" style="height:262px"></div><div class="pod">SSR · 写的</div><div class="stamp" style="top:210px">回</div>
+      <div class="cap" style="height:150px;padding-top:14px">
+        <div class="w" style="font-size:40px">开 花</div>
+        <div class="ipa" style="font-size:11px">/ˈblɒsəm/</div>
+        <div class="zh" style="font-size:12.5px">n. blossom</div>
+        <div class="bar"></div><div class="no">0001</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:22px">
+    <b>实现顺序建议：</b>先把 <b>#rough 毛边</b> 接上（一张截图就能看出差别），跑通后再加 #ink 斑驳和 #rub 拓印。文字层在 <b>z-index 7</b>，位于朱印之下、边框之上——造字效果再多也不会盖住图。
+  </div>
+
+  <div class="pane-h" style="margin:20px 0 0"><b>可直接复制</b> · 放进 src/styles/card.css（全局 SVG 滤镜放 index.html）</div>
+  <div class="codebox">/* 三个滤镜：放在 index.html 顶部，全局一份 */
+&lt;svg width="0" height="0"&gt;&lt;filter id="rough"&gt;...feTurbulence + feDisplacementMap...&lt;/filter&gt;&lt;/svg&gt;
+
+/* 四档字画风：只挂类名，DOM 不变 */
+.card-word            { font-family:"Sitka Display",serif; font-weight:600; letter-spacing:-.014em }
+[data-r="n"]  .card-word { }                                              <b>/* 不动 */</b>
+[data-r="r"]  .card-word { -webkit-text-stroke:1.1px var(--gold); color:#2a2418 }
+[data-r="sr"] .card-word { filter:url(#rough); transform:scaleY(1.12); transform-origin:50% 100% }
+[data-r="ssr"].card-word { font-family:"Noto Serif SC",serif; letter-spacing:.16em; filter:url(#rub) }</div>
+</section>
+
+
+<!-- ============ S5 ============ -->
+<section class="screen" id="s5" style="display:none">
+  <div class="kicker">回声纸境 · 卡面文字 · 置换</div>
+  <h1>置换：字里<em>透出一张图</em></h1>
+  <p class="sub">前面用的毛边是<b>程序算出来的噪声</b>；这一招是拿<b>一张真实的图</b>去当字的填充——教程里「虚空幻境」的星空、以及桌游卡牌的金属/纸纹，都是这么来的。</p>
+  <div class="rule"></div>
+
+  <div class="fill-grid">
+    <div class="fg">
+      <div class="h">填插画本身 <i>risk</i></div>
+      <div class="stage2"><span class="wg wg-img">shelf</span></div>
+      <div class="d">字里透出的就是这张画的一小块（放大 3 倍取景）。能看出笔触与色阶，但<b>花、难读</b>。</div>
+    </div>
+    <div class="fg">
+      <div class="h">填插画的暗部 <i>safe</i></div>
+      <div class="stage2"><span class="wg wg-dark">shelf</span></div>
+      <div class="d">先压暗 58% 再取景。字里是<b>那片景的暗处</b>——有信息，但不抢戏。</div>
+    </div>
+    <div class="fg">
+      <div class="h">填纸纹 <i>safest</i></div>
+      <div class="stage2"><span class="wg wg-paper">shelf</span></div>
+      <div class="d">等于给字换一张纸。完全安全，适合 N/R 档——<b>不改变可读性</b>。可见度全靠描边。</div>
+    </div>
+  </div>
+
+  <div class="pane-h" style="margin:18px 0 8px"><b>原理</b> · 三步，一步都不能省</div>
+  <div class="flow" style="grid-template-columns:repeat(3,1fr);margin-top:0">
+    <div class="fl"><div class="i">STEP 01</div>
+      <div class="n">选一张图</div><div class="d">插画本身 / 插画压暗版 / 纸纹 / 星云。必须和卡面同色系。</div></div>
+    <div class="fl"><div class="i">STEP 02</div>
+      <div class="n">把它裁进字里</div><div class="d"><b>background-clip:text</b>——图只留字形范围内，其余全透明。</div></div>
+    <div class="fl"><div class="i">STEP 03</div>
+      <div class="n">补一条描边</div><div class="d">纯图片填充的边界会糊。<b>0.6–0.8px 墨线描边</b>负责把字"找回来"。</div></div>
+  </div>
+
+  <div class="codebox2">/* 置换填充：一行 background + 两行裁剪 */
+.card-word--fill {
+  background: url(cards/pixel/sr.png) 52% 36% / 300% auto no-repeat;   <b>/* 取景位置决定字里是哪一块 */</b>
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: .7px rgba(34,48,79,.55);                        <b>/* 可读性兜底，不能省 */</b>
+}</div>
+
+  <div class="callout" style="margin-top:14px">
+    <b>判据：</b>填充是「让字更像这张画」，不是「让字更花」。检验办法——<b>把填充关掉，字还认得出；把填充打开，字还得认得出。</b>两头都过才算成立。压暗 50–60% 是插画填充的甜点区；纯图不压暗只适合 SSR 全幅。
+  </div>
+</section>
+
+
+<!-- ============ S6 ============ -->
+<section class="screen" id="s6" style="display:none">
+  <div class="kicker">回声纸境 · 卡面文字 · 融合</div>
+  <h1>字不是贴在画上，是<em>长在画里</em></h1>
+  <p class="sub">把背景当材质只是第一步——字还浮在画面外。真正「衬托融合」要做四件事：<b>同源 / 接续 / 遮挡 / 同光</b>。同一棵树、同一个词 branch，逐层叠加。</p>
+  <div class="rule"></div>
+
+  <div class="fuse-grid">
+    
+    <div class="fz">
+      <div class="h">① 同源<i>fill</i></div>
+      <div class="st3 s-fill">
+        <svg viewBox="0 0 260 176" preserveAspectRatio="none">
+          <path d="M78 176 C76 160 80 150 78 142" stroke="#6b7690" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M78 154 C70 146 64 140 58 134" stroke="#8590a8" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <path d="M78 162 C86 156 92 152 100 148" stroke="#8590a8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span class="fw">branch</span>
+        
+      </div>
+      <div class="d">字里取材于这张画（雪夜那座鸟居的月光）。字有了色，但它<b>还浮在画外面</b>——边缘是硬的，光也不对。</div>
+    </div>
+    
+    <div class="fz">
+      <div class="h">② 接续<i>join</i></div>
+      <div class="st3 s-join">
+        
+      <svg viewBox="0 0 260 176" preserveAspectRatio="none">
+        <!-- 主干：顶端正好落在字的 b 底部 -->
+        <path d="M78 176 C76 150 79 132 78 112" stroke="#2e3b4e" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M78 130 C70 120 64 112 56 104" stroke="#2e3b4e" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M78 124 C86 112 94 106 104 98" stroke="#2e3b4e" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- 远处细枝 -->
+        <path d="M56 104 C50 98 46 94 40 90" stroke="#3c4a60" stroke-width="1.3" fill="none"/>
+        <path d="M104 98 C112 92 118 90 126 88" stroke="#3c4a60" stroke-width="1.2" fill="none"/>
+        
+      </svg>
+        <span class="fw">branch</span>
+        
+      </div>
+      <div class="d">让树干顶端<b>正好接到 b 的竖笔</b>。一个字变成一棵树的上半截——这是"长出来"的第一步。</div>
+    </div>
+    
+    <div class="fz">
+      <div class="h">③ 遮挡<i>occlude</i></div>
+      <div class="st3 s-occl">
+        
+      <svg viewBox="0 0 260 176" preserveAspectRatio="none">
+        <!-- 主干：顶端正好落在字的 b 底部 -->
+        <path d="M78 176 C76 150 79 132 78 112" stroke="#2e3b4e" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M78 130 C70 120 64 112 56 104" stroke="#2e3b4e" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M78 124 C86 112 94 106 104 98" stroke="#2e3b4e" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- 远处细枝 -->
+        <path d="M56 104 C50 98 46 94 40 90" stroke="#3c4a60" stroke-width="1.3" fill="none"/>
+        <path d="M104 98 C112 92 118 90 126 88" stroke="#3c4a60" stroke-width="1.2" fill="none"/>
+        <!-- 前景枝叶：压在字上 -->
+        <path d="M118 112 C148 96 178 88 230 84" stroke="#1e2a36" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+        <path d="M150 101 C158 88 168 82 180 82" stroke="#1e2a36" stroke-width="1.9" fill="none"/>
+        <ellipse cx="198" cy="89" rx="25" ry="9.5" fill="#2a3a33" transform="rotate(10 198 89)"/>
+        <ellipse cx="234" cy="84" rx="18" ry="7.5" fill="#33453b" transform="rotate(-12 234 84)"/>
+        <ellipse cx="170" cy="106" rx="17" ry="7" fill="#2a3a33" transform="rotate(26 170 106)"/>
+        <ellipse cx="136" cy="121" rx="13" ry="6" fill="#33453b" transform="rotate(-20 136 121)"/>
+        <ellipse cx="214" cy="106" rx="12" ry="5" fill="#2b3b34" transform="rotate(18 214 106)"/>
+      </svg>
+        <span class="fw">branch</span>
+        
+      </div>
+      <div class="d">前景的枝叶<b>压在字前面</b>。有前后才有纵深，字才从"贴纸"变成"在树后面"。</div>
+    </div>
+    
+    <div class="fz">
+      <div class="h">④ 同光<i>light</i></div>
+      <div class="st3 s-light">
+        
+      <svg viewBox="0 0 260 176" preserveAspectRatio="none">
+        <!-- 主干：顶端正好落在字的 b 底部 -->
+        <path d="M78 176 C76 150 79 132 78 112" stroke="#2e3b4e" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M78 130 C70 120 64 112 56 104" stroke="#2e3b4e" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M78 124 C86 112 94 106 104 98" stroke="#2e3b4e" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- 远处细枝 -->
+        <path d="M56 104 C50 98 46 94 40 90" stroke="#3c4a60" stroke-width="1.3" fill="none"/>
+        <path d="M104 98 C112 92 118 90 126 88" stroke="#3c4a60" stroke-width="1.2" fill="none"/>
+        <!-- 前景枝叶：压在字上 -->
+        <path d="M118 112 C148 96 178 88 230 84" stroke="#1e2a36" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+        <path d="M150 101 C158 88 168 82 180 82" stroke="#1e2a36" stroke-width="1.9" fill="none"/>
+        <ellipse cx="198" cy="89" rx="25" ry="9.5" fill="#2a3a33" transform="rotate(10 198 89)"/>
+        <ellipse cx="234" cy="84" rx="18" ry="7.5" fill="#33453b" transform="rotate(-12 234 84)"/>
+        <ellipse cx="170" cy="106" rx="17" ry="7" fill="#2a3a33" transform="rotate(26 170 106)"/>
+        <ellipse cx="136" cy="121" rx="13" ry="6" fill="#33453b" transform="rotate(-20 136 121)"/>
+        <ellipse cx="214" cy="106" rx="12" ry="5" fill="#2b3b34" transform="rotate(18 214 106)"/>
+      </svg>
+        <span class="fw">branch</span>
+        
+      </div>
+      <div class="d">高光从<b>左上</b>落下，与画里同一个光源；边界柔化不再硬切。四步合起来，字才真的在这幅画里。</div>
+    </div>
+  </div>
+
+  <div class="fuse-h">这四步在卡面上怎么落</div>
+  <div class="flow" style="grid-template-columns:repeat(4,1fr);margin-top:0">
+    <div class="fl"><div class="i">同源</div><div class="n">取这张卡的画</div><div class="d">不许跨卡取图。同一张卡的字和画，必须来自同一张原图。</div></div>
+    <div class="fl"><div class="i">接续</div><div class="n">笔画对准背景物</div><div class="d">字压在画上时，让某一笔<b>接到画里的线</b>（枝、屋檐、门框、铁轨）。</div></div>
+    <div class="fl"><div class="i">遮挡</div><div class="n">前景压一层</div><div class="d">从插画里抠一小块前景（叶/雪/帘/雾）盖在字上，制造纵深。</div></div>
+    <div class="fl"><div class="i">同光</div><div class="n">明暗同向</div><div class="d">画的光从哪来，字的渐变就从哪来；边界加 0.3–1px 柔化，别硬切。</div></div>
+  </div>
+
+  <div class="callout" style="margin-top:14px">
+    <b>一句话判据：</b>把字单独抠出来看——<b>它应该"少了点什么"</b>（少了树干、少了被挡的那一角）才叫融合。如果单独拿出来仍然完整漂亮，那它只是"贴上去的图"，不是长在画里的字。
+  </div>
+</section>
+
+<script>
+/* 单屏模式：#s3 或 ?view=s3 */
+(function(){
+  function jump(){
+    var q = new URLSearchParams(location.search).get('view');
+    var id = (location.hash || '').replace('#','') || q;
+    if(!id) return;
+    var el = document.getElementById(id);
+    if(!el) return;
+    document.querySelectorAll('.screen').forEach(function(s){
+      s.style.display = (s === el) ? '' : 'none';
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('load', function(){ setTimeout(jump, 50); });
+  window.addEventListener('hashchange', jump);
+})();
+</script>
+</body>
+</html>

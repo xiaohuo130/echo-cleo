@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>填词出卡 · 完整链路演示</title>
+<link rel="stylesheet" href="/card-rarity.css">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 40px 80px;
+    background: #f4efe4; color: #22304f;
+    font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    background-image: repeating-linear-gradient(0deg, rgba(20,27,46,.022) 0 1px, transparent 1px 3px);
+  }
+  h1 { margin: 0 0 6px; font-size: 24px; }
+  .sub { margin: 0 0 22px; font-size: 13px; line-height: 1.8; color: #4a5670; max-width: 960px; }
+  .sub code { padding: 1px 5px; background: rgba(34,48,79,.07); border-radius: 3px; }
+
+  .panel {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px;
+    max-width: 960px; margin-bottom: 24px; padding: 18px 20px;
+    background: #faf6ec; border: 1px solid rgba(34,48,79,.14); border-radius: 10px;
+  }
+  .panel label { display: block; font-size: 11px; letter-spacing: .1em; color: #7d879c; margin-bottom: 5px; }
+  .panel input {
+    width: 100%; padding: 8px 10px; font-size: 13px; font-family: inherit; color: #22304f;
+    background: #fff; border: 1px solid rgba(34,48,79,.2); border-radius: 6px; outline: none;
+  }
+  .panel input:focus { border-color: #b3925a; }
+  .panel .full { grid-column: 1 / -1; }
+  .panel .hint { font-size: 11px; color: #7d879c; margin-top: 4px; }
+
+  .actions { display: flex; align-items: center; gap: 16px; margin-bottom: 26px; }
+  button {
+    padding: 11px 26px; font-size: 14px; font-family: inherit; letter-spacing: .08em;
+    color: #faf6ec; background: #22304f; border: none; border-radius: 8px; cursor: pointer;
+  }
+  button:hover { background: #2f4269; }
+  button:disabled { opacity: .5; cursor: progress; }
+  #status { font-size: 12.5px; color: #4a5670; }
+  #status.err { color: #c0392b; }
+
+  .row { display: flex; gap: 26px; flex-wrap: wrap; align-items: flex-start; }
+  .cell { display: flex; flex-direction: column; gap: 9px; align-items: center; }
+  .tag { font-size: 10px; letter-spacing: .16em; color: #7d879c; }
+  .tag b { color: #22304f; font-size: 11px; }
+
+  .promptbox {
+    margin-top: 34px; max-width: 1100px; padding: 14px 16px;
+    background: #faf6ec; border: 1px solid rgba(34,48,79,.14); border-radius: 8px;
+    font-size: 11.5px; line-height: 1.8; color: #4a5670;
+    font-family: ui-monospace, Consolas, monospace;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .promptbox b { font-family: system-ui, "Microsoft YaHei", sans-serif; color: #22304f; display: block; margin-bottom: 6px; letter-spacing: .08em; }
+</style>
+</head>
+<body>
+
+<h1>填词出卡</h1>
+<p class="sub">
+  这一页跑的是完整链路：<b>词 → 拼 prompt → 调生图 API → 落到卡上套工艺</b>。
+  工艺那一步只认 <code>data-rarity</code>，所以同一张画能出四档卡；换任意生图 API，右边四张卡的结构都不用动。
+</p>
+
+<div class="panel">
+  <div class="full">
+    <label>画面主体（英文描述，会拼进画风模板——写具体的东西，不要写中文词）</label>
+    <input id="in-subject" value="a brass pocket watch lying on an open notebook">
+    <div class="hint">例：a tall wooden bookshelf filled with rows of boldly coloured books</div>
+  </div>
+  <div>
+    <label>中文名</label>
+    <input id="in-zh" value="怀表">
+  </div>
+  <div>
+    <label>英文</label>
+    <input id="in-en" value="POCKET WATCH">
+  </div>
+  <div class="full">
+    <label>词性 · 释义</label>
+    <input id="in-pos" value="名 · 可随身携带的小表">
+  </div>
+</div>
+
+<div class="actions">
+  <button id="btn">生成卡面</button>
+  <span id="status">还没生成。真调 API 一次约 20–40 秒。</span>
+</div>
+
+<div class="row" id="row"></div>
+
+<div class="promptbox" id="promptbox" style="display:none"></div>
+
+<script>
+  const RARITIES = [
+    ['N',   '无箔 · 一条细墨线'],
+    ['R',   '光在框 · 银蓝渐变 + 外发光'],
+    ['SR',  '烫金裱边 · 画上不打光'],
+    ['SSR', '无外框满幅 · 内描金线'],
+  ];
+
+  const row = document.getElementById('row');
+  row.innerHTML = RARITIES.map(([k, note]) => `
+    <div class="cell">
+      <div class="cr-card" data-rarity="${k}">
+        <div class="cr-inner">
+          <div class="cr-art"><img alt=""></div>
+          <div class="cr-meta">
+            <div class="cr-zh"></div>
+            <div class="cr-en"></div>
+            <div class="cr-pos"></div>
+          </div>
+        </div>
+      </div>
+      <div class="tag"><b>${k}</b> · ${note}</div>
+    </div>
+  `).join('');
+
+  const $ = (id) => document.getElementById(id);
+  const btn = $('btn'), status = $('status'), promptbox = $('promptbox');
+
+  function paint(src) {
+    if (src) row.querySelectorAll('.cr-art img').forEach((img) => { img.src = src; });
+    row.querySelectorAll('.cr-zh').forEach((el) => { el.textContent = $('in-zh').value; });
+    row.querySelectorAll('.cr-en').forEach((el) => { el.textContent = $('in-en').value; });
+    row.querySelectorAll('.cr-pos').forEach((el) => { el.textContent = $('in-pos').value; });
+  }
+
+  ['in-zh', 'in-en', 'in-pos'].forEach((id) => $(id).addEventListener('input', () => paint(null)));
+
+  btn.addEventListener('click', async () => {
+    const subject = $('in-subject').value.trim();
+    if (!subject) { status.textContent = '主体不能为空'; status.className = 'err'; return; }
+
+    btn.disabled = true;
+    status.className = '';
+    status.textContent = '正在调生图 API…（约 20–40 秒）';
+    const t0 = Date.now();
+
+    try {
+      const res = await fetch('/api/generate', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ subject }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+
+      paint(json.url);
+      status.textContent = `完成 · ${((Date.now() - t0) / 1000).toFixed(1)} 秒 · 图存到 ${json.url}`;
+      promptbox.style.display = '';
+      promptbox.innerHTML = '<b>这次实际发给 API 的 prompt</b>' + json.promptText.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    } catch (e) {
+      status.className = 'err';
+      status.textContent = '失败：' + e.message;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  // 支持 ?img=/out/xxx.jpg&zh=怀表&en=POCKET+WATCH&pos=… 直接带图打开（截图、发给别人看都方便）
+  const q = new URLSearchParams(location.search);
+  ['zh', 'en', 'pos'].forEach((k) => { if (q.get(k)) $('in-' + k).value = q.get(k); });
+
+  const preset = q.get('img');
+  row.querySelectorAll('.cr-art').forEach((el) => {
+    el.style.background = 'linear-gradient(160deg,#efe8d8,#f7f2e6)';
+  });
+  paint(preset || null);
+  if (preset) status.textContent = '已从 URL 参数载入一张现成的图；点「生成卡面」会真调 API 重画。';
+</script>
+
+</body>
+</html>

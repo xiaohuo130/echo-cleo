@@ -1,0 +1,31 @@
+[package]
+name = "echo-cleo"
+version = "0.1.0"
+description = "知识回响 Echo Cleo — 把每日计划、像素卡牌与英语学习连在一起的桌面工具"
+authors = ["xiaohuo130"]
+edition = "2021"
+rust-version = "1.77.2"
+
+# Tauri 2 的桌面入口：main.rs 只调用 lib.rs 的 run()，
+# 这样同一套代码以后也能编成移动端库。
+[lib]
+name = "echo_cleo_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+# 双击第二次只把已有窗口叫到前面，不再开第二个进程
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["native-tls"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

@@ -1,0 +1,4 @@
+# pnpm 设置（pnpm 11 起不再读取 package.json 的 "pnpm" 字段，构建脚本白名单在这里）
+# esbuild 需要执行安装脚本落地平台二进制；不放行会报 ERR_PNPM_IGNORED_BUILDS 并让 pnpm build 前置检查失败
+allowBuilds:
+  esbuild: true

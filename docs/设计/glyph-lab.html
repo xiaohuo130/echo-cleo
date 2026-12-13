@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>卡面字形候选 · 按视频方法重做</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e7e1d5;font-family:"Noto Sans SC","Microsoft YaHei",sans-serif}
+.wrap{width:1440px;margin:0 auto;padding:38px 48px 40px}
+.kicker{font:12px/1 ui-monospace,monospace;letter-spacing:.18em;color:#8b90a1;text-transform:uppercase}
+h1{margin:10px 0 8px;font-size:33px;letter-spacing:.02em;color:#22304f;font-weight:800}
+h1 em{font-style:normal;color:#c0392b}
+.lead{margin:0 0 24px;font-size:13.5px;line-height:1.8;color:#4b5571;max-width:1210px}
+.lead b{color:#22304f}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.row{display:grid;grid-template-columns:54px 1fr 1fr;gap:10px;align-items:center;
+     background:#fbf7ee;border:1px solid rgba(34,48,79,.12);border-radius:14px;padding:12px 14px}
+.tag{font:700 12px/1.35 ui-monospace,monospace;color:#b3925a;text-align:center}
+.cell{height:142px;border-radius:10px;display:flex;flex-direction:column;justify-content:flex-end;
+      padding:10px 12px;overflow:hidden}
+.paper{background:#f7f2e6;border:1px solid rgba(34,48,79,.10)}
+.dark{background:linear-gradient(#10192c,#1b2740);border:1px solid rgba(247,232,189,.25)}
+.w{display:block;line-height:1}
+.p{display:block;font-size:10.5px;margin-top:5px}
+.z{display:block;font-size:12.5px;margin-top:2px}
+.paper .p,.paper .z{color:#4b5571}
+.dark .p,.dark .z{color:rgba(255,248,234,.78)}
+.a{font-family:"Brush Script MT","Segoe Script",cursive;font-size:50px;color:#1a2340;
+   letter-spacing:.01em;filter:url(#rough)}
+.dark .a{color:#ffe8b4}
+.b{font-family:Georgia,"Times New Roman",serif;font-size:42px;letter-spacing:.11em;color:#22304f}
+.dark .b{color:#f3e2b8}
+.c{font-family:"French Script MT","Segoe Script",cursive;font-size:54px;color:#1a2340;
+   transform:skewX(-7deg);letter-spacing:0}
+.dark .c{color:#ffe8b4}
+.d{font-family:"Brush Script MT","Segoe Script",cursive;font-size:50px;
+   background:url(../../public/cards/pixel/sr.png) 50% -118px/246px auto no-repeat;
+   -webkit-background-clip:text;background-clip:text;color:transparent;
+   -webkit-text-stroke:.7px rgba(16,24,46,.85)}
+.dark .d{background-image:url(../../public/cards/pixel/sr.png),linear-gradient(#fff,#e6eeff);
+   background-position:50% -118px,0 0;background-size:246px auto,100% 100%;
+   background-blend-mode:screen,normal;
+   -webkit-text-stroke:.8px rgba(255,232,180,.9)}
+.foot{margin-top:20px;font-size:12.5px;line-height:1.85;color:#4b5571}
+.foot b{color:#22304f}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<filter id="rough" x="-12%" y="-12%" width="124%" height="124%">
+  <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="7" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="5.5" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+</defs></svg>
+<div class="wrap">
+ <div class="kicker">ECHO CLEO / 卡面字形 · 按《从此再无字体设计师?》的方法重做</div>
+ <h1>不是"生成字"，是<em>设计过的字</em></h1>
+ <p class="lead">视频的两个关键点：<b>① 不要直接文生图</b>（AI 写不好字，中文尤其）；<b>② 多收集优秀作品</b>。它示范的「美猴王」不是 AI 画的，是<b>笔刷起收 + 飞白 + 字间连带</b>做出来的——原话「你会发现它不是简单横平竖直」。下面按这个方法给四版，每版左右两种底：左＝N/R/SR 的白纸信息区，右＝SSR 的深色题签带。</p>
+ <div class="grid">
+  <div class="row"><div class="tag">A<br>笔刷<br>飞白</div>
+    <div class="cell paper"><span class="w a">arch</span><span class="p">/ɑːtʃ/</span><span class="z">n. 拱门</span></div>
+    <div class="cell dark"><span class="w a">arch</span><span class="p">/ɑːtʃ/</span><span class="z">n. 拱门</span></div></div>
+  <div class="row"><div class="tag">B<br>版刻<br>衬线</div>
+    <div class="cell paper"><span class="w b">arch</span><span class="p">/ɑːtʃ/</span><span class="z">n. 拱门</span></div>
+    <div class="cell dark"><span class="w b">arch</span><span class="p">/ɑːtʃ/</span><span class="z">n. 拱门</span></div></div>
+  <div class="row"><div class="tag">C<br>手写<br>花体</div>
+    <div class="cell paper"><span class="w c">arch</span><span class="p">/ɑːtʃ/</span><span class="z">n. 拱门</span></div>
+    <div class="cell dark"><span class="w c">arch</span><span class="p">/ɑːtʃ/</span><span class="z">n. 拱门</span></div></div>
+  <div class="row"><div class="tag">D<br>笔刷<br>+画面</div>
+    <div class="cell paper"><span class="w d">arch</span><span class="p">/ɑːtʃ/</span><span class="z">n. 拱门</span></div>
+    <div class="cell dark"><span class="w d">arch</span><span class="p">/ɑːtʃ/</span><span class="z">n. 拱门</span></div></div>
+ </div>
+ <p class="foot"><b>挑一个方向，我就往卡面上落。</b>我的判断：<b>A</b> 最接近视频里"写出来的字"，但笔刷体是小写花体，长单词会连成一串；<b>B</b> 最稳、可读性最高，像书脊烫印，适合作为四档统一基底再叠工艺；<b>C</b> 最"手写"，但 French Script 太纤细，缩到 34px 会糊；<b>D</b> 同时满足你前面两条（形态是笔刷、颜色取自插画），代价是画面填充后笔画边缘容易脏。</p>
+</div></body></html>
