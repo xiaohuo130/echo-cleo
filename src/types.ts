@@ -79,7 +79,7 @@ export type CardForm = {
   note?: string;
 };
 
-/** 一张知识卡（字段与 docs/接口契约.md 一致） */
+
 export type WordCard = {
   id: string;
   word: string;
@@ -137,12 +137,12 @@ export type WordCard = {
    * 抽卡弹层会显示「由今天做的『X』折出来」，让卡与当天的完成记录对得上。
    */
   fromTask?: string;
-  /**
-   * 卡面插画提示词（英文，**画面内不得出现任何文字**）。
-   *
-   * 由词卡生成器产出，只是「画什么」的文字描述；
-   * 画面质量与出图归 P2（卡牌），字段规范见 `docs/词卡生成规范.md`。
-   */
+
+
+
+
+
+
   artPrompt?: string;
   /**
    * 衍生词形变化（D32 定案五）：词表按词目统计不会单列，但考试考。

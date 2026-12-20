@@ -1,12 +1,4 @@
-/**
- * 复习提醒（本机）：设置页那个「每天 20:30 / 本机通知」到点真的响。
- *
- * 之前的坑：时间存在组件 useState 里，关掉设置就没了，也没有任何定时器 —— 纯装饰。
- * 现在：
- *  - 时间与开关存 localStorage（cleo.remind.v1），设置页改动立即落盘；
- *  - 主窗口每 20 秒检查一次，到了点就弹右下角卡片 + 响两声「叮」；
- *  - 当天已响过就不再响；「稍后」10 分钟后再来；「今天不再」写到 mutedDate。
- */
+/** 每日复习提醒。日期沿用本机时区，课程和任务的时段单独存放。 */
 export type Reminder = {
   /** 每天几点，'HH:mm' */
   at: string;
@@ -34,7 +26,7 @@ export function loadReminder(): Reminder {
     const raw = localStorage.getItem(KEY);
     if (!raw) return fallback;
     const v = JSON.parse(raw) as Partial<Reminder>;
-    const at = typeof v.at === 'string' && /^\d{2}:\d{2}$/.test(v.at) ? v.at : fallback.at;
+    const at = typeof v.at === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(v.at) ? v.at : fallback.at;
     return {
       at,
       off: v.off === true,
@@ -60,7 +52,7 @@ export function reminderDue(r: Reminder, now: Date = new Date()): boolean {
   if (r.off) return false;
   const today = ymd(now);
   if (r.mutedDate === today) return false;
-  if (r.snoozeUntil && now.getTime() < r.snoozeUntil) return false;
+  if (r.snoozeUntil) return now.getTime() >= r.snoozeUntil;
   if (r.lastFiredAt && ymd(new Date(r.lastFiredAt)) === today) return false;
   const [h, m] = r.at.split(':').map((n) => Number(n));
   if (!Number.isFinite(h) || !Number.isFinite(m)) return false;
@@ -71,12 +63,16 @@ export function reminderDue(r: Reminder, now: Date = new Date()): boolean {
 
 /** 记下这次响过的时间点 */
 export function markFired(r: Reminder, now: Date = new Date()): Reminder {
-  return { ...r, lastFiredAt: now.getTime(), snoozeUntil: undefined };
+  // 昨晚的「稍后」可以跨午夜，不能冲掉今天晚上的例行提醒。
+  const last = r.lastFiredAt;
+  const previousDay = r.snoozeUntil && last && ymd(new Date(last)) !== ymd(now);
+  const beforeRegular = now.getHours() * 60 + now.getMinutes() < Number(r.at.slice(0, 2)) * 60 + Number(r.at.slice(3));
+  return { ...r, lastFiredAt: previousDay && beforeRegular ? last : now.getTime(), snoozeUntil: undefined };
 }
 
-/** 「稍后 10 分钟」：清掉今天的已响标记，等 10 分钟再弹 */
+/** 「稍后 10 分钟」沿用原提醒日期。 */
 export function snooze(r: Reminder, minutes = 10, now: Date = new Date()): Reminder {
-  return { ...r, lastFiredAt: undefined, snoozeUntil: now.getTime() + minutes * 60_000 };
+  return { ...r, lastFiredAt: r.lastFiredAt ?? now.getTime(), snoozeUntil: now.getTime() + minutes * 60_000 };
 }
 
 /** 「今天不再提醒」 */
@@ -84,42 +80,47 @@ export function muteToday(r: Reminder, now: Date = new Date()): Reminder {
   return { ...r, mutedDate: ymd(now), lastFiredAt: now.getTime(), snoozeUntil: undefined };
 }
 
-/**
- * 两声「叮」的提示音：用 WebAudio 现场合成，不依赖任何音频文件，
- * 和「和纸墨朱印」的气质配一对木鱼似的清亮短音。
- */
-export function playChime(): void {
-  if (typeof window === 'undefined') return;
-  const Ctx =
-    window.AudioContext ||
-    (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-  if (!Ctx) return;
-  let ctx: AudioContext;
+/** 同频提示音，三次渐入、衰减。只控制应用里的提示声，不改系统音量。 */
+let ringing: AudioContext | undefined;
+
+export function stopChime() {
+  const ctx = ringing;
+  ringing = undefined;
+  if (ctx && ctx.state !== 'closed') void ctx.close().catch(() => {});
+}
+
+export function playChime(level: number): boolean {
+  if (typeof window === 'undefined' || !Number.isFinite(level) || level <= 0) return false;
+  stopChime();
   try {
-    ctx = new Ctx();
+    const ctx = new AudioContext();
+    ringing = ctx;
+    const ping = ctx.createOscillator();
+    const levelNode = ctx.createGain();
+    const gain = levelNode.gain;
+    const start = ctx.currentTime;
+    const peak = Math.min(level, 100) * 0.0036;
+    ping.frequency.value = 1450;
+    gain.setValueAtTime(0, start);
+    for (const offset of [0, 0.84, 1.68]) {
+      const t = start + offset;
+      gain.setValueAtTime(0, t);
+      gain.linearRampToValueAtTime(peak, t + 0.018);
+      gain.linearRampToValueAtTime(peak * 0.75, t + 0.19);
+      gain.exponentialRampToValueAtTime(peak * 0.09, t + 0.56);
+      gain.linearRampToValueAtTime(0, t + 0.74);
+    }
+    ping.connect(levelNode).connect(ctx.destination);
+    const end = () => { if (ringing === ctx) stopChime(); };
+    ping.onended = end;
+    ping.start(start);
+    ping.stop(start + 2.42);
+    if (ctx.state === 'suspended') void ctx.resume().catch(end);
+    // 浏览器禁止自动播放时不能在用户几分钟后第一次点击时补响。
+    window.setTimeout(end, 3600);
+    return true;
   } catch {
-    return;
+    stopChime();
+    return false;
   }
-  /* 两个音：E6 → A6，各 0.22s，带指数衰减，像一声回响 */
-  const notes: { freq: number; start: number }[] = [
-    { freq: 1318.5, start: 0 },
-    { freq: 1760, start: 0.16 },
-  ];
-  for (const n of notes) {
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.value = n.freq;
-    const t0 = ctx.currentTime + n.start;
-    gain.gain.setValueAtTime(0.0001, t0);
-    gain.gain.exponentialRampToValueAtTime(0.22, t0 + 0.01);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.4);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(t0);
-    osc.stop(t0 + 0.42);
-  }
-  window.setTimeout(() => {
-    void ctx.close();
-  }, 900);
 }

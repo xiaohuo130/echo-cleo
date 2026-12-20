@@ -1,13 +1,8 @@
 /**
  * 回声庭院 —— 主页上弹出来的小窗，窗里是一个能走动的世界。
  *
- * 按 D28 的定案做，2026-11 把独立预览里跑通的村子并了进来：
- *   · 户外两张图（庭院 / 村子）交给 TownCanvas：走位、碰撞、屋顶遮挡、门洞、NPC
- *   · 室内仍是原来的 DOM 场景（一屏看全，点热点）
- *   · 田垄面板也留在这一层：卡册读写、浇水、收获都在主工程自己的存档里
- *
- * 坐标系不再混用：canvas 世界固定 1448×1086，相机由 TownCanvas 管；
- * 这里只管小窗外壳、室内热点、田垄面板和 HUD。
+ * 庭院、村子、小屋共用 TownCanvas 管理移动、交互提示、镜头和遮挡。
+ * 小窗持有卡册、背包、田地和答题状态，地图只请求对应操作。
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CardsStore, WordCard } from '../types';
@@ -93,7 +88,8 @@ import {
   type SpeakTask,
 } from './listen';
 import { generateTraits, qualityBlurb, qualityLabel, saveTraits } from '../features/english/items';
-import { ensureItemArt, prefetchArt } from '../features/english/itemArt';
+import { prepareItemArt, useItemArtwork } from './world/itemArtwork';
+export { prepareHomeArt } from './world/frames';
 import { sellAllItems, sellItem, sellPriceOf } from '../features/english/shop';
 import TownCanvas, { readHomePos, type EntryGate, type WorldScene } from './TownCanvas';
 import {
@@ -174,7 +170,7 @@ const SCENE_CN: Record<WorldScene, string> = {
 /* 钓鱼状态机：抛竿 → 等咬钩 → 限时收竿 → 答题 → 得鱼 / 跑鱼 */
 type FishPhase = 'idle' | 'waiting' | 'bite' | 'first' | 'question' | 'result' | 'miss';
 
-/* 自主学习：范围 = 用户自己挑的复习内容（参考 Anki「自定义学习」的预设筛选） */
+
 type RevRange = 'all' | 'young' | 'ripe' | 'overdue' | 'soon' | 'wrong';
 const REV_RANGES: { key: RevRange; label: string }[] = [
   { key: 'all', label: '全部卡' },
@@ -305,43 +301,7 @@ export default function HomeWindow({ onClose, onGardenChange, onSleep }: Props) 
   const [bagHoverId, setBagHoverId] = useState<string | null>(null);
   /* 正在让 AI 写词条的道具 id：同一件不重复请求 */
   const [traitBusy, setTraitBusy] = useState<string[]>([]);
-  /* 道具图画失败的原因（按道具 id）：有值就说明这件道具还停在占位图标上 */
-  const [artFail, setArtFail] = useState<Record<string, string>>({});
-  /* 正在让 AI 现画道具图的道具 id（串行，一次一件） */
-  const [artBusy, setArtBusy] = useState<string[]>([]);
-  /* 画失败的道具 id：内存里记住，避免每次重渲染都重试刷接口 */
-  const [artFailed, setArtFailed] = useState<string[]>([]);
-
-  /**
-   * 道具图 = 收获后按「这张卡自己的词」现画（不是预制图库）。
-   * 串行画：一次只画一件，避免并发把生图接口打爆；失败记下来不再自动重试。
-   */
-  useEffect(() => {
-    if (artBusy.length > 0) return;
-    const next = items.items.find((it) => !it.art && !artFailed.includes(it.id));
-    if (!next) return;
-    setArtBusy([next.id]);
-    void (async () => {
-      const res = await ensureItemArt(next);
-      setItems(loadItems());
-      if (!res.ok && !res.skipped) setArtFailed((prev) => [...prev, next.id]);
-      setArtBusy([]);
-    })();
-  }, [items, artBusy, artFailed]);
-
-  /* 背包面板只读：看品质与词条，卖出仍回商店 */
-  /** 学习面板开着时，背包这类会盖住题目的面板一律不响应 */
-  function learnStayBlocked() {
-    return Boolean(learnItem);
-  }
-
-  function openBag() {
-    /* 正在做学习题时不开背包：它会盖在题目上，挡着作答 */
-    if (learnItem) return;
-    setBagOpen(true);
-    setGardenOpen(false);
-    setShopOpen(false);
-  }
+  const { redrawArt, artFailure } = useItemArtwork(items, storage, bagHoverId, setItems, setStorage);
 
   /* 把还没有词条的道具交给 AI 补一次（逐件，失败留空、下次进背包再试） */
   function fillMissingTraits(list: GardenItem[]) {
@@ -361,39 +321,6 @@ export default function HomeWindow({ onClose, onGardenChange, onSleep }: Props) 
         setTraitBusy((prev) => prev.filter((id) => !pending.some((it) => it.id === id)));
       }
     })();
-  }
-
-  /* 对没有 AI 图的道具逐件补图：道具图必须是「这个词画出来的那件东西」 */
-  function fillMissingArt(list: GardenItem[]) {
-    const pending = list.filter((it) => !it.art && !artFail[it.id]);
-    if (pending.length === 0) return;
-    void (async () => {
-      let changed = false;
-      const nextFail = { ...artFail };
-      for (const it of pending) {
-        const res = await ensureItemArt(it);
-        if (res.ok) {
-          changed = true;
-          delete nextFail[it.id];
-        } else {
-          nextFail[it.id] = res.error ?? '未知错误';
-        }
-      }
-      setArtFail(nextFail);
-      if (changed) setItems(loadItems());
-    })();
-  }
-
-  /* 手动重画一件道具的图（用在详情区的「重画」按钮上） */
-  async function redrawArt(item: GardenItem) {
-    const res = await ensureItemArt(item);
-    setItems(loadItems());
-    setArtFail((prev) => {
-      const next = { ...prev };
-      if (res.ok) delete next[item.id];
-      else next[item.id] = res.error ?? '未知错误';
-      return next;
-    });
   }
 
   /* 对已有词条的道具重新题一次（旧词条可能太泛，或想换一组） */
@@ -425,28 +352,10 @@ export default function HomeWindow({ onClose, onGardenChange, onSleep }: Props) 
     setBagOpen(true);
   }, []);
 
-  /* 键盘 B 开关背包：输入框里不抢键，开面板时也用 B 关 */
-  useEffect(() => {
-    function onKey(event: KeyboardEvent) {
-      if (event.metaKey || event.ctrlKey || event.altKey) return;
-      const target = event.target as HTMLElement | null;
-      const tag = target?.tagName?.toLowerCase();
-      if (tag === 'input' || tag === 'textarea' || target?.isContentEditable) return;
-      if (event.key !== 'b' && event.key !== 'B') return;
-      /* 学习面板开着时不响应 B：否则背包会盖在题上 */
-      if (learnStayBlocked()) return;
-      event.preventDefault();
-      setBagOpen((open) => !open);
-    }
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
-
-  /* 背包打开后，给还没有题词 / 还没有图的道具补一次（新道具进包时也会再跑） */
+  /* 背包打开后，给还没有题词的道具补一次（新道具进包时也会再跑） */
   useEffect(() => {
     if (!bagOpen) return;
     fillMissingTraits(items.items);
-    fillMissingArt(items.items);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bagOpen, items.items.length]);
 
@@ -624,9 +533,9 @@ export default function HomeWindow({ onClose, onGardenChange, onSleep }: Props) 
         ? all.filter((card) => revPicked.includes(card.id))
         : all;
     return base.filter((card) => {
-      /* 2026-11-28 修：复习只收「学过的词」。
-         从没浇过水、也没学过的卡（刚抽到、还没种下的）不该出现在复习里，
-         否则「只有几张卡、一次没学」也能点复习。 */
+
+
+
       if ((card.waterCount ?? 0) <= 0 && (card.learnCount ?? 0) <= 0) return false;
       if (!inTags(card)) return false;
       if (revRange === 'all') return true;
@@ -770,8 +679,10 @@ export default function HomeWindow({ onClose, onGardenChange, onSleep }: Props) 
   const today = localDay();
   const inField = useMemo(() => gardenCards(garden), [garden]);
   const seedable = useMemo(() => seedableCards(garden), [garden]);
-  /* 3×3 田垄：长度固定 9，空格子是 null */
+  // 25 个固定位置与同时种植上限独立。只在卡片变化时更新图层。
   const fieldSlots = useMemo(() => gardenSlots(garden), [garden]);
+  const farmStages = useMemo(() => fieldSlots.map(card => card?.stage ?? null), [fieldSlots]);
+  const farmWatered = useMemo(() => fieldSlots.map(card => card ? !canWaterCardToday(card, today) : false), [fieldSlots, today]);
   const focusCard =
     gardenSlot === null ? null : fieldSlots[gardenSlot] ?? null;
 
@@ -790,7 +701,6 @@ export default function HomeWindow({ onClose, onGardenChange, onSleep }: Props) 
   const [entry, setEntry] = useState<EntryGate>(() =>
     bootParam('from') === 'west' ? 'west' : 'home',
   );
-  const [fromRoom, setFromRoom] = useState(false); // 从室内出来：门先全开、再自动关
   const [off, setOff] = useState({ x: 0, y: 0 }); // 窗口拖动偏移
 
   const winDrag = useRef<{ dx: number; dy: number } | null>(null);
@@ -812,7 +722,7 @@ export default function HomeWindow({ onClose, onGardenChange, onSleep }: Props) 
 
   // ---- 窗口拖动 ----
   function barDown(e: React.PointerEvent<HTMLDivElement>) {
-    if ((e.target as HTMLElement).closest('.win-acts')) return;
+    if ((e.target as HTMLElement).closest('.win-acts, button')) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     winDrag.current = { dx: e.clientX - off.x, dy: e.clientY - off.y };
   }
@@ -826,7 +736,6 @@ export default function HomeWindow({ onClose, onGardenChange, onSleep }: Props) 
 
   /** 田垄：浇水 / 收获。写库后同步本地状态，并让首页的卡册跟着刷新 */
   function applyGarden(res: ReturnType<typeof waterOne>) {
-    const before = new Set(items.items.map((one) => one.id));
     setGarden(res.cards);
     /* 卡册 state 也要跟着刷：种下写的是磁盘，本地 cards 若停在种前，
        答题时拿它当基底回写会把 plantedAt/slot 抹掉，田里的作物就消失了。 */
@@ -834,21 +743,7 @@ export default function HomeWindow({ onClose, onGardenChange, onSleep }: Props) 
     setItems(res.items);
     setGardenNote(res.message);
     if (res.ok) onGardenChange?.();
-    /* 收货这一刻就把道具图画出来：先命中种下/提竿时预热好的缓存，没有才现画。
-       失败不静默——把原因写进田垄提示，玩家能看见「为什么没图」。 */
-    const added = res.ok ? res.items.items.filter((one) => !before.has(one.id)) : [];
-    if (added.length === 0) return;
-    void (async () => {
-      const failed: string[] = [];
-      for (const one of added) {
-        const out = await ensureItemArt(one);
-        if (!out.ok) failed.push(`${one.word}：${out.error ?? '没拿到图'}`);
-      }
-      setItems(loadItems());
-      if (failed.length > 0) {
-        setGardenNote(`${res.message} ｜ 图没画出来 —— ${failed.join('；')}`);
-      }
-    })();
+    // 插画统一由 useItemArtwork 接手，得到一张就更新一张。
   }
 
   /* ── 交互学习 → 连锁复习（D48） ──
@@ -884,8 +779,8 @@ export default function HomeWindow({ onClose, onGardenChange, onSleep }: Props) 
      会话词序存在 ref 里（不触发重渲染），答题进度用 state 给面板显示。 */
   const [libPlan, setLibPlan] = useState<LibPlan>(() => loadLibPlan());
   const [libOn, setLibOn] = useState(false);
-  /* 书桌复习：也走「一题接一题」的题型循环（和图书馆同一套题面/判定），
-     不再只是翻面看释义 → 自评。 */
+
+
   const [revQuizOn, setRevQuizOn] = useState(false);
   const [revQuizStat, setRevQuizStat] = useState({ right: 0, total: 0 });
   const [revQuizResult, setRevQuizResult] = useState('');
@@ -918,7 +813,7 @@ export default function HomeWindow({ onClose, onGardenChange, onSleep }: Props) 
     return () => window.clearInterval(timer);
   }, [libOn, libPlan.mode]);
   const [learnRight, setLearnRight] = useState(false);
-  /* 正在读音的词：让所有 ▶ 按钮在播放期间有可见变化 */
+
   const [saying, setSaying] = useState<string | null>(null);
   /** 强制复习的紧跟计时器：答完当前题后，把到期的词紧接着排上 */
   const learnTimer = useRef<number | null>(null);
@@ -1120,9 +1015,9 @@ async function speak(word: string) {
     const next = enqueue(queue, info, source, now);
     setQueue(next);
     saveQueue(next);
-    /* 2026-11-28 修：用户刚点的那个词**必须就是这一题**。
-       以前在「这个词已经学过（step>0）」时会改用队列里别的到期词，
-       于是「种下 wipe」会跳出另一个词，答完又被判成复习、关不掉。 */
+
+
+
     const mine = findItem(next, info.word);
     if (mine) openQuestion(mine);
   }
@@ -1378,9 +1273,9 @@ async function speak(word: string) {
     else advanceLibrary(next);
   }
 
-  /** 从本轮词池里随机挑一个词出题。
-      词池是固定的：这一轮抽到哪几个词，整轮就只出现这几个词，并且每个词都会反复出现很多次。
-      练到熟练的词**不移出词池**，直到本轮全部熟练才一起结束。 */
+
+
+
   function pickLibNext(latest: QueueItem[]): QueueItem | null {
     const pool = libWords.current.slice();
     if (pool.length === 0) return null;
@@ -1577,7 +1472,6 @@ async function speak(word: string) {
   const enterRoom = useCallback(() => {
     setInside(true);
     setEntry('home');
-    setFromRoom(false);
   }, []);
 
   /** 室内走到门口按 E：回庭院（不做开门动画，门就是底图上那扇） */
@@ -1614,14 +1508,7 @@ async function speak(word: string) {
     flash(next === 'village' ? '走到村子了' : '回到庭院');
   }, [flash]);
 
-  const openFarm = useCallback(() => {
-    setGardenOpen(true);
-    setGardenNote('');
-  }, []);
-
-  /** 地图上站在某一格上按 E（设计稿的 nearestPlot 口径）：
-      有作物就地浇水/收获；空地只弹「这一格种什么」的选卡器，
-      不弹 3×3 田垄总览（总览另有入口：走到田垄按 E / openFarm）。 */
+  /** 在选中的田格播种、浇水或收获，学习流程与卡片状态由这里维护。 */
   function farmAction(slot: number) {
     const card = fieldSlots[slot] ?? null;
     if (!card) {
@@ -1698,7 +1585,7 @@ async function speak(word: string) {
   const [speakHeard, setSpeakHeard] = useState('');
   const [speakScore, setSpeakScore] = useState<SpeakScore | null>(null);
   const [speakListening, setSpeakListening] = useState(false);
-  /* 录音状态：红点 + 计时 + 用户可提前点「完成录音」收尾 */
+
   const speakStopRef = useRef<(() => void) | null>(null);
   const speakTickRef = useRef<number | null>(null);
   const speakHeardRef = useRef('');
@@ -1928,7 +1815,7 @@ async function speak(word: string) {
     }
   }
 
-  /** 用户读完了就点这里：立刻收尾，不等识别器自己判断「说完了」 */
+
   function speakFinish() {
     const stop = speakStopRef.current;
     speakStopRef.current = null;
@@ -2100,6 +1987,25 @@ async function speak(word: string) {
   const [fishFirst, setFishFirst] = useState<FishQuestion['species'] | null>(null);
   const [fishGot, setFishGot] = useState<FishCatch | null>(null);
   const [fishNote, setFishNote] = useState('');
+  const canOpenBag = !learnItem && panel === 'none' && pickSlot === null && !gardenOpen && !shopOpen &&
+    fishPhase !== 'waiting' && fishPhase !== 'bite';
+  const openBag = useCallback(() => {
+    if (canOpenBag) setBagOpen(open => !open);
+  }, [canOpenBag]);
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (event.metaKey || event.ctrlKey || event.altKey || event.isComposing || event.repeat ||
+          event.defaultPrevented || event.key.toLowerCase() !== 'b') return;
+      const target = event.target;
+      if (target instanceof HTMLElement &&
+          (target.matches('input,textarea,select,[role="textbox"]') || target.isContentEditable)) return;
+      event.preventDefault();
+      openBag();
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [openBag]);
+
   /* 出题走自适应题库：玩家不选标签，系统按答题表现自动调目标库/辅助库比例 */
   const fishTimer = useRef<number | null>(null);
 
@@ -2132,9 +2038,10 @@ async function speak(word: string) {
       fishTimer.current = window.setTimeout(() => {
         setFishPhase('miss');
         setFishNote('鱼跑了 —— 咬钩之后要赶紧收竿');
+        flash('鱼跑了，下次咬钩时按 E 收竿');
       }, 2500);
     }, rollBiteDelay(Math.random, false));
-  }, [stopFishTimer]);
+  }, [stopFishTimer, flash]);
 
   /** 收竿：咬钩时收 → 出题；没咬钩就收 → 空竿 */
   const reelIn = useCallback(() => {
@@ -2142,12 +2049,13 @@ async function speak(word: string) {
       stopFishTimer();
       setFishPhase('miss');
       setFishNote('空竿 —— 还没咬钩，再等等');
+      flash('空竿了，等浮标下沉再收竿');
       return;
     }
     stopFishTimer();
     const q = buildQuestion(cards, Math.random);
     /* 提竿这一刻鱼种和档位都定了：道具图按鱼种画（鲑鱼就是鲑鱼），收货时直接出图 */
-    void prefetchArt(q.species.en, q.rarity);
+    prepareItemArt(q.species.en, q.rarity);
     /* 第一次见这个词：先认一遍，不出选择题（和种下/浇水的规矩一致） */
     const known = findItem(queue, q.species.en);
     if (!known || known.step === 0) {
@@ -2160,7 +2068,7 @@ async function speak(word: string) {
     setFishQ(q);
     setFishPhase('question');
     setPanel('fishing');
-  }, [cards, fishPhase, queue, stopFishTimer]);
+  }, [cards, fishPhase, queue, stopFishTimer, flash]);
 
   /** 栈桥按 E：就地抛竿 —— 鱼线和浮标画在画布水面上，只有答题才开面板 */
   const openFish = useCallback(() => {
@@ -2204,8 +2112,6 @@ async function speak(word: string) {
         const nextBag: ItemsStore = { ...bagNow, items: [...bagNow.items, item] };
         saveItems(nextBag);
         setItems(nextBag);
-        /* 图不等下一位：入袋就按这个词现画一张（缓存里已在提竿时预先画过则直接命中） */
-        void ensureItemArt(item);
         setFishNote(`钓到「${sp.en}」${sp.zh}，道具放进背包了（${nextBag.items.length}/${capacity}）`);
       } else {
         setFishNote(`钓到「${sp.en}」${sp.zh}，但背包满了（${capacity} 格），先卖掉几件道具`);
@@ -2389,7 +2295,7 @@ async function speak(word: string) {
                     applyGarden(res);
                     setPickSlot(null);
                     /* 种子下地这一刻词与稀有度都定了：后台先把将来要收的那件画好 */
-                    void prefetchArt(card.word, card.rarity);
+                    prepareItemArt(card.word, card.rarity);
                     /* 种下只落地，不出题：学习统一放在「浇水」那一刻（D64） */
                     if (res.ok) {
                       setGardenNote(`已把「${card.word}」种在第 ${slot + 1} 格 —— 浇水时会先认这个词`);
@@ -2994,6 +2900,21 @@ async function speak(word: string) {
           <span className="win-dots" aria-hidden="true"><i /><i /><i /></span>
           <span className="win-title">回声庭院 <em>英语角 · 世界</em></span>
           <span className="win-tag">{inside ? '小屋 · 室内' : SCENE_CN[world]}</span>
+          <div className="town-stats">
+            <span title="可用墨点">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2Q5 11 5 15a7 7 0 1 0 14 0Q19 11 12 2ZM9 15q0 3 3 3"/></svg>
+              墨点 <b>{inkOf(items)}</b>
+            </span>
+            <span title="已种下的词卡和同时种植上限">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9C6 13 3 10 3 5c6 0 9 3 9 7Zm0 2c0-7 4-11 10-11 0 7-5 11-10 11ZM5 21h14"/></svg>
+              农田 <b>{inField.length}/{fieldEdge * fieldEdge}</b>
+            </span>
+            <button className="hud-bag" type="button" onClick={openBag} disabled={!canOpenBag}
+              aria-expanded={bagOpen} aria-label={bagOpen ? '关闭背包' : '打开背包'} title="背包 (B)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0M5 21a2 2 0 0 1-2-2l1-9a6 6 0 0 1 6-5h4a6 6 0 0 1 6 5l1 9a2 2 0 0 1-2 2ZM7 18v-4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v4M8 9h8"/></svg>
+              背包 <b>{items.items.length}/{bagCapacity(bag.level)}</b><kbd>B</kbd>
+            </button>
+          </div>
           <span className="win-acts">
             <button className="win-x" type="button" onClick={onClose} title="关闭小窗" aria-label="关闭小窗">×</button>
           </span>
@@ -3003,26 +2924,24 @@ async function speak(word: string) {
           <TownCanvas
             scene={inside ? 'room' : world}
             from={entry}
-            doorOpenOnMount={fromRoom}
             onEnterRoom={enterRoom}
             onLeaveRoom={leaveRoom}
             onRoomAction={roomAction}
             onFish={openFish}
             fishPhase={panel === 'none' && (fishPhase === 'waiting' || fishPhase === 'bite') ? fishPhase : 'idle'}
             onReel={reelIn}
-            onOpenFarm={openFarm}
             onOpenShop={openShop}
             onOpenLibrary={openLibrary}
             onOpenStorage={openStorage}
-          onOpenCarpenter={openCarpenter}
-          onOpenPress={openPress}
-          onOpenListen={openListen}
+            onOpenCarpenter={openCarpenter}
+            onOpenPress={openPress}
+            onOpenListen={openListen}
             onFarmAction={farmAction}
-            farmStages={fieldSlots.map((card) => card?.stage ?? null)}
-            farmWatered={fieldSlots.map((card) => (card ? !canWaterCardToday(card) : false))}
+            farmStages={farmStages}
+            farmWatered={farmWatered}
             onTravel={travel}
             onNotice={flash}
-            frozen={panel !== 'none' || Boolean(learnItem) || bagOpen}
+            frozen={panel !== 'none' || Boolean(learnItem) || bagOpen || shopOpen || gardenOpen || pickSlot !== null}
           />
 
           {bagOpen && (
@@ -3092,9 +3011,9 @@ async function speak(word: string) {
                               <p className="bag-detail-blurb">{qualityBlurb(hit.quality)}</p>
                               {!hit.art ? (
                                 <p className="bag-item-traits">
-                                  {artFail[hit.id] ? (
+                                  {artFailure(hit) ? (
                                     <>
-                                      图没画出来（{artFail[hit.id]}）{' '}
+                                      图没画出来（{artFailure(hit)}）{' '}
                                       <button
                                         className="bag-retrait"
                                         type="button"
@@ -4544,24 +4463,16 @@ async function speak(word: string) {
             </div>
           )}
 
-          <div className="home-hud">
-            <div className="hud-line"><span>墨点</span><b>{inkOf(items)}</b></div>
-            <div className="hud-line"><span>农田</span><b>{inField.length} / {fieldEdge * fieldEdge}</b></div>
-            <button className="hud-bag" type="button" onClick={openBag} aria-label="打开背包">
-              <span>背包 · B</span>
-              <b>{items.items.length}/{bagCapacity(bag.level)}</b>
-            </button>
-          </div>
-          {toast && !inside && <div className="home-toast">{toast}</div>}
+          {toast && <div className="home-toast show" role="status">{toast}</div>}
         </div>
 
         <div className="win-foot">
           <span className="foot-dot" />
-          {inside && <><span>走到门口按 E 出屋</span><i /></>}
-          <span><b>E</b> 交互</span><i />
-          <span>拖动标题栏可挪窗</span>
+          <span><b>WASD</b> 或方向键移动</span><i />
+          <span><b>Shift</b> 快走</span><i />
+          <span><b>E</b> 互动</span>
           <span className="foot-right">
-            {inside ? '推门进来那一刻，灯还是亮的' : world === 'village' ? '村子里没有传送点 —— 沿西路走回家' : '庭院里没有传送点 —— 每一处都要自己走'}
+            {inside ? '书桌复习，书架看卡册，门垫处出屋' : world === 'village' ? '沿广场左边的小路回家' : '沿池塘下方的小路往右进村'}
           </span>
         </div>
       </div>

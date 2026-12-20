@@ -1,0 +1,41 @@
+name: 报告程序问题
+description: 安装失败、提醒没响、角色走不动，或者其他可以重复遇到的问题。
+title: "【问题】"
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **这是公开的反馈。** 请用虚构的任务或课程名重现。不要上传真实课表、密钥、完整日志、对话或带账号的截图。
+        如果怀疑密钥泄露，请先在服务商处撤销它，不要把它发到这里。
+  - type: input
+    id: version
+    attributes:
+      label: 你用的是哪个版本？
+      description: 不知道版本号也可以留空。
+      placeholder: Windows 11，Echo Cleo 0.2.3
+  - type: dropdown
+    id: area
+    attributes:
+      label: 在哪里遇到的？
+      options:
+        - 下载、安装或首次启动
+        - 文字或生图连接
+        - 手账、课表或提醒
+        - 桌宠或托盘
+        - 种田、钓鱼或地图移动
+        - 词卡或英语练习
+        - 其他
+  - type: textarea
+    id: happened
+    attributes:
+      label: 做了什么，后来发生了什么？
+      description: 只记得最后一步也没关系。
+      placeholder: 在小院里走到栈桥，按下 E，画面没有变化。重新进入后也一样。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 你原本希望看到什么？
+      placeholder: 看到可莉欧抛出鱼竿。

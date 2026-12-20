@@ -1,27 +1,27 @@
-/**
- * 交互学习 → 连锁复习队列（D48，2026-11-27 用户定）。
- *
- * 口径：
- *   · 任何一次**交互学习**（种下 / 浇水 / 钓鱼）产生的词，都要进这个队列；
- *   · 进队之后不会自己消失——每次再进田里浇水、或再钓鱼，先把到期的旧账还掉，
- *     这才叫「后续必定连锁」；
- *   · 题型由易到难逐级升：认词义 → 选中文 → 选英文 → 拼单词 → 填空；
- *   · 答对升一档、间隔拉长；答错降一档、10 分钟后再来（这条和 srs 的 RETRY_MINUTES 一致）。
- *
- * 只碰 localStorage，不碰 React；卡册的 learnCount / wrongCount 由调用方写回。
- */
+
+
+
+
+
+
+
+
+
+
+
+
 import type { FishCatch } from './fishing';
 import { expandZh } from './synonyms';
 import type { WordCard } from '../types';
 
-/**
- * 题型池（对齐 docs/接口契约.md 的 QuizType，2026-10-25 用户认可）：
- *   L1 再认      meaning（认词义，固定首题）/ en2cn-choice / cn2en-choice
- *   L2 线索回忆  en2cn-recall（看英回忆中文，给首字母）/ cn2en-hint（给中文写英文，给首字母+字母数）
- *   L3 产出      spell（字母块拼）/ dictation（听音写词）
- *   L4 应用      cloze（例句填空）/ make-sentence（造句，本地校验）
- * 文档里的 listen-write 与 dictation 是同一件事（听音写词），这里合并成一个。
- */
+
+
+
+
+
+
+
+
 export type ReviewKind =
   | 'meaning'
   | 'en2cn-choice'
@@ -89,9 +89,9 @@ export type QueueItem = {
 const KEY = 'cleo.reviewqueue.v1';
 /** 队列上限：超出按「最早到期在前」截断，免得 localStorage 无限长 */
 const MAX_ITEMS = 240;
-/** 答对后的间隔一律**按天**排：1 天 → 3 天 → 7 天 → 15 天 → 30 天 → 60 天 → 90 天。
- *  「1」= 一天后（第二天）才到期，不再有 10 分钟 / 6 小时这种当天就拉回复习的档位 ——
- *  今天的词今天学完，第二天才该被当成「到期旧账」强制还（2026-11-28 用户口径）。 */
+
+
+
 const DAY_MS = 24 * 60 * 60 * 1000;
 const GAP_MS = [
   DAY_MS,
@@ -298,15 +298,15 @@ export function sortQueue(items: QueueItem[]): QueueItem[] {
   return [...items].sort((a, b) => a.dueAt - b.dueAt || a.word.localeCompare(b.word));
 }
 
-/**
- * 当前该先作答的那一项（到期的里最早的一个）；没有就 null。
- *
- * 2026-11-28 修：只有 **step > 0（真正答过至少一次）** 的项才算「到期旧账」。
- * step 0 是「刚种下 / 刚浇水、还没答过」的新词——它由那一次种下/浇水当场出题，
- * 不能在这里被当成到期复习。以前的写法把 dueAt <= now 的都算到期，于是：
- *   · 只抽到卡、一次都没学过，复习入口也会冒题；
- *   · 种下后若没答就关掉，它会一直挂着，把面板锁在「到期词还完才能走」。
- */
+
+
+
+
+
+
+
+
+
 export function pickDue(items: QueueItem[], now: number = Date.now()): QueueItem | null {
   let best: QueueItem | null = null;
   for (const one of items) {

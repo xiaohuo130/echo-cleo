@@ -1,16 +1,16 @@
-/**
- * 图书馆 · 学习（D57，2026-11-27 用户定）
- *
- * 口径：
- *   · 图书馆是「学习单词」的入口：走到图书管理员跟前按 E 打开；
- *   · 这里可以重新选学习范围（高中 / 四级 / 六级 / 考研 / 雅思 / 词组）；
- *   · 两种学法，二选一：
- *       按数量 = 学完 N 个词就结束（这个时候不设时间）；
- *       按时间 = 学满 N 分钟就结束（能学多少学多少，题型混着出）；
- *   · 复习不单列：到期旧词优先混进来，和新词一起统称「学习」。
- *
- * 只碰 localStorage 与词库，不碰 React。
- */
+
+
+
+
+
+
+
+
+
+
+
+
+
 import { BANKS, bankWords, loadBankKey, saveBankKey, type BankKey, type BankWord } from './wordBanks';
 
 export type LibMode = 'count' | 'time';
@@ -27,19 +27,19 @@ export type LibPlan = {
 };
 
 export const LIB_COUNTS = [5, 10, 15, 20, 30] as const;
-/** 按数量的自定义范围 */
+
 export const LIB_COUNT_MIN = 1;
 export const LIB_COUNT_MAX = 100;
-/**
- * 「熟练」口径：同一个词累计答对 3 次才算熟练；
- * 按数量模式要这 N 个词全部熟练才结算，没熟练的就继续重出。
- */
+
+
+
+
 export const LIB_MASTER_NEED = 3;
 /** 快捷时长只留几个常用的，其余在面板里自己填（1–180 分钟） */
 export const LIB_MINUTES = [5, 10, 20] as const;
 export const LIB_MINUTES_MIN = 1;
 export const LIB_MINUTES_MAX = 180;
-/** 范围选项 = 各考试词库；词组不单列，按比例混进每一档 */
+
 export const LIB_SCOPES = BANKS.filter((bank) => bank.key !== 'phrase');
 
 const KEY = 'cleo.library.plan.v1';

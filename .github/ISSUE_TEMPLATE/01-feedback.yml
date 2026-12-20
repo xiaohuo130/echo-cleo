@@ -1,0 +1,23 @@
+name: 说说使用感受
+description: 喜欢的细节、看不懂的地方，或是第一次用时遇到的困惑，都可以写在这里。
+title: "【体验】"
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢你愿意试试 Echo。标题写一句最想说的话，中间的例子可以换成你自己的。
+        **这里会公开显示。请勿粘贴密钥、真实课表、个人资料、聊天记录或原始日志。**
+  - type: textarea
+    id: experience
+    attributes:
+      label: 哪一刻让你特别喜欢，或者有点困惑？
+      description: 还没装上也可以说。不用懂代码，一句话就行。
+      placeholder: 我在手账里记好了三件事，做完后找了一会儿才知道去哪里抽词卡。
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: 如果能改一个地方，你会怎么改？
+      placeholder: 希望做完第三件事时，可莉欧能指一下抽卡的位置。

@@ -1,12 +1,12 @@
-/**
- * 抽卡与卡册存储。
- *
- * 规则（docs/接口契约.md + 决策记录）：
- * - 每完成 3 件今日任务得 1 次抽卡；每天最多 3 次；
- * - 先按稀有度权重掷档（N 60 / R 28 / SR 10 / SSR 2），再从该档里优先抽「还没拥有」的词；
- * - 全档都拥有了就允许重复（重复卡是新的实例，stage 从 seed 重新养）；
- * - 卡落入 `cleo.cards.v1`（CardsStore），卡片数据只从这里读写。
- */
+
+
+
+
+
+
+
+
+
 import type { CardsStore, Rarity, WordCard } from '../types';
 import { CARD_POOL, artForWord, tagsForWord } from '../data/cardPool';
 import { pickLevelWordExcluding } from '../app/level';
@@ -14,8 +14,8 @@ import type { BankWord } from '../app/wordBanks';
 import { readStore, writeStore, STORE_KEYS } from './storage';
 
 export const DRAW_EVERY = 3;
-/** 每日抽卡次数上限已取消（2026-11-20 用户确认）：只保留「每完成 3 件得 1 次」。
- *  保留这个名字是为了不打断现有调用方的 `x >= MAX_DRAWS_PER_DAY` 判断（恒为 false）。 */
+
+
 export const MAX_DRAWS_PER_DAY = Number.POSITIVE_INFINITY;
 
 /** 没有专属插画的词，回退到按稀有度共用的底图（卡面 onError 也用它兜底） */

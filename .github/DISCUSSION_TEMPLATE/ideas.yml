@@ -1,0 +1,18 @@
+title: "【我想试试】"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这是公开的许愿池。请用虚构的例子，不要放真实课表、联系方式、密钥或私人对话。
+  - type: textarea
+    id: idea
+    attributes:
+      label: 如果可莉欧明天学会一件新事情，你希望是什么？
+      placeholder: 我希望小院里有一个信箱，每周能收到一封只用我学过的词写成的信。
+    validations:
+      required: true
+  - type: textarea
+    id: moment
+    attributes:
+      label: 什么时候遇见它会让你开心？
+      placeholder: 比如星期天第一次走进小院的时候。

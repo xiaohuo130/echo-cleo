@@ -11,7 +11,7 @@
 import { chatJson } from '../../lib/ai';
 import { loadItems, saveItems, type GardenItem, type ItemQuality } from './garden';
 
- 
+/** 品质中文名。用户拍板：品质跟卡牌固定，这里只负责翻译 */
 export const QUALITY_CN: Record<ItemQuality, string> = {
   common: '普通',
   fine: '良品',

@@ -1,14 +1,14 @@
-/**
- * AI 调用层。
- *
- * 设计约束（来自 docs/决策记录.md 与 07-剩余任务总表 T02/T03）：
- * - 只走 OpenAI 兼容协议，不绑死某一家厂商；
- * - 8 秒超时、最多 3 次重试；
- * - 任何失败都不许把界面搞崩，一律降级到 mock；
- * - 每次调用都留一条日志，供项目文档「AI 使用记录」章节举证。
- *
- * 密钥不进仓库：开发期读 Vite env，正式演示前由设置页写入 localStorage。
- */
+
+
+
+
+
+
+
+
+
+
+
 
 export type AiStatus = 'online' | 'degraded' | 'offline';
 
@@ -157,7 +157,7 @@ export function clearLogs() {
   }
 }
 
-/** 导出成 Markdown，直接贴进 docs/AI使用记录/ */
+
 export function exportLogsMarkdown(): string {
   const logs = readLogs();
   if (logs.length === 0) return '# AI 调用记录\n\n（还没有调用记录）\n';
@@ -436,7 +436,7 @@ export type WishPlan = {
 
 function normSteps(raw: unknown, max = 20): string[] {
   if (!Array.isArray(raw)) return [];
-  // 条数由模型按目标实际情况判断，这里只做上限保护（用户说拆几天就给几天，最多 60 条）
+
   return raw
     .map((s) => String(s).trim())
     .filter(Boolean)

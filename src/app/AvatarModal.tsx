@@ -1,28 +1,21 @@
-/**
- * 换头像 —— 结构照 docs/设计/home-v2/index.html 的 #avaModal 搬。
- *
- * 两半：
- * 左半边是四个预设（点一下立即生效）；右半边是上传 + 裁剪。
- * 裁剪的做法：图片按 cover 铺满 300×300 的方框，用拖动改偏移、用滑杆缩放，
- * 右边 120×120 的 canvas 里画同一块内容并裁成圆 —— 圆框里就是确认后的样子。
- */
+
+
+
+
+
+
+
+
 import { useEffect, useRef, useState } from 'react';
-import { writeAvatar } from './avatar';
+import { MORE_AVATARS, readAvatar, writeAvatar } from './avatar';
 
 type Props = { onClose: () => void };
 
 const STAGE = 300; // .ava-stage 的边长，跟 CSS 一致
 const VIEW = 120; // canvas.ava-round 的边长，跟 CSS 一致
 
-const PRESETS = [
-  { id: 'cleo', img: '/assets/avatar-cleo-ink.jpg', label: '可莉欧' },
-  { id: 'qcleo', img: '/assets/avatar-cleo.jpg', label: 'Q 版' },
-  { id: 'seal', ch: '回', label: '印章' },
-  { id: 'ink', ch: '你', label: '文字' },
-];
-
 export default function AvatarModal({ onClose }: Props) {
-  const [preset, setPreset] = useState('cleo');
+  const [preset, setPreset] = useState(readAvatar);
   const [src, setSrc] = useState<string | null>(null); // 上传的图（dataURL）
   const [zoom, setZoom] = useState(1);
   const [off, setOff] = useState({ x: 0, y: 0 });
@@ -36,8 +29,8 @@ export default function AvatarModal({ onClose }: Props) {
   const cover = natural.w ? Math.max(STAGE / natural.w, STAGE / natural.h) : 1;
   const w = natural.w * cover * zoom;
   const h = natural.h * cover * zoom;
-  const left = (STAGE - w) / 2 + off.x;
-  const top = (STAGE - h) / 2 + off.y;
+  const left = Math.max(STAGE - w, Math.min(0, (STAGE - w) / 2 + off.x));
+  const top = Math.max(STAGE - h, Math.min(0, (STAGE - h) / 2 + off.y));
 
   // 圆框预览：把方框里的内容按同比例缩小重画一遍
   useEffect(() => {
@@ -91,9 +84,8 @@ export default function AvatarModal({ onClose }: Props) {
       const ctx = cv.getContext('2d');
       if (ctx) {
         const r = size / STAGE;
-        ctx.beginPath();
-        ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
-        ctx.clip();
+        ctx.fillStyle = '#f4efe4';
+        ctx.fillRect(0, 0, size, size);
         ctx.drawImage(img, left * r, top * r, w * r, h * r);
         writeAvatar(cv.toDataURL('image/jpeg', 0.9));
         onClose();
@@ -120,7 +112,7 @@ export default function AvatarModal({ onClose }: Props) {
           <div className="ava-side">
             <div className="ava-kicker">预 设</div>
             <div className="ava-presets">
-              {PRESETS.map((p) => (
+              {MORE_AVATARS.map((p) => (
                 <button
                   key={p.id}
                   type="button"
@@ -132,12 +124,12 @@ export default function AvatarModal({ onClose }: Props) {
                     onClose();
                   }}
                 >
-                  {p.img ? <img src={p.img} alt="" /> : <i>{p.ch}</i>}
+                  {p.img ? <img src={p.img} alt="" /> : <i>{p.text}</i>}
                   <span>{p.label}</span>
                 </button>
               ))}
             </div>
-            <div className="ava-tip">点预设立即生效；上传的图片只存在本机。</div>
+            <div className="ava-tip">头像仅保存在本机。更换头像不会改变应用和托盘图标。</div>
           </div>
 
           <div className="ava-main">

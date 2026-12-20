@@ -22,7 +22,7 @@ export const REVIEW_INTERVALS_DAYS = [1, 3, 7, 21] as const;
 
 const STAGE_BY_WATER: readonly Stage[] = ['seed', 'sprout', 'bud', 'bloom'];
 
-/** 本地日期键 YYYY-MM-DD（按用户所在时区，不按 UTC） */
+
 export function localDay(ts: number = Date.now()): string {
   const d = new Date(ts);
   const p = (n: number) => String(n).padStart(2, '0');

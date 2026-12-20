@@ -1,10 +1,10 @@
-/**
- * 设置弹窗 —— 结构照 docs/设计/home-v2/index.html 的 #setModal 搬。
- *
- * 规矩（D24）：
- *   屏幕居中、最上层；只有右上角 ✕ 能关（点遮罩不关、Esc 不关）；
- *   左侧四分类，右侧显示对应内容；外部入口点进来时定位到那一类。
- */
+
+
+
+
+
+
+
 import { useState } from 'react';
 import { DEFAULT_IMAGE_MODEL, loadConfig, probe, saveConfig, type AiConfig } from '../lib/ai';
 import { openExternal } from '../lib/openUrl';
@@ -12,20 +12,23 @@ import { checkImageOnce } from './aiCheck';
 import AvatarModal from './AvatarModal';
 import AiGuide from './AiGuide';
 import { avatarImage, readAvatar } from './avatar';
-import { loadReminder, saveReminder } from './reminder';
+import type { Agenda } from './companion/useAgenda';
+import { CompanionSettings } from './companion/CompanionSettings';
 import { readProfileStats } from './profileStats';
 
-export type Pane = 'profile' | 'theme' | 'data' | 'about';
+export type Pane = 'profile' | 'companion' | 'theme' | 'data' | 'about';
 
 const NAV: { id: Pane; num: string; label: string; sub: string }[] = [
   { id: 'profile', num: '壹', label: '个人资料', sub: '阿响' },
-  { id: 'theme', num: '贰', label: '外观主题', sub: '和纸墨朱' },
-  { id: 'data', num: '叁', label: '数据与存档', sub: '本机 · 自动保存' },
-  { id: 'about', num: '肆', label: '关于知识回响', sub: `v${__APP_VERSION__}` },
+  { id: 'companion', num: '贰', label: '桌宠与提醒', sub: '手账 · 课程 · 复习' },
+  { id: 'theme', num: '叁', label: '外观主题', sub: '和纸墨朱' },
+  { id: 'data', num: '肆', label: '数据与存档', sub: '本机 · 自动保存' },
+  { id: 'about', num: '伍', label: '关于知识回响', sub: `v${__APP_VERSION__}` },
 ];
 
 const HEAD: Record<Pane, { title: string; sub: string }> = {
   profile: { title: '个人资料', sub: '她记住的你，也在这里改。' },
+  companion: { title: '桌宠与提醒', sub: '收起主窗口后，想让谁留在屏幕边上？' },
   theme: { title: '外观主题', sub: '换纸不换数据，卡册与复习记录都留在原处。' },
   data: { title: '数据与存档', sub: '全部落在你自己这台机器上，不联网。' },
   about: { title: '关于知识回响', sub: '一本会回话的手账。' },
@@ -38,6 +41,7 @@ const THEMES = [
 ] as const;
 
 type Props = {
+  agenda: Agenda;
   pane: Pane;
   onPaneChange: (p: Pane) => void;
   onClose: () => void;
@@ -48,6 +52,7 @@ type Props = {
 };
 
 export default function SettingsModal({
+  agenda,
   pane,
   onPaneChange,
   onClose,
@@ -59,9 +64,6 @@ export default function SettingsModal({
   const [exam, setExam] = useState('四级');
   const [font, setFont] = useState('小');
   const [anim, setAnim] = useState(true);
-  /* 提醒时间存 localStorage，改一次立刻落盘；主界面每 20 秒读它判断要不要弹 */
-  const [remind, setRemind] = useState(() => loadReminder().at);
-  const [remindOff, setRemindOff] = useState(() => loadReminder().off);
   /* 资料页这些数字以前是写死的（第 42 天 / 3 格 / 12 张 / 86 词 / 5 天），现在按本机真实数据算 */
   const [stats] = useState(() => readProfileStats());
   /** AI 接入的真实状态：读 cleo.ai.config，不再是写死的假「已接入」 */
@@ -261,39 +263,6 @@ export default function SettingsModal({
                 </div>
 
                 <div className="f-row">
-                  <label>复习提醒</label>
-                  <div className="remind-box">
-                    <label className="remind-time">
-                      <span className="remind-pre">每天</span>
-                      <input
-                        type="time"
-                        value={remind}
-                        aria-label="提醒时间"
-                        onChange={(e) => {
-                          const at = e.target.value;
-                          setRemind(at);
-                          /* 改时间就清掉「今天已提醒过」，否则改完今天不会再弹 */
-                          saveReminder({ at, off: loadReminder().off });
-                        }}
-                      />
-                    </label>
-                    <span className="remind-note">本机通知</span>
-                    <button
-                      className="remind-off"
-                      type="button"
-                      aria-pressed={remindOff}
-                      onClick={() => {
-                        const next = !remindOff;
-                        setRemindOff(next);
-                        saveReminder({ at: loadReminder().at, off: next });
-                      }}
-                    >
-                      不提醒
-                    </button>
-                  </div>
-                </div>
-
-                <div className="f-row">
                   <label>回声口令</label>
                   <input className="f-input" defaultValue="把今天折成一声回响" maxLength={16} aria-label="回声口令" />
                 </div>
@@ -315,6 +284,7 @@ export default function SettingsModal({
               </section>
             )}
 
+            {pane === 'companion' && <CompanionSettings agenda={agenda}/>}
             {pane === 'theme' && (
               <section className="set-pane on" data-pane="theme">
                 <div className="theme-grid">

@@ -4,23 +4,23 @@ import { LayeredCard } from '../features/cards/LayeredCard';
 import { loadCards } from '../lib/draw';
 import { DECK, RARITY_ORDER, cardMetaLine } from './deck';
 
-/**
- * 卡册 —— 结构照 docs/设计/home-v2/index.html 的 #album 搬，翻页是一本书。
- *
- * 卡面不再是「框和字都烧进图里的成品图」，而是：
- *   ink/*.jpg 只放插画（图内无字）→ .cr-card 的工艺层按 data-rarity 加框、加箔、加字。
- *
- * 数据来自真实卡册 `cleo.cards.v1`（抽卡写进去的那份）。
- *
- * 重要：**卡册没有卡位上限**。卡有多少，册子就有多少页：
- *   按稀有度从高到低、同档按拿到的时间排，然后每 8 张摊成一跨页（左右各 4）。
- *   8 张 SSR + 20 张 N 就是 28 张、4 页，一张不少、也不会有「只能放 2 张 SSR」这种事。
- *   只有整本一张卡都没有时，才显示一页空位当引导。
- *
- * 翻页：书两侧的 ‹ ›、键盘 ← →、在书上左右拖。
- * 交互：点缩略卡 → 原尺寸预览 → 再点一下翻面看释义 → ← → 换卡 / Esc 退出。
- * 调试：?album=1&page=N 直达某页；?album=1&demo=1 用演示卡（8 张 SSR + 20 张 N）看满册效果。
- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 type Props = {
   onClose: () => void;
   /** 从主页点某张卡进来时，直接张开那一张 */

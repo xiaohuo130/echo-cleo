@@ -90,7 +90,7 @@ const WORDS: DemoWord[] = [
   },
 ];
 
-/** 权重：N 60 / R 28 / SR 10 / SSR 2，与 docs/接口契约.md 的卡池一致 */
+
 function rollRarity(): Rarity {
   const roll = Math.random() * 100;
   if (roll < 2) return 'SSR';

@@ -1,10 +1,10 @@
-/**
- * 个人资料页的真实数字。
- *
- * 之前这几处是写死的：第 42 天 / 今日 3 / 9 格 / 12 藏卡 / 86 已掌握 / 5 连续天数，
- * 看着像数据，其实谁都没接 —— 用户一眼看出来「怎么都是静态的」。
- * 这里统一从本机已存的数据算：卡册、复习队列、手账连续天数、田垄格数。
- */
+
+
+
+
+
+
+
 import { loadCards } from '../lib/draw';
 import { loadArchive, loadTasks, streakDays } from '../lib/taskStore';
 import { loadQueue } from './reviewQueue';

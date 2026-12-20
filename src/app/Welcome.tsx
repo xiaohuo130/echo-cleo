@@ -1,17 +1,17 @@
-/**
- * 问名页（首次进入）。
- *
- * 规矩（D25 修订）：只问一句「我该怎么称呼你？」+ 头像（3 个预设 + 可上传自己的图）
- * + 昵称 +「开始记手账」；只存本机 localStorage（echo.welcome / echo.avatar），不联网、无账号。
- *
- * 
- *   - AI 接入改成**必填**，而且是「真的连得上」才算填好：三项填全后点「开始记手账」会先探一次，
- *     探不通就不放行（否则进去什么都干不了）。本机曾经成功进过（echo.welcome 存在）且配置仍在，
- *     才允许直接进，避免老用户被网络波动挡在门外。
- *   - 头像支持上传自定义图（居中裁成 256×256 JPEG，存 dataURL）。
- *   - 去掉「先随便看看」——没有 AI 进去什么也做不了。
- *   - 接入教程与设置页共用 AiGuide，「不会填」不再是无解。
- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 import { useRef, useState } from 'react';
 import { DEFAULT_IMAGE_MODEL, loadConfig, probe, saveConfig } from '../lib/ai';
 import { checkImageOnce } from './aiCheck';
@@ -54,10 +54,10 @@ export default function Welcome({ onDone }: Props) {
   const [testMsg, setTestMsg] = useState<{ ok: boolean; text: string } | null>(null);
   /** 已经测通过的配置组合（三项一改就失效，必须重测） */
   const [passedKey, setPassedKey] = useState('');
-  /**
-   * 第二组：生图配置。地址/密钥可留空＝沿用上面文字那组，
-   * 但**必须真的出一张图**才放行。
-   */
+
+
+
+
   const [imgBase, setImgBase] = useState('');
   const [imgKey, setImgKey] = useState('');
   const [imgModel, setImgModel] = useState(DEFAULT_IMAGE_MODEL);
@@ -185,7 +185,7 @@ export default function Welcome({ onDone }: Props) {
         return;
       }
     }
-    // 第二道门：生图必须真的出过一张图，否则不让进
+
     if (imgPassedKey !== imgKeyOf(imgTriple())) {
       const ok = await runImageTest();
       if (!ok) {

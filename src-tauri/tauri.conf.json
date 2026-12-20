@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "知识回响",
-  "version": "0.1.0",
+  "version": "0.2.3",
   "identifier": "com.xiaohuo.echocleo",
   "build": {
     "beforeDevCommand": "pnpm dev",
@@ -22,6 +22,22 @@
         "resizable": true,
         "theme": "Light",
         "backgroundColor": "#f4efe4"
+      },
+      {
+        "label": "companion",
+        "title": "知响 · 今日手账",
+        "url": "companion.html",
+        "width": 96,
+        "height": 124,
+        "decorations": false,
+        "resizable": false,
+        "visible": false,
+        "focus": false,
+        "transparent": true,
+        "shadow": false,
+        "skipTaskbar": true,
+        "alwaysOnTop": true,
+        "backgroundColor": "#00000000"
       }
     ],
     "security": {
@@ -36,15 +52,17 @@
     "longDescription": "知识回响（Echo Cleo）把每日计划、像素卡牌与英语学习连在一起：完成三件待办，从当天做的事里长出一个词；顺着生活的轨迹，慢慢和单词熟起来。",
     "copyright": "© 2026 xiaohuo130 · MulanPSL-2.0",
     "icon": [
-      "icons/32x32.png",
-      "icons/128x128.png",
-      "icons/128x128@2x.png",
-      "icons/icon.icns",
-      "icons/icon.ico"
+      "icons/companion/32x32.png",
+      "icons/companion/128x128.png",
+      "icons/companion/128x128@2x.png",
+      "icons/companion/icon.icns",
+      "icons/companion/icon.ico"
     ],
     "windows": {
       "nsis": {
         "installMode": "currentUser",
+        "installerIcon": "icons/companion/icon.ico",
+        "uninstallerIcon": "icons/companion/icon.ico",
         "languages": ["SimpChinese", "English"]
       }
     }

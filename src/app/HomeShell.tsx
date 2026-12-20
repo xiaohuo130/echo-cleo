@@ -1,16 +1,16 @@
-/**
- * 主页外壳 —— 一比一照 docs/设计/home-v2/index.html 的结构搬过来。
- *
- * 静态稿的分区（不要自己发明）：
- *   header.topbar   左上品牌 / 右上头像 + 窗口按钮
- *   section.left    书脊、家园小卡、可莉欧、便签
- *   section.center  手帐纸（日期 + 任务清单 + 尾句）
- *   aside.right     许愿便签 + 今日回声
- *   footer.dock     卡牌排 + 藏卡 + 今日卡
- *
- * 这一版只搬「外观」，数据先接静态示例。
- */
-import { useEffect, useRef, useState } from 'react';
+
+
+
+
+
+
+
+
+
+
+
+
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { avatarImage, readAvatar } from './avatar';
 import type { CardsStore, Task, WordCard } from '../types';
@@ -39,7 +39,6 @@ import {
   doneOn,
   loadArchive,
   loadTasks,
-  longTasks,
   removeFromArchive,
   saveTasks,
   splitWish,
@@ -47,7 +46,7 @@ import {
   weekCounts,
   dateStrip,
 } from '../lib/taskStore';
-import { alignTitleToDay, parseDue, parseSpanDays, type DueWhen } from './wishDates';
+import { parseDue, parseSpanDays, type DueWhen } from './wishDates';
 import SettingsModal, { type Pane } from './SettingsModal';
 import Welcome from './Welcome';
 import Album from './Album';
@@ -56,19 +55,19 @@ import { LayeredCard } from '../features/cards/LayeredCard';
 import { generateWordArt } from '../lib/cardArt';
 import Sleep from './Sleep';
 import AvatarModal from './AvatarModal';
-import HomeWindow from './HomeWindow';
-import {
-  loadReminder,
-  markFired,
-  muteToday,
-  playChime,
-  reminderDue,
-  saveReminder,
-  snooze,
-  type Reminder,
-} from './reminder';
+import { useAgenda } from './companion/useAgenda';
+import { Glyph, NoticeCard, SlotFields, TimedRow, draftSlot } from './companion/Controls';
+import { completedDates, finishSeries, isLong, journalSections, journalTitle, loadSlots, markTasksDone, slotFor, validSlot, type Slot } from './companion/agenda';
+const ImportSheet = lazy(() => import('./companion/ImportSheet').then(m => ({ default: m.ImportSheet })));
 
-/** 演示用任务：只有 ?demo=1 时才灌进来；真实首次进入是空手账。 */
+// 打开庭院时再加载世界、村民和室内面板。主页和桌宠不必提前解析整套世界代码。
+const loadHome = () => import('./HomeWindow');
+const HomeWindow = lazy(loadHome);
+function warmHome() {
+  // 预读失败时，正式打开仍由地图的重试入口负责。
+  void loadHome().then(m => m.prepareHomeArt()).catch(() => {});
+}
+
 const DEMO_TASKS: Task[] = [
   { id: '1', title: '背 30 个单词', meta: '约 20 分钟', done: true, garden: true, day: todayKey(), createdAt: Date.now() - 3600e3, doneAt: Date.now() - 95 * 60 * 1000 },
   { id: '2', title: '高数 2.3 极限 · 10 题', meta: '约 40 分钟', done: true, garden: true, day: todayKey(), createdAt: Date.now() - 3600e3, doneAt: Date.now() - 26 * 60 * 1000 },
@@ -76,63 +75,7 @@ const DEMO_TASKS: Task[] = [
   { id: '4', title: '给英语角 NPC 写三句台词', meta: '约 15 分钟', done: false, garden: false, day: todayKey(), createdAt: Date.now() - 900e3 },
 ];
 
-/** 本地日期键，跨天判定用 */
-
-/** 手账列表的一行：要么是单独一条任务，要么是一个任务组（同一次许愿折出来的几条） */
-type TaskRow =
-  | { kind: 'group'; id: string; name: string; items: Task[] }
-  | { kind: 'task'; task: Task };
-
-/** 同一次许愿是一次性写进 storage 的（acceptWish 用同一个 stamp），允许的写入时间差 */
-const WISH_BATCH_MS = 2000;
-
-/**
- * 手账行分组（收紧版，2026-11-28）。
- *
- * 旧行为：只要几条任务的 groupId 相同就并成一行。groupId 是历史字段，
- * 手工数据 / 导入数据 / 演示数据都可能带着它，于是「高数第三章」和
- * 「读第 1 节 p71-79」这种标题完全不同的独立任务会被吞进一个组，
- * 折叠后只剩组名一行、外加「整组 1 条都做完了」。
- *
- * 现在只认「同一次许愿折出来的多条子项」：
- *   1. groupId 以 wish- 开头（只有 acceptWish 会生成这个前缀）；
- *   2. 组内每条都带同一个非空 groupName；
- *   3. 组内 createdAt 落在同一批写入窗口里（同一次确认，不会把两次愿望并在一起）；
- *   4. 组内至少 2 条——只有 1 条时折叠没有意义，直接当普通任务显示。
- * 不满足的按原始顺序各自成行，标题不同就绝不并组。
- */
-export function groupTaskRows(list: Task[]): TaskRow[] {
-  const bucket = new Map<string, Task[]>();
-  for (const task of list) {
-    const id = task.groupId;
-    if (!id || !task.groupName || !id.startsWith('wish-')) continue;
-    const hit = bucket.get(id);
-    if (hit) hit.push(task);
-    else bucket.set(id, [task]);
-  }
-  const out: TaskRow[] = [];
-  const emitted = new Set<string>();
-  for (const task of list) {
-    const id = task.groupId;
-    // 没有可靠「同一次许愿」来源的任务：自己成行
-    if (!id || !task.groupName || !id.startsWith('wish-')) {
-      out.push({ kind: 'task', task });
-      continue;
-    }
-    if (emitted.has(id)) continue;
-    emitted.add(id);
-    const items = bucket.get(id) ?? [task];
-    const span =
-      Math.max(...items.map((t) => t.createdAt)) - Math.min(...items.map((t) => t.createdAt));
-    if (items.length >= 2 && span <= WISH_BATCH_MS) {
-      out.push({ kind: 'group', id, name: task.groupName, items });
-    } else {
-      // 单条 / 跨批次的同 id：拆开，各自成行
-      for (const item of items) out.push({ kind: 'task', task: item });
-    }
-  }
-  return out;
-}
+export { groupTaskRows } from './companion/agenda';
 
 /** 卡面是否是本次真画出来的图（生图接口返回 data: 或 http(s)），预生成的 /cards/… 兜底图不算 */
 function isGeneratedArt(src: string | undefined): boolean {
@@ -171,7 +114,21 @@ function relTime(ts: number, now: number) {
 
 /** 首次进入：有存档用存档；没有时 ?demo=1 灌演示任务，否则空手账 */
 function initialTasks(): Task[] {
-  const stored = loadTasks();
+  const schedule = loadSlots();
+  const stored = loadTasks().map(t => {
+    const slot = schedule[t.id];
+    // 恢复旧版结转挪走的课程。用户自己修改过的安排保持原样。
+    return !t.done && !isLong(t) && slot?.kind === 'class' && slot.day < t.day && t.meta === '昨天没做完，接着做'
+      ? { ...t, day: slot.day, meta: '课程' } : t;
+  });
+  const known = new Set(stored.map(t => t.id));
+  // 旧存档可能把未做的条目留在归档，恢复为可以操作的任务。
+  for (const task of loadArchive()) {
+    if (!task.done && !task.deleted && task.day >= todayKey() && !known.has(task.id)) {
+      stored.push(task);
+      known.add(task.id);
+    }
+  }
   if (stored.length > 0) return stored;
   return /[?&]demo=1/.test(location.href) ? DEMO_TASKS : [];
 }
@@ -195,32 +152,12 @@ export default function HomeShell() {
   // 设置弹窗：默认关着；点右上头像开，定位到「个人资料」。
   // 也支持用地址栏直达某一类：/#/today?pane=theme&theme=night
   const [settingsOpen, setSettingsOpen] = useState(() => /[?&]pane=/.test(location.href));
-  /* 复习提醒：设置页里存的「每天 20:30」到点真的弹卡片 + 响两声（之前那块 UI 是纯装饰） */
-  const [reminder, setReminder] = useState<Reminder>(() => loadReminder());
-  const [remindOpen, setRemindOpen] = useState(false);
-  useEffect(() => {
-    const tick = () => {
-      const cur = loadReminder();
-      setReminder(cur);
-      if (reminderDue(cur)) {
-        const next = markFired(cur);
-        saveReminder(next);
-        setReminder(next);
-        setRemindOpen(true);
-        playChime();
-        /* 窗口被 × 收进托盘时，到点把自己叫回前台；浏览器里没有这个命令，忽略即可 */
-        void import('@tauri-apps/api/core')
-          .then(({ invoke }) => invoke('show_reminder_window'))
-          .catch(() => {});
-      }
-    };
-    tick();
-    const id = window.setInterval(tick, 20_000);
-    return () => window.clearInterval(id);
-  }, []);
+  const [slotEdit, setSlotEdit] = useState<{ id?: string; slot: Slot; title: string } | null>(null);
+  const [importing, setImporting] = useState(false);
+  const openCompanionSettings = () => { setPane('companion'); setSettingsOpen(true); };
   const [pane, setPane] = useState<Pane>(() => {
     const m = location.href.match(/[?&]pane=(\w+)/);
-    const ok = ['profile', 'theme', 'data', 'about'];
+    const ok = ['profile', 'companion', 'theme', 'data', 'about'];
     return (m && ok.includes(m[1]) ? m[1] : 'profile') as Pane;
   });
 
@@ -247,6 +184,11 @@ export default function HomeShell() {
   });
   // 头像：预设映射到 /assets 里的图，自定义是上传后裁好的 dataURL（echo.avatar）
   const [avatarSrc, setAvatarSrc] = useState(() => avatarImage(readAvatar()));
+  useEffect(() => {
+    const update = () => setAvatarSrc(avatarImage(readAvatar()));
+    window.addEventListener('echo:avatar', update);
+    return () => window.removeEventListener('echo:avatar', update);
+  }, []);
 
   // 卡册：点左下「藏卡」开，也能用 ?album=1 直接看。
   const [albumOpen, setAlbumOpen] = useState(() => /[?&]album=1/.test(location.href));
@@ -270,7 +212,7 @@ export default function HomeShell() {
           ...task,
           repeat: 'daily' as const,
           until,
-          doneDays: task.done ? [task.day] : [],
+          doneDays: task.doneDays?.length ? task.doneDays : task.done ? [task.day] : [],
           meta: `每天 · 到 ${Number(until.slice(5, 7))} 月 ${Number(until.slice(8, 10))} 日`,
         };
       });
@@ -283,7 +225,7 @@ export default function HomeShell() {
   const [archive, setArchive] = useState<Task[]>(loadArchive);
   /** 手账底部「＋」输入框里正在写的那一句 */
   const [draft, setDraft] = useState('');
-  /** 正在行内编辑的任务 id（双击进入） */
+  /** 正在行内编辑的任务 id */
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editTitle, setEditTitle] = useState('');
   const [editDue, setEditDue] = useState('');
@@ -412,59 +354,74 @@ import.meta.env.DEV && /[?&]draw=1/.test(location.href)
     );
   }, []);
 
-  // 30 秒一跳：刷新相对时间；顺便检查是否跨天。  // 跨天不丢数据：未完成的滚到今天（meta 标一句），已完成的进归档（喂连续打卡）。
+  // 今天被选中时，跨午夜自动翻页。只把过往的单次安排交给原有结转逻辑。
+  const activeDay = useRef(todayKey());
+  const refreshDay = () => {
+    const current = todayKey();
+    const prev = activeDay.current;
+    if (current !== prev) {
+      activeDay.current = current;
+      setSelDay(selected => selected === prev ? current : selected);
+    }
+    setNow(Date.now());
+  };
   useEffect(() => {
-    const timer = window.setInterval(() => {
-      const today = todayKey();
-      setNow(Date.now());
-      setTasks((list) => {
-        if (!list.some((t) => t.day !== today)) return list;
-        const { next, finished } = carryOver(list, today);
-        if (finished.length) {
-          appendArchive(finished);
-          setArchive((prev) => [...finished, ...prev].slice(0, 200));
-        }
-        return next;
-      });
-    }, 30 * 1000);
+    const timer = window.setInterval(refreshDay, 30_000);
     return () => window.clearInterval(timer);
   }, []);
-
-  /** 打勾即定死：只允许 未做 → 已完成，已完成的不再回退（这是刻意的，别改成 toggle）。
-   *  误点了用行尾的「撤回」单独救，不算 toggle。按 id 定位——列表还可能混着长期任务。 */
-  const completeTask = (id: string) => {
-    const target = tasks.find((task) => task.id === id);
-    if (!target) return;
-    // 长期任务（每天一遍 / 带截止日）：勾的是「今天这一遍」，记进 doneDays；
-    // 不能把整条标成 done，也不能从清单里删掉——它明天还要出现。
-    if (target.repeat === 'daily' || target.due) {
-      if ((target.doneDays ?? []).includes(selDay)) return;
-      setTasks((list) =>
-        list.map((task) =>
-          task.id === id
-            ? { ...task, doneDays: [...(task.doneDays ?? []), selDay], doneAt: Date.now() }
-            : task,
-        ),
-      );
-      return;
+  const calendarDay = todayKey(new Date(now));
+  useEffect(() => {
+    // 未打勾的课保留在上课那天。普通待办仍然可以续到次日。
+    const schedule = loadSlots();
+    const past = tasks.filter(t => !isLong(t) && t.day < calendarDay && (t.done || schedule[t.id]?.kind !== 'class'));
+    if (!past.length) return;
+    const { next, finished } = carryOver(past, calendarDay);
+    const pastIds = new Set(past.map(t => t.id));
+    setTasks(list => [...next, ...list.filter(t => !pastIds.has(t.id))]);
+    if (finished.length) {
+      appendArchive(finished);
+      setArchive(loadArchive());
     }
-    if (target.done) return;
-    const finished = { ...target, done: true, doneAt: Date.now() };
-    setTasks((list) => list.map((task) => (task.id === id ? finished : task)));
+  }, [calendarDay]);
+  useEffect(() => { setSlotEdit(null); setEditingId(null); }, [selDay]);
+
+  /** 勾选只完成当天这一次。主窗口和小窗都从这里写入。 */
+  const completeTask = (id: string | string[], day = selDay) => {
+    if (day < todayKey()) return;
+    const stamp = Date.now();
+    const ids = Array.isArray(id) ? id : [id];
+    if (day === selDay) {
+      setEditingId(current => current && ids.includes(current) ? null : current);
+      setSlotEdit(current => current?.id && ids.includes(current.id) ? null : current);
+    }
+    setTasks(list => markTasksDone(list, ids, day, stamp));
   };
 
-  /** 删掉一条：tasks 与 archive 两边都要删。
-   *  只删 tasks 的话，dayTasks 下一秒会把它从归档里合并回来，看起来就是「点了删没反应」。
-   *  已完成的不给删：抹掉它等于抹掉当天的一笔成绩。 */
+  const agenda = useAgenda({
+    tasks, archive, theme, welcome: needName, complete: completeTask, openSettings: openCompanionSettings,
+    updateDay: refreshDay, append: more => setTasks(list => [...list, ...more]),
+  });
+
+  // 保存前再次检查。编辑期间任务可能已经在桌宠或提醒中被完成。
+  const canChangeTask = (id: string) => selDay >= todayKey()
+    && dayTasks(tasks, [], selDay).some(task => task.id === id && !task.done);
+
+  /** 仅允许删掉未完成的安排，结束长期任务时保留全部完成记录。 */
   const removeTask = (id: string) => {
-    const target = tasks.find((task) => task.id === id);
-    if (target?.done) return;
-    setTasks((list) => list.filter((task) => task.id !== id));
-    setArchive((prev) => prev.filter((task) => task.id !== id));
-    removeFromArchive([id]);
+    if (!canChangeTask(id)) return;
+    const target = tasks.find(task => task.id === id)!;
+    const history = completedDates(target).length > 0;
+    if (!history && agenda.slots[id] && !agenda.changeSlot(id)) return;
+    if (slotEdit?.id === id) setSlotEdit(null);
+    const today = todayKey();
+    setTasks(list => list.flatMap(task => task.id === id ? finishSeries(task, today) : [task]));
+    if (!history) {
+      setArchive(prev => prev.filter(task => task.id !== id));
+      removeFromArchive([id]);
+    }
   };
 
-  /** 双击任务行：进入行内编辑（标题 + 截止日） */
+  /** 编辑未完成的标题和截止日。 */
   const startEdit = (task: Task) => {
     setEditingId(task.id);
     setEditTitle(task.title);
@@ -472,43 +429,27 @@ import.meta.env.DEV && /[?&]draw=1/.test(location.href)
   };
 
   const saveEdit = () => {
-    if (!editingId) return;
+    if (!editingId || !canChangeTask(editingId)) { setEditingId(null); return; }
     const title = editTitle.trim();
     if (!title) {
       setEditingId(null);
       return;
     }
     const nextDue = editDue || undefined;
+    const target = tasks.find(task => task.id === editingId)!;
+    const recorded = completedDates(target);
+    if (recorded.some(day => nextDue ? day > nextDue : target.repeat !== 'daily')) {
+      setDrawHint('请保留已完成日期，截止日不能早于 ' + [...recorded].sort().at(-1));
+      return;
+    }
     setTasks((list) =>
       list.map((task) => {
-        if (task.id !== editingId) return task;
-        // 短任务 ↔ 长期任务互换时，完成记录要跟着搬家，否则一保存就变回未完成：
-        //   普通任务完成记 done:true（+doneAt）；长期任务完成记 doneDays:[某天]。
-        // 给短任务加上截止日 → 把 done 迁进 doneDays（记原定的 day 与今天）；
-        // 给长期任务清空截止日又不再是每天一遍 → 把 doneDays 里的 day 迁回 done:true。
-        const wasLong = task.repeat === 'daily' || Boolean(task.due) || (task.doneDays ?? []).length > 0;
-        const willBeLong = Boolean(nextDue) || task.repeat === 'daily';
-        let done = task.done;
-        let doneAt = task.doneAt;
-        let doneDays = task.doneDays;
-        if (!wasLong && willBeLong && task.done) {
-          doneDays = Array.from(new Set([...(task.doneDays ?? []), task.day, todayKey()]));
-          done = false;
-          doneAt = undefined;
-        } else if (wasLong && !willBeLong) {
-          const hit = (task.doneDays ?? []).includes(task.day);
-          done = done || hit;
-          doneAt = hit ? task.doneAt ?? Date.now() : task.doneAt;
-        }
+        if (task.id !== editingId || completedDates(task).includes(selDay)) return task;
+        // 只写编辑的字段，不能用旧表单覆盖桌宠刚写入的完成记录。
         return {
           ...task,
           title,
           due: nextDue,
-          // 清空截止日不等于「取消每天一遍」：原本每天一遍的继续保持每天一遍
-          repeat: task.repeat === 'daily' ? task.repeat : wasLong && !willBeLong ? undefined : task.repeat,
-          done,
-          doneAt,
-          doneDays,
           meta: nextDue ? '长期任务' : task.meta,
         };
       }),
@@ -523,23 +464,29 @@ import.meta.env.DEV && /[?&]draw=1/.test(location.href)
   };
 
   /** 手账底部输入框：回车把这一句记到「当前选中的那天」（过去的日子不许补记） */
-  const addTask = () => {
-    const title = draft.trim();
-    if (!title || selDay < todayKey()) return;
-    setTasks((list) => [
-      ...list,
-      {
-        id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-        title,
-        meta: '刚记下',
-        done: false,
-        garden: false,
-        day: selDay,
-        createdAt: Date.now(),
-      },
-    ]);
-    setDraft('');
-  };
+  function addTask() {
+    if (selDay < todayKey()) return;
+    const title = (slotEdit?.id ? slotEdit.title : draft).trim();
+    if (!title || (slotEdit && !validSlot(slotEdit.slot))) return;
+    if (slotEdit?.id) {
+      if (!canChangeTask(slotEdit.id)) { setSlotEdit(null); return; }
+      if (!agenda.changeSlot(slotEdit.id, slotEdit.slot)) return;
+      setTasks(list => list.map(t => t.id === slotEdit.id ? { ...t, title } : t));
+    } else {
+      if (!agenda.addEntries([{ title, slot: slotEdit?.slot }], selDay)) return;
+      setDraft('');
+    }
+    setSlotEdit(null);
+  }
+  function arrange(task: Task) {
+    setEditingId(null);
+    setSlotEdit({ id: task.id, title: task.title, slot: slotFor(task, agenda.slots, selDay) ?? draftSlot(selDay) });
+  }
+  function clockButton(task: Task) {
+    return <button className="task-mod" type="button" aria-label={'安排时段 ' + task.title} title="添加时段与提醒"
+      onKeyDown={e => e.stopPropagation()}
+      onClick={e => { e.stopPropagation(); arrange(task); }}><Glyph name="clock" size={14}/></button>;
+  }
 
   /**
    * 许愿弹层：AI 先分析目标、自己决定问几个问题，用户答完再出 4 条。
@@ -562,7 +509,7 @@ import.meta.env.DEV && /[?&]draw=1/.test(location.href)
   const [wishPlanMode, setWishPlanMode] = useState<'daily' | 'dated'>('daily');
   const [wishSpan, setWishSpan] = useState(30);
   const [wishDays, setWishDays] = useState<number[]>([]);
-  /** 用户这句话里说的「哪天」（明天/后天/11 月 30 日/下周三…）；没提就是 null */
+
   const wishDue = useRef<DueWhen | null>(null);
    
   const wishSpanWanted = useRef<number | null>(null);
@@ -1005,8 +952,8 @@ import.meta.env.DEV && /[?&]draw=1/.test(location.href)
   /** 连续打卡天数 / 本周每天完成件数（统计用归档 + 今日任务） */
   const streak = streakDays(tasks, archive, today);
   const week = weekCounts(tasks, archive, today);
-  /** 日期带：往回 3 天 + 今天 + 往后 30 天（共 34 天） */
-  const strip = dateStrip(today, 3, 30);
+  /** 默认日期带保留原跨度。课表可能延伸到下学期，跳转到更远的日期后，以选中日重排。 */
+  const strip = dateStrip(daysLeft(selDay, today) > 30 ? selDay : today, 3, 30);
   /** 日期带可横向滚动：展开时把当前选中日滚到中间，两侧箭头一次翻几天 */
   const stripRef = useRef<HTMLDivElement | null>(null);
   const scrollStrip = (dir: number) => {
@@ -1068,25 +1015,7 @@ import.meta.env.DEV && /[?&]draw=1/.test(location.href)
   );
   const toggleGroup = (id: string) =>
     setOpenGroups((prev) => ({ ...prev, [id]: !prev[id] }));
-  /**
-   * 这一天的清单折成「组行 + 单条」两种行，组只占一行。
-   * 用收紧后的 groupTaskRows：只有同一次许愿折出来的子项才折叠，
-   * 标题不同的独立任务一律各自成行（修「几条任务被吞成一条」）。
-   */
-  const selRows = groupTaskRows(selList);
-  /** 长期任务（每天一遍 / 有截止日）：完成记在 doneDays，按「选中的那一天」算 */
-  const isLongTask = (t: Task) => t.repeat === 'daily' || Boolean(t.due);
-  const doneOnDay = (t: Task) => (isLongTask(t) ? (t.doneDays ?? []).includes(selDay) : t.done);
-  /**
-   * 长期任务置顶区。属于某个许愿组（已折叠成一行）的条目不再单独置顶——
-   * 否则同一条会在组行下面再出现一次，看起来像「组里的子项，却带着完成勾」。
-   */
-  const foldedGroupIds = new Set(
-    selRows.filter((row) => row.kind === 'group').map((row) => row.id),
-  );
-  const longList = longTasks(tasks, today).filter(
-    (t) => !t.groupId || !foldedGroupIds.has(t.groupId),
-  );
+  const { timed, longList, selRows } = journalSections(selList, agenda.slots, selDay);
   /**
    * 卡面是否已经真的画出来：只有生图接口回来的 data:/http(s) 才算；
    * drawOne 给的 /cards/... 预生成图只是兜底，不能当「画好了」。
@@ -1178,7 +1107,7 @@ import.meta.env.DEV && /[?&]draw=1/.test(location.href)
 
   return (
     <div className="stage">
-      <div className="app">
+      <div className="app" inert={importing}>
         <header className="topbar">
           <div className="brand">
             <div className="seal" aria-label="知响">
@@ -1202,6 +1131,7 @@ import.meta.env.DEV && /[?&]draw=1/.test(location.href)
           <div className="top-right">
             <button
               className="user-chip"
+              title="个人资料与设置"
               type="button"
               onClick={() => {
                 setPane('profile');
@@ -1240,7 +1170,8 @@ import.meta.env.DEV && /[?&]draw=1/.test(location.href)
             <circle className="nail" cx="165" cy="4" r="2.6" />
           </svg>
 
-          <button className="homestead" type="button" aria-label="进入回声庭院家园" onClick={() => setHomeOpen(true)}>
+          <button className="homestead" type="button" aria-label="进入回声庭院家园"
+            onPointerEnter={warmHome} onFocus={warmHome} onClick={() => setHomeOpen(true)}>
             <span className="hs-mat" />
             <span className="hs-frame">
               <img src="/assets/homestead-a.jpg" alt="回声庭院" />
@@ -1317,6 +1248,9 @@ import.meta.env.DEV && /[?&]draw=1/.test(location.href)
                 </div>
                 <div className="d2">
                   {selDay === today ? '今 日 手 账' : selDay > today ? '来 日 手 账' : '往 日 手 账'}
+                  {stripOpen && <input type="date" className="schedule-date" aria-label="跳至指定日期" min={dateStrip(today, 3, 0)[0]}
+                    value={selDay} onChange={e => { if (e.target.value && e.target.validity.valid) setSelDay(e.target.value); }}/>}
+                  {selDay !== today && <button type="button" className="back-today" onClick={() => setSelDay(today)}>回到今天</button>}
                 </div>
               </div>
               <div className="scroll-meta">
@@ -1372,7 +1306,7 @@ import.meta.env.DEV && /[?&]draw=1/.test(location.href)
                       >
                         <span className="n">{Number(day.slice(-2))}</span>
                         <span className="w">{'一二三四五六日'[wd]}</span>
-                        <i className={done > 0 ? 'pip on' : 'pip'} />
+                        <i className={done > 0 ? 'pip on' : items.length ? 'pip planned' : 'pip'} />
                       </button>
                     );
                   })}
@@ -1392,16 +1326,19 @@ import.meta.env.DEV && /[?&]draw=1/.test(location.href)
 
 
             <ol className="tasks">
+              {timed.map(t => <TimedRow key={t.id} item={t} prefs={agenda.prefs}
+                editable={canEdit} onComplete={() => completeTask(t.id)}
+                onEdit={() => arrange(t)} onDelete={() => removeTask(t.id)} />)}
               {/* 长期任务置顶：不单独分区，做完的这一遍就地打勾、标「今天已完成」 */}
               {longList.map((t) => {
-                  const done = (t.doneDays ?? []).includes(selDay);
+                  const done = t.done;
                   const left = t.due ? daysLeft(t.due, selDay) : null;
                   return (
                     <li
                       key={t.id}
                       className={done ? 'task done' : 'task'}
                       onClick={!canEdit || done ? undefined : () => completeTask(t.id)}
-                      title={!canEdit ? '过去的日子只回看' : done ? '这天这一遍已完成' : '点一下，标记这天做完'}
+                      title={!canEdit ? '过去的日子只回看' : done ? '这天这一遍已完成' : '标记这天做完后不能撤回'}
                     >
                       <button
                         type="button"
@@ -1435,7 +1372,7 @@ import.meta.env.DEV && /[?&]draw=1/.test(location.href)
                           <path d="M10 9.6c4-.2 6-2.4 6-5C12 4.4 10 6.4 10 9.6Z" fill="currentColor" opacity=".85" />
                         </svg>
                       </span>
-                      {editingId === t.id ? (
+                      {editingId === t.id && !done ? (
                         <span className="task-edit" onClick={(e) => e.stopPropagation()}>
                           <input
                             className="te-input"
@@ -1465,7 +1402,7 @@ import.meta.env.DEV && /[?&]draw=1/.test(location.href)
                         </span>
                       ) : (
                         <span className="body">
-                          <span className="t-title">{alignTitleToDay(t.title, t.day, todayKey())}</span>
+                          <span className="t-title">{journalTitle(t, selDay)}</span>
                           <span className="t-meta">
                             {done
                               ? selDay === today
@@ -1479,8 +1416,9 @@ import.meta.env.DEV && /[?&]draw=1/.test(location.href)
                           </span>
                         </span>
                       )}
-                      {!done && editingId !== t.id && (
+                      {canEdit && !done && editingId !== t.id && (
                         <span className="task-ops">
+                          {clockButton(t)}
                           <button
                             type="button"
                             className="task-mod"
@@ -1529,11 +1467,10 @@ import.meta.env.DEV && /[?&]draw=1/.test(location.href)
                 </li>
               )}
               {selRows
-                .filter((row) => row.kind !== 'task' || !isLongTask(row.task))
                 .map((row) =>
                 row.kind === 'group' ? (
                   (() => {
-                    const groupDone = row.items.filter((t) => doneOnDay(t)).length;
+                    const groupDone = row.items.filter(t => t.done).length;
                     const allDone = groupDone === row.items.length;
                     const open = Boolean(openGroups[row.id]);
                     return (
@@ -1545,14 +1482,16 @@ import.meta.env.DEV && /[?&]draw=1/.test(location.href)
                       >
                         <button
                           type="button"
-                          className="check"
-                          disabled
-                          aria-label={allDone ? '整组已完成' : '组里还有没做的'}
-                          aria-pressed={allDone}
+                          className={'check' + (groupDone && !allDone ? ' partial' : '')}
+                          disabled={allDone || !canEdit}
+                          aria-label={(allDone ? '整组已完成 ' : '完成整组 ') + row.name}
+                          role="checkbox" aria-checked={allDone ? true : groupDone ? 'mixed' : false}
+                          title={allDone ? '整组已完成' : canEdit ? '完成本组剩余的 ' + (row.items.length - groupDone) + ' 项' : '过去的日子只回看'}
+                          onClick={() => completeTask(row.items.filter(t => !t.done).map(t => t.id))}
                         >
                           <svg viewBox="0 0 12 12" fill="none">
                             <path
-                              d="M2 6.4l2.6 2.6L10 3.4"
+                              d={groupDone && !allDone ? 'M2.5 6h7' : 'M2 6.4l2.6 2.6L10 3.4'}
                               stroke="currentColor"
                               strokeWidth="1.8"
                               strokeLinecap="round"
@@ -1574,6 +1513,7 @@ import.meta.env.DEV && /[?&]draw=1/.test(location.href)
                         <button
                           type="button"
                           className="group-toggle"
+                          aria-expanded={open}
                           onClick={() => toggleGroup(row.id)}
                         >
                           {open ? '收起' : '展开'}
@@ -1581,7 +1521,7 @@ import.meta.env.DEV && /[?&]draw=1/.test(location.href)
                         {open && (
                           <ul className="group-items">
                             {row.items.map((t) => {
-                              const done = doneOnDay(t);
+                              const done = t.done;
                               return (
                               <li
                                 key={t.id}
@@ -1591,7 +1531,7 @@ import.meta.env.DEV && /[?&]draw=1/.test(location.href)
                                   !canEdit || done
                                     ? undefined
                                     : (e) => {
-                                        if (e.key === 'Enter' || e.key === ' ') {
+                                        if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
                                           e.preventDefault();
                                           completeTask(t.id);
                                         }
@@ -1621,7 +1561,7 @@ import.meta.env.DEV && /[?&]draw=1/.test(location.href)
                                     />
                                   </svg>
                                 </button>
-                                <span className="t-title">{alignTitleToDay(t.title, t.day, todayKey())}</span>
+                                <span className="t-title">{journalTitle(t, selDay)}</span>
                               </li>
                               );
                             })}
@@ -1640,12 +1580,12 @@ import.meta.env.DEV && /[?&]draw=1/.test(location.href)
                     !canEdit || t.done
                       ? undefined
                       : (e) => {
-                          if (e.key === 'Enter' || e.key === ' ') completeTask(t.id);
+                          if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) completeTask(t.id);
                         }
                   }
                   role={canEdit && !t.done ? 'button' : undefined}
                   tabIndex={canEdit && !t.done ? 0 : -1}
-                  title={!canEdit ? '过去的日子只回看' : t.done ? '已完成' : '点一下标记完成'}
+                  title={!canEdit ? '过去的日子只回看' : t.done ? '已完成' : '标记完成后不能撤回'}
                   aria-pressed={t.done}
                 >
                   <button
@@ -1680,7 +1620,7 @@ import.meta.env.DEV && /[?&]draw=1/.test(location.href)
                       <path d="M10 9.6c4-.2 6-2.4 6-5C12 4.4 10 6.4 10 9.6Z" fill="currentColor" opacity=".85" />
                     </svg>
                   </span>
-                  {editingId === t.id ? (
+                  {editingId === t.id && !t.done ? (
                     <span className="task-edit" onClick={(e) => e.stopPropagation()}>
                       <input
                         className="te-input"
@@ -1710,19 +1650,19 @@ import.meta.env.DEV && /[?&]draw=1/.test(location.href)
                     </span>
                   ) : (
                     <span className="body">
-                      <span className="t-title">{alignTitleToDay(t.title, t.day, todayKey())}</span>
+                      <span className="t-title">{journalTitle(t, selDay)}</span>
                       <span className="t-meta">
                         {t.done && t.doneAt
-                          ? `完成于 ${relTime(t.doneAt, now)}`
+                          ? `${relTime(t.doneAt, now)}完成`
                           : t.due
                             ? `截止 ${t.due}`
                             : t.meta}
                       </span>
                     </span>
                   )}
-                  {/* 行尾操作只给未完成的行；编辑中不显示。改标题/截止日走这颗键，不再靠双击 */}
-                  {!t.done && editingId !== t.id && (
+                  {canEdit && !t.done && editingId !== t.id && (
                     <span className="task-ops">
+                      {clockButton(t)}
                       <button
                         type="button"
                         className="task-mod"
@@ -1755,15 +1695,16 @@ import.meta.env.DEV && /[?&]draw=1/.test(location.href)
             </ol>
 
             <form
-              className="task-add"
-              onSubmit={(e) => {
-                e.preventDefault();
-                addTask();
-              }}
+              className={'journal-compose' + (slotEdit ? ' has-slot' : '')}
+              onSubmit={(e) => { e.preventDefault(); addTask(); }}
+              onKeyDown={e => { if (e.key === 'Escape') setSlotEdit(null); }}
             >
+              {slotEdit && <SlotFields slot={slotEdit.slot} prefs={agenda.prefs}
+                onChange={slot => setSlotEdit({ ...slotEdit, slot })}/>}
+              <div className="journal-entry">
               <input
-                value={draft}
-                onChange={(e) => setDraft(e.target.value)}
+                value={slotEdit?.id ? slotEdit.title : draft}
+                onChange={e => slotEdit?.id ? setSlotEdit({ ...slotEdit, title: e.target.value }) : setDraft(e.target.value)}
                 placeholder={
                   !canEdit
                     ? '往回三天只看不改'
@@ -1771,11 +1712,22 @@ import.meta.env.DEV && /[?&]draw=1/.test(location.href)
                       ? '写一件今天要做的小事，回车记下'
                       : `写给 ${Number(selDay.slice(5, 7))} 月 ${Number(selDay.slice(8))} 日，回车记下`
                 }
-                aria-label={selDay === today ? '新增一条今日任务' : '给这天排一条任务'}
+                aria-label={slotEdit?.id ? '修改定时任务名' : selDay === today ? '新增一条今日任务' : '给这天排一条任务'}
                 maxLength={80}
                 disabled={!canEdit}
               />
+              {canEdit && !slotEdit && <button type="button" className="paper-link entry-clock"
+                onClick={() => setSlotEdit({ title: '', slot: draftSlot(selDay) })}><Glyph name="clock" size={15}/>时段</button>}
+              {slotEdit && <button type="button" className="paper-link" onClick={() => setSlotEdit(null)}>取消</button>}
+              {canEdit && <button className="paper-primary" type="submit" disabled={!(slotEdit?.id ? slotEdit.title : draft).trim() || !!(slotEdit && !validSlot(slotEdit.slot))}>
+                {slotEdit?.id ? '保存' : '记下'}</button>}
+              </div>
             </form>
+            {slotEdit?.id && agenda.slots[slotEdit.id] ?
+              <button type="button" className="journal-import" onClick={() => {
+                if (slotEdit.id && agenda.changeSlot(slotEdit.id)) setSlotEdit(null);
+              }}>移除时段，保留任务</button> :
+              <button type="button" className="journal-import" onClick={() => setImporting(true)}><Glyph name="import" size={13}/>导入课表</button>}
             <div className="scroll-quote">把做过的事，折成回声。</div>
           </div>
           <svg className="vine" viewBox="0 0 44 430" aria-hidden="true">
@@ -1935,15 +1887,16 @@ import.meta.env.DEV && /[?&]draw=1/.test(location.href)
       </div>
 
       {homeOpen && (
-        <HomeWindow
-          onClose={() => setHomeOpen(false)}
-          onGardenChange={() => setCards(loadCards())}
-          onSleep={() => {
-            /* 床边按 E：收起小窗，合上账本（睡眠页铺满全屏，D62） */
-            setHomeOpen(false);
-            setSleeping(true);
-          }}
-        />
+        <Suspense fallback={<div className="overlay gate-modal open" role="status">正在进入庭院…</div>}>
+          <HomeWindow
+            onClose={() => setHomeOpen(false)}
+            onGardenChange={() => setCards(loadCards())}
+            onSleep={() => {
+              setHomeOpen(false);
+              setSleeping(true);
+            }}
+          />
+        </Suspense>
       )}
 
       <WishSheet
@@ -2123,62 +2076,25 @@ import.meta.env.DEV && /[?&]draw=1/.test(location.href)
         />
       )}
 
-      {remindOpen && (
-        <div className="remind-toast" role="alert" aria-live="assertive">
-          <div className="remind-toast-head">
-            <span className="remind-toast-seal" aria-hidden="true">
-              复
-            </span>
-            <b>该复习了</b>
-            <span className="remind-toast-at">每天 {reminder.at}</span>
-            <button
-              className="remind-toast-x"
-              type="button"
-              aria-label="关掉提醒卡片"
-              onClick={() => setRemindOpen(false)}
-            >
-              ×
-            </button>
-          </div>
-          <p className="remind-toast-body">
-            田里该浇的、书桌上该翻的，都到点了。去书桌前按 E 就是复习。
-          </p>
-          <div className="remind-toast-act">
-            <button
-              className="remind-toast-main"
-              type="button"
-              onClick={() => setRemindOpen(false)}
-            >
-              知道了
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                const next = snooze(loadReminder(), 10);
-                saveReminder(next);
-                setReminder(next);
-                setRemindOpen(false);
-              }}
-            >
-              10 分钟后再提醒
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                const next = muteToday(loadReminder());
-                saveReminder(next);
-                setReminder(next);
-                setRemindOpen(false);
-              }}
-            >
-              今天不再提醒
-            </button>
-          </div>
-        </div>
-      )}
+      {importing && <Suspense fallback={<div className="timetable-veil" role="status">正在打开课表…</div>}>
+        <ImportSheet tasks={tasks} slots={agenda.slots} onClose={() => setImporting(false)}
+        onConfirm={lessons => {
+          if (!agenda.addEntries(lessons, todayKey())) return false;
+          setSelDay(lessons[0].slot.day);
+          setImporting(false);
+          setDrawHint(`已写入 ${lessons.length} 节课`);
+          return true;
+        }}/>
+      </Suspense>}
+      {!!agenda.notices.length && <div className="main-notices">
+        <NoticeCard notices={agenda.notices} mode={agenda.prefs.mode} dismiss={agenda.dismiss}
+          onView={notice => { setSelDay(notice.day); agenda.dismiss(notice.key); setSettingsOpen(false); }}/>
+      </div>}
+      {agenda.error && <button type="button" role="alert" className="agenda-error" onClick={agenda.clearError}>{agenda.error}</button>}
 
       {settingsOpen && (
         <SettingsModal
+          agenda={agenda}
           pane={pane}
           onPaneChange={setPane}
           onClose={() => setSettingsOpen(false)}

@@ -1,15 +1,15 @@
-/**
- * 商店：把背包里的收获道具卖给店主换墨点。
- *
- * 只负责「卖出」这一侧：读写的是 garden.ts 的同一个 `cleo.items.v1`，
- * 墨点余额也记在那里（`ink`）。升级背包、扩充田垄的扣款同样走那个存档，
- * 所以这里不再单独开一个钱包。
- *
- * 数值口径（改价格只动 SELL_PRICE_FLAT 一个数）：
- *   · 回收价不分稀有度，一律 5 墨点 —— 道具身上不该有等级，
- *     稀有度是卡牌的概念（同一个词能出好几张不同档的卡），不是道具的
- *   · 卖出去的道具从背包里移除，释出的格子可以再收货
- */
+
+
+
+
+
+
+
+
+
+
+
+
 import { inkOf, loadItems, saveItems, type GardenItem, type ItemsStore } from './garden';
 
 export const SELL_PRICE_FLAT = 5;

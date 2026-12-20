@@ -4,12 +4,14 @@
 //! 1. `fetch_audio`：由 Rust 取音频字节，避开 WebView 的跨域与自动播放限制。
 //! 2. 托盘常驻：点 × 只是把窗口收进右下角托盘，进程继续跑，复习提醒才活得下去；
 //!    真正退出走托盘菜单的「退出（停止提醒）」。
-//! 3. `show_reminder_window`：前端到点提醒时把自己的窗口叫回前台并抢焦点。
+//! 3. 小窗与系统提醒共用主窗口的一份任务，收起后仍由原生时钟唤醒检查。
+
+mod companion;
 
 use tauri::{
     menu::{Menu, MenuItem},
     tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
-    Manager, WindowEvent,
+    Emitter, Manager, WindowEvent,
 };
 
 /// 由 Rust 侧下载音频字节，避开 WebView 的跨域与自动播放限制。
@@ -29,6 +31,8 @@ fn bring_main_to_front(app: &tauri::AppHandle) {
         let _ = win.unminimize();
         let _ = win.show();
         let _ = win.set_focus();
+        companion::publish(app, false);
+        let _ = app.emit_to("companion", "echo:fold", ());
     }
 }
 
@@ -54,34 +58,49 @@ fn open_external(url: String) {
     }
     #[cfg(all(unix, not(target_os = "macos")))]
     {
-        let _ = std::process::Command::new("xdg-open").arg(url.as_str()).spawn();
+        let _ = std::process::Command::new("xdg-open")
+            .arg(url.as_str())
+            .spawn();
     }
-}
-
-/// 前端发现「到点了」时调用，让藏在托盘里的窗口自己跳出来。
-#[tauri::command]
-fn show_reminder_window(app: tauri::AppHandle) {
-    bring_main_to_front(&app);
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        .manage(companion::Background::default())
         /* 单实例：第二次双击不再起新进程，只把已经开着的窗口叫回前台 */
         .plugin(tauri_plugin_single_instance::init(|app, _argv, _cwd| {
             bring_main_to_front(app);
         }))
-        .invoke_handler(tauri::generate_handler![fetch_audio, show_reminder_window, open_external])
+        .invoke_handler(tauri::generate_handler![
+            fetch_audio,
+            open_external,
+            companion::desktop_background,
+            companion::desktop_open,
+            companion::desktop_fold,
+            companion::desktop_notify,
+            companion::companion_frame,
+            companion::companion_drag
+        ])
         .setup(|app| {
             let show = MenuItem::with_id(app, "show", "打开知识回响", true, None::<&str>)?;
+            let book = MenuItem::with_id(app, "book", "打开桌面手账", true, None::<&str>)?;
+            let settings = MenuItem::with_id(app, "settings", "桌宠与提醒…", true, None::<&str>)?;
             let quit = MenuItem::with_id(app, "quit", "退出（停止提醒）", true, None::<&str>)?;
-            let menu = Menu::with_items(app, &[&show, &quit])?;
+            let menu = Menu::with_items(app, &[&show, &book, &settings, &quit])?;
 
-            let mut tray = TrayIconBuilder::with_id("main-tray")
-                .tooltip("知识回响 · 到点提醒你复习")
+            // 托盘使用单独的小尺寸图稿，固定编入程序，与个人头像、桌宠模式无关。
+            let tray = TrayIconBuilder::with_id("main-tray")
+                .tooltip("知响 · 今日手账与提醒")
+                .icon(tauri::include_image!("icons/companion/tray.png"))
+                .show_menu_on_left_click(false)
                 .menu(&menu)
                 .on_menu_event(|app, event| match event.id().as_ref() {
                     "show" => bring_main_to_front(app),
+                    "book" => {
+                        let _ = app.emit_to("companion", "echo:journal", ());
+                    }
+                    "settings" => companion::desktop_open(app.clone(), true),
                     "quit" => app.exit(0),
                     _ => {}
                 })
@@ -96,17 +115,36 @@ pub fn run() {
                     }
                 });
 
-            if let Some(icon) = app.default_window_icon() {
-                tray = tray.icon(icon.clone());
-            }
             tray.build(app)?;
+            let handle = app.handle().clone();
+            std::thread::spawn(move || loop {
+                std::thread::sleep(std::time::Duration::from_secs(10));
+                if handle.get_webview_window("main").is_none() {
+                    break;
+                }
+                companion::publish(&handle, companion::background(&handle));
+                let _ = handle.emit_to("main", "echo:tick", ());
+            });
             Ok(())
         })
         .on_window_event(|window, event| {
-            // 点 × 不退出，收进托盘；要真退出请用托盘菜单。
-            if let WindowEvent::CloseRequested { api, .. } = event {
-                api.prevent_close();
-                let _ = window.hide();
+            let app = window.app_handle();
+            match event {
+                WindowEvent::CloseRequested { api, .. } => {
+                    api.prevent_close();
+                    let _ = window.hide();
+                    if window.label() == "main" {
+                        companion::publish(app, true);
+                    } else {
+                        let _ = app.emit_to("companion", "echo:close", ());
+                    }
+                }
+                WindowEvent::Resized(_) | WindowEvent::Focused(true)
+                    if window.label() == "main" =>
+                {
+                    companion::publish(app, companion::background(app));
+                }
+                _ => {}
             }
         })
         .run(tauri::generate_context!())

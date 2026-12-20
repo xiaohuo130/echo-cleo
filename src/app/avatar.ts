@@ -1,24 +1,30 @@
-/**
- * 头像与「接入 AI」的本地读写工具。
- *
- * 头像有两种形态：
- *   - 预设：存 id（cleo / seal / ink），渲染时映射到 /assets 里的图或文字；
- *   - 自定义：存 dataURL（用户上传的图，居中裁成 256×256 的 JPEG）。
- *
- * 键统一是 `echo.avatar`；值以 `data:` 开头就按自定义图处理。
- * 只存本机 localStorage，不联网。
- */
+
+
+
+
+
+
+
+
+
+
+
 
 export type PresetAvatar = { id: string; label: string; img?: string; text?: string };
 
 export const PRESET_AVATARS: PresetAvatar[] = [
-  { id: 'cleo', label: '可莉欧头像', img: '/assets/avatar-cleo-ink.jpg' },
-  { id: 'seal', label: '印章头像', text: '回' },
-  { id: 'ink', label: '文字头像', text: '你' },
+  { id: 'cleo', label: '可莉欧', img: '/companion/cleo.png' },
+  { id: 'seal', label: '印章', text: '回' },
+  { id: 'ink', label: '文字', text: '你' },
 ];
 
 const KEY = 'echo.avatar';
-const DEFAULT_SRC = '/assets/avatar-cleo-ink.jpg';
+const DEFAULT_SRC = '/companion/cleo.png';
+export const MORE_AVATARS: PresetAvatar[] = [
+  PRESET_AVATARS[0],
+  { id: 'qcleo', label: '原版 Q 版', img: '/assets/avatar-cleo.jpg' },
+  ...PRESET_AVATARS.slice(1),
+];
 
 /** 当前头像的原始值：预设 id 或 dataURL；没设过返回 'cleo'。 */
 export function readAvatar(): string {
@@ -33,6 +39,7 @@ export function readAvatar(): string {
 export function writeAvatar(value: string) {
   try {
     localStorage.setItem(KEY, value);
+    window.dispatchEvent(new Event('echo:avatar'));
   } catch {
     /* 存不下就算了，界面上当前这次仍然生效 */
   }
@@ -41,7 +48,13 @@ export function writeAvatar(value: string) {
 /** 头像值 → <img> 能用的地址（自定义 dataURL 直接用，预设映射到内置图）。 */
 export function avatarImage(value: string): string {
   if (value && value.startsWith('data:')) return value;
-  return PRESET_AVATARS.find((a) => a.id === value)?.img || DEFAULT_SRC;
+  const p = MORE_AVATARS.find((a) => a.id === value);
+  if (p?.text) {
+    const color = p.id === 'seal' ? '#ad3428' : '#274d54';
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="${color}"/><text text-anchor="middle" x="40" y="55" font-size="44" font-family="KaiTi,serif" fill="#fff9ed">${p.text}</text></svg>`;
+    return 'data:image/svg+xml,' + encodeURIComponent(svg);
+  }
+  return p?.img || DEFAULT_SRC;
 }
 
 /** 头像值 → 文字（seal / ink 这类纯文字头像用）。 */

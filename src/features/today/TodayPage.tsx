@@ -1,13 +1,13 @@
-/**
- * 「今天」页 —— 和纸手账版（按 docs/设计/home-v2/index.html 还原）。
- *
- * 视觉全部交给 `src/styles/hansho.css`：那套样式是从设计稿 1:1 抽出来、
- * 并把所有选择器收进 `.hansho` 作用域内的（原稿是整页 body 样式，直接搬会污染全站）。
- *
- * 坐标系固定 1280×840（设计稿的 .stage），外层用 transform:scale 自适应容器。
- *
- * 数据逻辑与旧版一致：localStorage 存 tasks，跨零点翻篇，完成 3 件解锁 1 次抽卡。
- */
+
+
+
+
+
+
+
+
+
+
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CardsStore, Task } from '../../types';
 import { useLocalStorage } from '../../hooks/useLocalStorage';

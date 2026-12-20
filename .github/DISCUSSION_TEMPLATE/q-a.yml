@@ -1,0 +1,18 @@
+title: "【请教】"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        放心问，描述你看到的界面就可以。**所有人都看得到这里。** 不要发密钥、账号、接口配置截图、实际课表或原始日志。
+  - type: textarea
+    id: question
+    attributes:
+      label: 你想做什么，在哪一步卡住了？
+      placeholder: 文字测试已经通过，生图测试还没通过。两项需要分开配置吗？
+    validations:
+      required: true
+  - type: input
+    id: tried
+    attributes:
+      label: 你已经试过什么？
+      placeholder: 我已经检查了模型名称。

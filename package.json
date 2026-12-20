@@ -1,7 +1,7 @@
 {
   "name": "echo-cleo",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.3",
   "description": "知识回响 Echo Cleo — 把每日计划、像素卡牌与英语学习连在一起的桌面工具",
   "type": "module",
   "scripts": {
@@ -13,10 +13,14 @@
     "desktop": "tauri dev",
     "desktop:build": "tauri build",
     "desktop:build:binary": "tauri build --no-bundle",
-    "test:t0": "node --experimental-strip-types scripts/test-t0.mjs"
+    "test:t0": "node --experimental-strip-types scripts/test-t0.mjs",
+    "test:companion": "node scripts/test-companion.mjs",
+    "test:world": "node scripts/test-world.mjs"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.12.5",
+    "fflate": "0.8.4",
+    "pdfjs-dist": "6.5.438",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

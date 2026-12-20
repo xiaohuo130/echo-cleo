@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 来聊聊可莉欧
+    url: https://github.com/xiaohuo130/echo-cleo/discussions/2
+    about: 还没安装也能参加。你想让可莉欧陪你做哪件小事？
+  - name: 许愿池
+    url: https://github.com/xiaohuo130/echo-cleo/discussions/categories/ideas
+    about: 提个新玩法，或帮别人的点子补一个细节。
+  - name: 使用问答
+    url: https://github.com/xiaohuo130/echo-cleo/discussions/categories/q-a
+    about: 安装、配置和操作问题都可以问。请勿粘贴密钥或个人资料。

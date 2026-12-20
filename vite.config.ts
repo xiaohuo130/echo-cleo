@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
@@ -19,7 +19,26 @@ const buildStamp = new Date().toLocaleString('zh-CN', {
 
 // 端口固定 1420：与 Tauri 的 devUrl 保持一致，桌面壳接上后不用再改配置。
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), {
+    name: 'local-timetable-cmaps',
+    apply: 'build',
+    // 中文教务 PDF 常用内置 CMap。按原名随桌面包发布，导入不访问 CDN。
+    buildStart() {
+      const dir = new URL('./node_modules/pdfjs-dist/cmaps/', import.meta.url);
+      for (const name of readdirSync(dir)) {
+        if (name === 'LICENSE' || name.endsWith('.bcmap')) {
+          this.emitFile({ type: 'asset', fileName: 'pdf-cmaps/' + name, source: readFileSync(new URL(name, dir)) });
+        }
+      }
+      for (const pkg of ['pdfjs-dist', 'fflate']) {
+        this.emitFile({ type: 'asset', fileName: 'licenses/' + pkg + '.txt',
+          source: readFileSync(new URL('./node_modules/' + pkg + '/LICENSE', import.meta.url)) });
+      }
+    },
+  }],
+  build: {
+    rollupOptions: { input: ['index.html', 'companion.html'] },
+  },
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
     __APP_BUILD__: JSON.stringify(buildStamp),

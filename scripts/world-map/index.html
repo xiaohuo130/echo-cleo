@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>回声庭院 · 地图通行检查</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#24364c;background:#f5f1e7;font:14px/1.55 "Microsoft YaHei UI","PingFang SC",sans-serif;--ink:#24364c;--gold:#aa7332;--muted:#696a60;--line:#ded5c3}
+button,input{font:inherit;color:inherit;cursor:pointer}
+button{padding:6px 12px;border:1px solid #d3c7b4;border-radius:7px;background:#fffcf5}
+button:hover{border-color:#92713d;background:#fcf4dd}
+button:focus-visible,#stage:focus-visible{outline:3px solid #aa7332;outline-offset:3px}
+button[aria-pressed=true]{color:#fff9eb;background:var(--ink);border-color:var(--ink)}
+main{--reserved:213px;width:min(1440px,calc(100vw - 76px),calc((100svh - var(--reserved))*1.333 + 330px));min-width:min(880px,calc(100vw - 64px));margin:0 auto;padding:24px 0}
+header,nav,.pair,.legend,footer,.title{display:flex;align-items:center;justify-content:space-between;gap:9px}
+header{margin:0 0 19px}
+.logo{color:#b55740;width:45px;height:45px;margin-right:5px}
+h1,h2,h3,p{margin:0}
+h1{font:700 26px/1.28 "Songti SC","SimSun",serif;letter-spacing:1px}
+small,footer{color:var(--muted);font-size:12px}
+.title small{letter-spacing:1.8px}
+nav button{min-width:80px;padding:7px 16px;font-weight:bold}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 304px;gap:26px;align-items:start}
+#stage{width:100%;aspect-ratio:4/3;background:#e6dfcb;margin:0;position:relative;cursor:crosshair;overflow:hidden;border-radius:9px;outline:1px solid #6653244a;box-shadow:0 7px 22px #36290016;touch-action:manipulation}
+#stage img,#stage canvas,#stage svg{display:block;position:absolute;inset:0;width:100%;height:100%;user-select:none;pointer-events:none}
+#stage img{filter:saturate(.94)}
+#stage [hidden]{display:none}
+#dot{color:#173950}
+#dot.blocked{color:#a32a22}
+#dot circle,#dot path{vector-effect:non-scaling-stroke}
+aside{display:grid;gap:20px}
+h2{font-size:16px;letter-spacing:1.3px}
+h3{font-size:14px;letter-spacing:1.2px;margin:0 0 10px}
+.status{background:#25384c;color:#fffaec;border-radius:9px;padding:16px 18px;box-shadow:0 4px 14px #17243810}
+.status small{color:#d5ddde;font-size:13px}
+#coords{white-space:pre;font:600 19px/1.4 Consolas,monospace;letter-spacing:.6px;border-top:1px solid #ffffff30;margin:11px 0 6px;padding:12px 0 0}
+#label{font-size:15px;min-height:24px}
+#result{color:#a5ebcd;border-radius:5px;font-size:14px;font-weight:bold}
+#result.blocked{color:#ffb6a5}
+.pair button{font-size:12px;padding:4px 9px}
+.status button{border-color:#e9e5d647;background:#ffffff0c;color:#f3f3e7}
+.status button:hover{background:#ffffff25}
+.layer{display:flex;align-items:center;gap:9px;margin-top:9px;cursor:pointer}
+.layer input{margin:0 0 0 auto;width:16px;height:16px;accent-color:var(--ink)}
+.swatch{border-radius:4px;width:21px;height:16px;background:repeating-linear-gradient(135deg,#e9aa98,#e9aa98 4px,#cc7969 4px,#cc7969 6px);border:1px solid #bf5649}
+.blue{border:2px solid #337577;background:#9be6d9}
+.gold{border:1px solid #96631e;background:#ffe491}
+section+section{border-top:1px solid var(--line);padding-top:15px}
+#spots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#spots button{padding:6px}
+#guide{margin-top:11px;text-wrap:pretty;color:#535647;line-height:1.75;min-height:48px}
+#report{font:inherit;user-select:all}
+kbd{font:600 12px/1.3 "Segoe UI",sans-serif;background:#fdfaf2;color:var(--ink);border:1px solid #cbbfa7;box-shadow:0 1px 0 #b2a58f;border-radius:4px;padding:0 4px}
+.legend{font-size:12px;color:var(--muted);margin-top:11px;gap:0}
+footer{padding-top:13px;border-top:1px solid var(--line);margin-top:19px;flex-wrap:wrap}
+@media(max-height:850px){main{--reserved:174px;padding:15px 0}header{margin-bottom:13px}aside{gap:13px}.status{padding:12px 15px}section+section{padding-top:11px}footer{margin-top:12px;padding-top:8px}#spots button{padding:5px}#guide{margin-top:9px}}
+@media(max-width:1050px){main{width:calc(100vw - 36px);min-width:0}.layout{grid-template-columns:minmax(0,1fr) 253px;gap:18px}.legend{gap:6px;flex-wrap:wrap}nav button{min-width:56px}.status{padding:12px}.layout{align-items:start}}
+@media(max-width:820px){main{width:calc(100vw - 28px)}.layout{display:block}aside{margin-top:16px;grid-template-columns:1fr 1fr}section+section{grid-column:1/-1}#spots{grid-template-columns:repeat(3,1fr)}h1{font-size:21px}nav{gap:4px}nav button{padding:5px 7px;min-width:44px}header{flex-wrap:wrap}}
+@media(max-width:510px){aside{grid-template-columns:1fr}header{justify-content:center}nav{width:100%}nav button{flex:1}.legend{display:grid;gap:8px}#spots{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="title">
+    <svg class="logo" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="26" cy="26" r="21"/><path d="M26 2v8m0 32v8M2 26h8m32 0h8M15 37l7-15 15-7-7 15z"/><path fill="currentColor" d="M22 22l15-7-7 15z"/></svg>
+    <div><small>知识回响　·　回声庭院</small><h1>地图通行检查</h1></div>
+  </div>
+  <nav aria-label="场景"><button data-map="court">庭院</button><button data-map="village">村庄</button><button data-map="room">小屋</button></nav>
+</header>
+<div class="layout">
+  <div>
+    <div id="stage" aria-label="点选地图位置，使用方向键或 WASD 试走" tabindex="0">
+      <img id="ground" alt="手绘地图">
+      <canvas id="people"></canvas>
+      <canvas id="solid"></canvas>
+      <canvas id="use" hidden></canvas>
+      <canvas id="cover"></canvas>
+      <canvas id="trail"></canvas>
+      <svg viewBox="0 0 1448 1086" aria-hidden="true"><g id="dot">
+        <circle r="19" fill="none" stroke="#fffaf0" stroke-width="4"/>
+        <circle r="19" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path stroke="currentColor" stroke-width="2" d="M-29 0h12M29 0H17M0-29v12M0 29V17"/>
+        <circle r="8" fill="currentColor" stroke="#fffaf0" stroke-width="2"/>
+      </g></svg>
+    </div>
+    <div class="legend"><span>点击地图定位　<kbd>WASD</kbd> 或 <kbd>方向键</kbd> 试走　<kbd>Shift</kbd> 快走</span><span><kbd>F3</kbd> 对照原画</span></div>
+  </div>
+  <aside>
+    <div class="status">
+      <div class="pair"><h2 id="area">庭院</h2><span id="result"></span></div>
+      <div id="coords"></div>
+      <div class="pair"><small id="label"></small><button id="copy">复制点位</button></div>
+    </div>
+    <section>
+      <div class="pair"><h2>图层</h2><button id="reset">清空足迹</button></div>
+      <label class="layer"><i class="swatch"></i>脚下障碍<input type="checkbox" data-layer="solid" checked></label>
+      <label class="layer"><i class="swatch blue"></i>前景轮廓<input type="checkbox" data-layer="cover" checked></label>
+      <label class="layer"><i class="swatch gold"></i>互动范围<input type="checkbox" data-layer="use"></label>
+    </section>
+    <section>
+      <h3>常走的路</h3>
+      <div id="spots"></div>
+      <p id="guide"></p>
+    </section>
+  </aside>
+</div>
+<footer><span id="report">使用与家园相同的脚下碰撞。试走不读写游戏存档。</span><span>手绘地图　·　@@VERSION　·　离线版</span></footer>
+</main>
+<!-- SCRIPT -->
+</body>
+</html>

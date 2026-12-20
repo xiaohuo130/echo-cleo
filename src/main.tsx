@@ -6,6 +6,7 @@ import './styles/card.css';
 import './styles/card-rarity.css';
 import './styles/shell.css';
 import './styles/hansho.css';
+import './app/companion/style.css';
 
 const rootEl = document.getElementById('root');
 if (!rootEl) throw new Error('#root not found');
